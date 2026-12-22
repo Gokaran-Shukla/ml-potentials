@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Potentials Lab · ML Potentials Mastery</title>
+<meta name="description" content="Machine-learning interatomic potentials, derived step by step and built from scratch: Behler-Parrinello, GAP, SNAP, MTP, ACE, DeePMD, NEP, SchNet, NequIP, Allegro, MACE, transformers and universal models, with every equation worked out, code you run in your browser, and practical advice for 2D and 3D materials">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='68' text-anchor='middle' fill='white' font-family='serif' font-weight='bold' font-size='54'>E</text></svg>">
+<script>try{var t=localStorage.getItem('mlp-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=1a15d4c498">
+<link rel="stylesheet" href="assets/style.css?v=1a15d4c498">
+<link rel="stylesheet" href="assets/pygments.css?v=1a15d4c498">
+
+</head>
+<body data-page="lab" data-root="">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="index.html"><span class="logo">E</span> <span>ML Potentials Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="catalogue.html">All potentials</a>
+    <a href="lab.html">Lab</a>
+    <a href="arena.html">Practice Arena</a>
+    <a href="progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="modules/01-potential-energy-surface.html" data-mod="01-potential-energy-surface"><span class="mnum">1</span><span class="mtitle">The Potential Energy Surface: What an ML Potential Learns</span><span class="mprog" data-mod="01-potential-energy-surface"></span></a></li><li class=""><a href="modules/02-symmetry-locality.html" data-mod="02-symmetry-locality"><span class="mnum">2</span><span class="mtitle">Symmetry, Locality and Body Order</span><span class="mprog" data-mod="02-symmetry-locality"></span></a></li><li class=""><a href="modules/03-fitting-energies-forces.html" data-mod="03-fitting-energies-forces"><span class="mnum">3</span><span class="mtitle">Fitting Energies, Forces and Stresses</span><span class="mprog" data-mod="03-fitting-energies-forces"></span></a></li><li class="side-part">Part II · Descriptors, Kernels and Linear Models</li><li class=""><a href="modules/04-behler-parrinello.html" data-mod="04-behler-parrinello"><span class="mnum">4</span><span class="mtitle">Behler–Parrinello Networks and Symmetry Functions</span><span class="mprog" data-mod="04-behler-parrinello"></span></a></li><li class=""><a href="modules/05-gap-soap.html" data-mod="05-gap-soap"><span class="mnum">5</span><span class="mtitle">Gaussian Approximation Potentials and SOAP</span><span class="mprog" data-mod="05-gap-soap"></span></a></li><li class=""><a href="modules/06-kernel-force-fields.html" data-mod="06-kernel-force-fields"><span class="mnum">6</span><span class="mtitle">Kernel Force Fields: sGDML, FCHL and On-the-Fly Learning in VASP</span><span class="mprog" data-mod="06-kernel-force-fields"></span></a></li><li class=""><a href="modules/07-snap-mtp-uf3.html" data-mod="07-snap-mtp-uf3"><span class="mnum">7</span><span class="mtitle">Linear Potentials: SNAP, Moment Tensor Potentials and Ultra-Fast Splines</span><span class="mprog" data-mod="07-snap-mtp-uf3"></span></a></li><li class=""><a href="modules/08-ace.html" data-mod="08-ace"><span class="mnum">8</span><span class="mtitle">The Atomic Cluster Expansion</span><span class="mprog" data-mod="08-ace"></span></a></li><li class=""><a href="modules/09-deepmd-nep.html" data-mod="09-deepmd-nep"><span class="mnum">9</span><span class="mtitle">Deep Potential and Neuroevolution Potentials</span><span class="mprog" data-mod="09-deepmd-nep"></span></a></li><li class="side-part">Part III · Graph and Equivariant Networks</li><li class=""><a href="modules/10-invariant-message-passing.html" data-mod="10-invariant-message-passing"><span class="mnum">10</span><span class="mtitle">Message Passing I: SchNet, DimeNet, M3GNet, CHGNet</span><span class="mprog" data-mod="10-invariant-message-passing"></span></a></li><li class=""><a href="modules/11-equivariance.html" data-mod="11-equivariance"><span class="mnum">11</span><span class="mtitle">Equivariance: Representations of SO(3) and O(3)</span><span class="mprog" data-mod="11-equivariance"></span></a></li><li class=""><a href="modules/12-nequip-allegro.html" data-mod="12-nequip-allegro"><span class="mnum">12</span><span class="mtitle">Equivariant Potentials: PaiNN, NequIP, SevenNet and Allegro</span><span class="mprog" data-mod="12-nequip-allegro"></span></a></li><li class=""><a href="modules/13-mace.html" data-mod="13-mace"><span class="mnum">13</span><span class="mtitle">MACE: Higher Body Order in Few Layers</span><span class="mprog" data-mod="13-mace"></span></a></li><li class=""><a href="modules/14-transformers-frontier.html" data-mod="14-transformers-frontier"><span class="mnum">14</span><span class="mtitle">Transformers, SO(2) Tricks and Unconstrained Models</span><span class="mprog" data-mod="14-transformers-frontier"></span></a></li><li class=""><a href="modules/15-universal-models.html" data-mod="15-universal-models"><span class="mnum">15</span><span class="mtitle">Universal Potentials, Benchmarks and Fine-Tuning</span><span class="mprog" data-mod="15-universal-models"></span></a></li><li class="side-part">Part IV · Beyond Short-Range Energies</li><li class=""><a href="modules/16-long-range.html" data-mod="16-long-range"><span class="mnum">16</span><span class="mtitle">Long-Range Interactions: Electrostatics and Dispersion</span><span class="mprog" data-mod="16-long-range"></span></a></li><li class=""><a href="modules/17-magnetic-electronic.html" data-mod="17-magnetic-electronic"><span class="mnum">17</span><span class="mtitle">Spins, Fields and Electrons: Magnetic Potentials and ML Hamiltonians</span><span class="mprog" data-mod="17-magnetic-electronic"></span></a></li><li class=""><a href="modules/18-uncertainty-active-learning.html" data-mod="18-uncertainty-active-learning"><span class="mnum">18</span><span class="mtitle">Uncertainty and Active Learning</span><span class="mprog" data-mod="18-uncertainty-active-learning"></span></a></li><li class="side-part">Part V · Using Potentials in 2D and 3D</li><li class=""><a href="modules/19-molecular-dynamics.html" data-mod="19-molecular-dynamics"><span class="mnum">19</span><span class="mtitle">Molecular Dynamics and Statistical Mechanics with ML Potentials</span><span class="mprog" data-mod="19-molecular-dynamics"></span></a></li><li class=""><a href="modules/20-applications-3d.html" data-mod="20-applications-3d"><span class="mnum">20</span><span class="mtitle">Three-Dimensional Materials: From Equation of State to Thermal Conductivity</span><span class="mprog" data-mod="20-applications-3d"></span></a></li><li class=""><a href="modules/21-applications-2d.html" data-mod="21-applications-2d"><span class="mnum">21</span><span class="mtitle">Two-Dimensional Materials: Bending, Ripples, Layers and Moiré</span><span class="mprog" data-mod="21-applications-2d"></span></a></li><li class=""><a href="modules/22-workflow-capstone.html" data-mod="22-workflow-capstone"><span class="mnum">22</span><span class="mtitle">Practical Workflow and Capstone: From VASP Data to Production</span><span class="mprog" data-mod="22-workflow-capstone"></span></a></li></ol><div class="side-foot"><a href="index.html#plan">Study plan</a> · <a href="catalogue.html">All potentials</a> · <a href="cheatsheet.html">Cheat sheet</a> · <a href="lab.html">Lab</a></div></aside>
+  <main class="content" id="main">
+<h1>Potentials Lab</h1>
+<p class="lede">A scratch pad for machine-learning potentials. NumPy and the course library <code>mlip</code>
+(<a href="assets/mlip.py">source</a>) are available, as are SciPy and Matplotlib (loaded on first use). Your code is saved in this
+browser. <kbd>Ctrl</kbd>+<kbd>Enter</kbd> runs it. Below the editor are some of the course's simulators.</p>
+<div class="code runnable" data-lang="python" data-mode=""><div class="code-head"><span class="code-label">Python</span><span class="code-actions"></span></div><pre><code><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+</span><span class="ln"><span class="kn">import</span><span class="w"> </span><span class="nn">matplotlib.pyplot</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">plt</span>
+</span><span class="ln"><span class="kn">from</span><span class="w"> </span><span class="nn">mlip</span><span class="w"> </span><span class="kn">import</span> <span class="n">graphene</span><span class="p">,</span> <span class="n">GrapheneToy</span><span class="p">,</span> <span class="n">phonon_bands</span>
+</span><span class="ln">
+</span><span class="ln"><span class="c1"># Phonons of a honeycomb monolayer along Gamma-M: three acoustic branches, one of them quadratic (ZA)</span>
+</span><span class="ln"><span class="n">a</span> <span class="o">=</span> <span class="mf">2.46</span>
+</span><span class="ln"><span class="n">M</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">([</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">pi</span> <span class="o">/</span> <span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">sqrt</span><span class="p">(</span><span class="mi">3</span><span class="p">)</span> <span class="o">*</span> <span class="n">a</span><span class="p">),</span> <span class="mi">0</span><span class="p">])</span>
+</span><span class="ln"><span class="n">x</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">linspace</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">40</span><span class="p">)</span>
+</span><span class="ln"><span class="n">w</span> <span class="o">=</span> <span class="n">phonon_bands</span><span class="p">(</span><span class="n">graphene</span><span class="p">(),</span> <span class="n">GrapheneToy</span><span class="p">(),</span> <span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">x</span><span class="p">[:,</span> <span class="kc">None</span><span class="p">]</span> <span class="o">*</span> <span class="n">M</span><span class="p">)</span>
+</span><span class="ln"><span class="n">plt</span><span class="o">.</span><span class="n">figure</span><span class="p">(</span><span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">6</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+</span><span class="ln"><span class="n">plt</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">w</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">"tab:blue"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">xlabel</span><span class="p">(</span><span class="s2">"q  (Gamma to M)"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">ylabel</span><span class="p">(</span><span class="s2">"frequency (THz)"</span><span class="p">);</span> <span class="n">plt</span><span class="o">.</span><span class="n">ylim</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span>
+</span><span class="ln"><span class="nb">print</span><span class="p">(</span><span class="s2">"lowest branch near Gamma (THz):"</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="n">w</span><span class="p">[</span><span class="mi">1</span><span class="p">:</span><span class="mi">5</span><span class="p">,</span> <span class="mi">0</span><span class="p">],</span> <span class="mi">3</span><span class="p">))</span>
+</span></code></pre><textarea class="raw" hidden>import numpy as np
+import matplotlib.pyplot as plt
+from mlip import graphene, GrapheneToy, phonon_bands
+
+# Phonons of a honeycomb monolayer along Gamma-M: three acoustic branches, one of them quadratic (ZA)
+a = 2.46
+M = np.array([0, 2 * np.pi / (np.sqrt(3) * a), 0])
+x = np.linspace(0, 1, 40)
+w = phonon_bands(graphene(), GrapheneToy(), (6, 6, 1), x[:, None] * M)
+plt.figure(figsize=(6, 4))
+plt.plot(x, w, color=&quot;tab:blue&quot;); plt.xlabel(&quot;q  (Gamma to M)&quot;); plt.ylabel(&quot;frequency (THz)&quot;); plt.ylim(0)
+print(&quot;lowest branch near Gamma (THz):&quot;, np.round(w[1:5, 0], 3))</textarea></div>
+<h2>Which potential should I use?</h2>
+<div class="widget" data-widget="picker" data-args=""></div>
+<h2>Live molecular dynamics</h2>
+<div class="widget" data-widget="mdlive" data-args=""></div>
+<h2>Gaussian-process regression</h2>
+<div class="widget" data-widget="gp" data-args=""></div>
+</main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="assets/search-index.js?v=1a15d4c498" defer></script>
+<script src="assets/widgets.js?v=1a15d4c498" defer></script>
+<script src="assets/app.js?v=1a15d4c498" defer></script>
+</body>
+</html>

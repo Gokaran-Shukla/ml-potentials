@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+type: software
+title: "ML Potentials Mastery"
+abstract: "An interactive course on machine-learning interatomic potentials: descriptors, kernels, linear models, graph and equivariant networks, universal models, long-range and magnetic extensions, uncertainty, and applications to two- and three-dimensional materials."
+authors:
+  - family-names: Shukla
+    given-names: Gokaran
+    orcid: "https://orcid.org/0000-0001-9332-3332"
+repository-code: "https://github.com/Gokaran-Shukla/ml-potentials"
+url: "https://gokaran-shukla.github.io/ml-potentials/"
+license:
+  - CC-BY-4.0
+  - MIT

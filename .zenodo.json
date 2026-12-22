@@ -1,0 +1,24 @@
+{
+  "title": "ML Potentials Mastery",
+  "upload_type": "lesson",
+  "description": "An interactive course on machine-learning interatomic potentials: descriptors, kernels, linear models, graph and equivariant networks, universal models, long-range and magnetic extensions, uncertainty, and applications to two- and three-dimensional materials.",
+  "creators": [
+    {
+      "name": "Shukla, Gokaran",
+      "orcid": "0000-0001-9332-3332"
+    }
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/Gokaran-Shukla/ml-potentials",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    },
+    {
+      "identifier": "https://gokaran-shukla.github.io/ml-potentials/",
+      "relation": "isDocumentedBy",
+      "scheme": "url"
+    }
+  ],
+  "license": "cc-by-4.0"
+}

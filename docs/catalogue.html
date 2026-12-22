@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All potentials · ML Potentials Mastery</title>
+<meta name="description" content="Machine-learning interatomic potentials, derived step by step and built from scratch: Behler-Parrinello, GAP, SNAP, MTP, ACE, DeePMD, NEP, SchNet, NequIP, Allegro, MACE, transformers and universal models, with every equation worked out, code you run in your browser, and practical advice for 2D and 3D materials">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%230f766e'/><text x='50' y='68' text-anchor='middle' fill='white' font-family='serif' font-weight='bold' font-size='54'>E</text></svg>">
+<script>try{var t=localStorage.getItem('mlp-theme');if(t)document.documentElement.dataset.theme=t;else if(matchMedia('(prefers-color-scheme: dark)').matches)document.documentElement.dataset.theme='dark';}catch(e){}</script>
+<link rel="stylesheet" href="assets/katex/katex.min.css?v=1a15d4c498">
+<link rel="stylesheet" href="assets/style.css?v=1a15d4c498">
+<link rel="stylesheet" href="assets/pygments.css?v=1a15d4c498">
+<script src="assets/catalogue.js?v=1a15d4c498" defer></script>
+</head>
+<body data-page="catalogue" data-root="">
+<div class="progress-bar" id="readbar"></div>
+<header class="topbar">
+  <button class="icon-btn" id="menu-btn" aria-label="Open navigation">☰</button>
+  <a class="brand" href="index.html"><span class="logo">E</span> <span>ML Potentials Mastery</span></a>
+  <div class="search-wrap">
+    <input id="search" type="search" placeholder="Search the course…  ( / )" autocomplete="off" aria-label="Search">
+    <div id="search-results" class="search-results" hidden></div>
+  </div>
+  <nav class="top-links">
+    <a href="catalogue.html">All potentials</a>
+    <a href="lab.html">Lab</a>
+    <a href="arena.html">Practice Arena</a>
+    <a href="progress.html">Progress</a>
+  </nav>
+  <button class="icon-btn" id="theme-btn" aria-label="Toggle dark mode">◐</button>
+</header>
+<div class="layout">
+  <aside class="sidebar" id="sidebar"><div class="side-head">Course modules</div><ol class="modlist"><li class="side-part">Part I · Foundations</li><li class=""><a href="modules/01-potential-energy-surface.html" data-mod="01-potential-energy-surface"><span class="mnum">1</span><span class="mtitle">The Potential Energy Surface: What an ML Potential Learns</span><span class="mprog" data-mod="01-potential-energy-surface"></span></a></li><li class=""><a href="modules/02-symmetry-locality.html" data-mod="02-symmetry-locality"><span class="mnum">2</span><span class="mtitle">Symmetry, Locality and Body Order</span><span class="mprog" data-mod="02-symmetry-locality"></span></a></li><li class=""><a href="modules/03-fitting-energies-forces.html" data-mod="03-fitting-energies-forces"><span class="mnum">3</span><span class="mtitle">Fitting Energies, Forces and Stresses</span><span class="mprog" data-mod="03-fitting-energies-forces"></span></a></li><li class="side-part">Part II · Descriptors, Kernels and Linear Models</li><li class=""><a href="modules/04-behler-parrinello.html" data-mod="04-behler-parrinello"><span class="mnum">4</span><span class="mtitle">Behler–Parrinello Networks and Symmetry Functions</span><span class="mprog" data-mod="04-behler-parrinello"></span></a></li><li class=""><a href="modules/05-gap-soap.html" data-mod="05-gap-soap"><span class="mnum">5</span><span class="mtitle">Gaussian Approximation Potentials and SOAP</span><span class="mprog" data-mod="05-gap-soap"></span></a></li><li class=""><a href="modules/06-kernel-force-fields.html" data-mod="06-kernel-force-fields"><span class="mnum">6</span><span class="mtitle">Kernel Force Fields: sGDML, FCHL and On-the-Fly Learning in VASP</span><span class="mprog" data-mod="06-kernel-force-fields"></span></a></li><li class=""><a href="modules/07-snap-mtp-uf3.html" data-mod="07-snap-mtp-uf3"><span class="mnum">7</span><span class="mtitle">Linear Potentials: SNAP, Moment Tensor Potentials and Ultra-Fast Splines</span><span class="mprog" data-mod="07-snap-mtp-uf3"></span></a></li><li class=""><a href="modules/08-ace.html" data-mod="08-ace"><span class="mnum">8</span><span class="mtitle">The Atomic Cluster Expansion</span><span class="mprog" data-mod="08-ace"></span></a></li><li class=""><a href="modules/09-deepmd-nep.html" data-mod="09-deepmd-nep"><span class="mnum">9</span><span class="mtitle">Deep Potential and Neuroevolution Potentials</span><span class="mprog" data-mod="09-deepmd-nep"></span></a></li><li class="side-part">Part III · Graph and Equivariant Networks</li><li class=""><a href="modules/10-invariant-message-passing.html" data-mod="10-invariant-message-passing"><span class="mnum">10</span><span class="mtitle">Message Passing I: SchNet, DimeNet, M3GNet, CHGNet</span><span class="mprog" data-mod="10-invariant-message-passing"></span></a></li><li class=""><a href="modules/11-equivariance.html" data-mod="11-equivariance"><span class="mnum">11</span><span class="mtitle">Equivariance: Representations of SO(3) and O(3)</span><span class="mprog" data-mod="11-equivariance"></span></a></li><li class=""><a href="modules/12-nequip-allegro.html" data-mod="12-nequip-allegro"><span class="mnum">12</span><span class="mtitle">Equivariant Potentials: PaiNN, NequIP, SevenNet and Allegro</span><span class="mprog" data-mod="12-nequip-allegro"></span></a></li><li class=""><a href="modules/13-mace.html" data-mod="13-mace"><span class="mnum">13</span><span class="mtitle">MACE: Higher Body Order in Few Layers</span><span class="mprog" data-mod="13-mace"></span></a></li><li class=""><a href="modules/14-transformers-frontier.html" data-mod="14-transformers-frontier"><span class="mnum">14</span><span class="mtitle">Transformers, SO(2) Tricks and Unconstrained Models</span><span class="mprog" data-mod="14-transformers-frontier"></span></a></li><li class=""><a href="modules/15-universal-models.html" data-mod="15-universal-models"><span class="mnum">15</span><span class="mtitle">Universal Potentials, Benchmarks and Fine-Tuning</span><span class="mprog" data-mod="15-universal-models"></span></a></li><li class="side-part">Part IV · Beyond Short-Range Energies</li><li class=""><a href="modules/16-long-range.html" data-mod="16-long-range"><span class="mnum">16</span><span class="mtitle">Long-Range Interactions: Electrostatics and Dispersion</span><span class="mprog" data-mod="16-long-range"></span></a></li><li class=""><a href="modules/17-magnetic-electronic.html" data-mod="17-magnetic-electronic"><span class="mnum">17</span><span class="mtitle">Spins, Fields and Electrons: Magnetic Potentials and ML Hamiltonians</span><span class="mprog" data-mod="17-magnetic-electronic"></span></a></li><li class=""><a href="modules/18-uncertainty-active-learning.html" data-mod="18-uncertainty-active-learning"><span class="mnum">18</span><span class="mtitle">Uncertainty and Active Learning</span><span class="mprog" data-mod="18-uncertainty-active-learning"></span></a></li><li class="side-part">Part V · Using Potentials in 2D and 3D</li><li class=""><a href="modules/19-molecular-dynamics.html" data-mod="19-molecular-dynamics"><span class="mnum">19</span><span class="mtitle">Molecular Dynamics and Statistical Mechanics with ML Potentials</span><span class="mprog" data-mod="19-molecular-dynamics"></span></a></li><li class=""><a href="modules/20-applications-3d.html" data-mod="20-applications-3d"><span class="mnum">20</span><span class="mtitle">Three-Dimensional Materials: From Equation of State to Thermal Conductivity</span><span class="mprog" data-mod="20-applications-3d"></span></a></li><li class=""><a href="modules/21-applications-2d.html" data-mod="21-applications-2d"><span class="mnum">21</span><span class="mtitle">Two-Dimensional Materials: Bending, Ripples, Layers and Moiré</span><span class="mprog" data-mod="21-applications-2d"></span></a></li><li class=""><a href="modules/22-workflow-capstone.html" data-mod="22-workflow-capstone"><span class="mnum">22</span><span class="mtitle">Practical Workflow and Capstone: From VASP Data to Production</span><span class="mprog" data-mod="22-workflow-capstone"></span></a></li></ol><div class="side-foot"><a href="index.html#plan">Study plan</a> · <a href="catalogue.html">All potentials</a> · <a href="cheatsheet.html">Cheat sheet</a> · <a href="lab.html">Lab</a></div></aside>
+  <main class="content" id="main"><article class="module"><h1>Catalogue of machine-learning potentials</h1>
+<p class="lede">The published families of machine-learning interatomic potentials, and the classical ones they replaced, in one searchable table. Every entry links to the module that derives the method.</p>
+
+<p>The columns <strong>3D</strong> and <strong>2D</strong> rate suitability from one to three dots: limited, good, excellent. They are an editorial judgement, based on published applications, locality, smoothness and training data, not a benchmark score. "Local" means that atoms influence each other only within one cutoff; "semi-local" means message passing over several cutoffs.</p>
+<div id="catalogue"><p class="muted">Loading the catalogue…</p></div>
+
+<h2>How the families are related</h2>
+<table>
+<thead>
+<tr>
+<th>Step</th>
+<th>What changed</th>
+<th>Representative</th>
+<th>Derived in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Fixed formulas</td>
+<td>EAM, Tersoff</td>
+<td>Module 01</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Hand-made invariants into a network</td>
+<td>Behler–Parrinello</td>
+<td>Module 04</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Invariants into a kernel</td>
+<td>GAP</td>
+<td>Module 05</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Systematic linear bases</td>
+<td>SNAP, MTP, ACE</td>
+<td>Modules 07–08</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Learned radial functions, hardware speed</td>
+<td>DeePMD, NEP</td>
+<td>Module 09</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Learned descriptors on graphs</td>
+<td>SchNet, M3GNet</td>
+<td>Module 10</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Features that rotate</td>
+<td>NequIP, Allegro</td>
+<td>Modules 11–12</td>
+</tr>
+<tr>
+<td>8</td>
+<td>Many-body messages</td>
+<td>MACE, GRACE</td>
+<td>Modules 13–14</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Large equivariant or unconstrained transformers</td>
+<td>eSEN, UMA, ORB, PET</td>
+<td>Module 14</td>
+</tr>
+<tr>
+<td>10</td>
+<td>One model for all elements</td>
+<td>MACE-MP, MatterSim, NEP89</td>
+<td>Module 15</td>
+</tr>
+<tr>
+<td>11</td>
+<td>More inputs: charge, spin, field</td>
+<td>4G-HDNNP, LES, mMTP</td>
+<td>Modules 16–17</td>
+</tr>
+</tbody>
+</table>
+<h2>Is one of these enough for my problem?</h2>
+<div class="widget" data-widget="picker" data-args=""><div class="widget-loading muted">Loading interactive widget…</div></div>
+<p>New models appear every month. For current rankings of universal models see the <a href="https://matbench-discovery.materialsproject.org">Matbench Discovery leaderboard</a>.</p></article></main>
+</div>
+<div id="toast" class="toast" hidden></div>
+<script src="assets/search-index.js?v=1a15d4c498" defer></script>
+<script src="assets/widgets.js?v=1a15d4c498" defer></script>
+<script src="assets/app.js?v=1a15d4c498" defer></script>
+</body>
+</html>
