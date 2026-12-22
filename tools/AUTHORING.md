@@ -32,6 +32,11 @@ Write literal dollars as `\$`.
 * Every Python block that is not `norun` must run in CPython with NumPy/SciPy/Matplotlib and `assets/mlip.py`.
 * The catalogue data are in `assets/catalogue.js`.
 
+## Question bank
+
+`content/bank/NN.txt` holds the written questions, one per line: `S` or `M`, the question, the options (right ones start with `*`), and `>explanation`,
+separated by `;;`. `tools/bank.py` adds calculation questions with computed answers until the module has 100, and checks for repeats.
+
 ## Verify
 
 ```bash

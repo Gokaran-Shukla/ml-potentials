@@ -1,0 +1,51 @@
+S;;Before training anything, one should;;*test available universal models on the target system;;label ten thousand structures with DFT straight away;;generate 10 000 structures;;choose the largest network;;>It may already be good enough.
+S;;Simulation cost is the product of;;*atoms, steps and time per atom-step;;atoms and elements;;layers, channels and number of elements;;energy and forces;;>A two-minute estimate.
+S;;Going from 1 fs to 2 fs time step;;*halves the cost if stable;;doubles the cost;;changes accuracy only;;is always allowed;;>Check the highest frequency.
+S;;A convergence test of ENCUT should monitor;;*forces and stress as well as energy;;only the total energy;;run time;;memory;;>They converge differently.
+S;;k-point density should be constant among cells, meaning;;*fewer k-points for larger cells;;the same mesh for all cells;;one k-point always;;more for larger cells;;>Equal spacing in reciprocal space.
+S;;Frames that did not converge electronically should be;;*removed or recomputed;;kept with low weight always;;used for testing;;averaged;;>Their forces are wrong.
+S;;LREAL = Auto in VASP introduces;;*small force errors from real-space projection;;exact forces;;more k-points;;an additional dispersion energy between the atoms;;>Use .FALSE. for the best labels.
+S;;The label energy for training should be;;*the free energy consistent with forces;;the sum of occupied Kohn–Sham eigenvalues;;the eigenvalue sum;;the Ewald energy;;>TOTEN with smearing.
+S;;Isolated-atom calculations use;;*a large box, Γ point and spin polarisation;;the crystal cell;;the crystal's cell with the same dense k-point mesh;;another POTCAR;;>Same functional and potentials.
+S;;Splitting data for a phonon project should reserve;;*separate configurations of the monolayer at new amplitudes;;every fifth MD frame;;every fifth frame of the trajectory that is used for training;;only energies;;>Independent tests.
+S;;Good force errors must be judged relative to;;*the spread of forces in the application;;10 meV/Å always;;a universal limit of 10 meV/Å for all materials;;the atomic number;;>Phonons need smaller errors than liquids.
+S;;Parity plots per element are useful because;;*one species may be fitted much worse;;elements have colours;;energies differ;;the forces on different elements cancel exactly;;>A pooled RMSE hides it.
+S;;If the validation loss is still falling at the last epoch,;;*continue training or raise the learning rate schedule;;stop: overfitting;;stop immediately, because the model is overfitting;;reduce the model;;>Not converged.
+S;;Restarting a training job after a wall-time limit needs;;*saved checkpoints;;new data;;another seed;;DFT;;>For example --restart_latest in MACE.
+S;;phonopy needs from the MLIP;;*forces for displaced supercells;;energies only;;the band structure;;stress only;;>Finite displacements.
+S;;For a layer the phonopy supercell matrix is;;*n × n × 1;;n × n × n;;1 × 1 × n;;1 × 1 × 1;;>No repetition along the vacuum.
+S;;In LAMMPS "units metal" uses;;*eV, Å, ps;;kcal/mol, Å, fs;;Hartree, bohr;;J, m, s;;>A timestep of 0.001 is 1 fs.
+S;;A LAMMPS timestep of 0.001 in metal units is;;*1 fs;;1 ps;;1 as;;10 fs;;>0.001 ps.
+S;;Element order in pair_coeff must match;;*the atom types in the data file;;alphabetical order;;atomic numbers;;the POSCAR name;;>A frequent and silent error.
+S;;Testing LAMMPS against ASE on one frame checks;;*that the deployed model gives the same energy and forces;;that the thermostat produces the correct average temperature;;the thermostat;;the training set;;>Do it after every conversion.
+S;;Results depending on the random seed indicate;;*insufficient data or training;;a good model;;a hardware fault;;correct physics;;>Report the spread.
+S;;Reporting only the energy RMSE is insufficient because;;*properties may be wrong despite small RMSE;;energies are irrelevant;;reviewers dislike it;;an energy RMSE cannot be computed for periodic cells;;>Validate the target property.
+S;;A statement of the domain of validity lists;;*tested phases, temperatures, strains and compositions;;the GPU model;;hardware, queue names and total number of GPU hours;;the loss function;;>Users need it.
+S;;Data and models can be archived at;;*Zenodo or Materials Cloud;;a private folder;;an e-mail;;a preprint only;;>With a DOI.
+S;;Distilling a large universal model into NEP helps when;;*long, large-scale MD is needed;;ten relaxations are needed;;phonons of one cell are needed;;no GPU exists;;>Accuracy traded for speed.
+S;;Labels from a universal model used for distillation carry;;*its systematic errors;;no errors;;experimental accuracy;;only noise;;>Fine-tune the teacher first.
+S;;An ensemble of 4 models costs in MD;;*about 4 times one model;;nothing extra;;16 times;;half;;>Use it sparsely, e.g. every 100 steps.
+S;;To find rare failures in production,;;*recompute random frames with DFT;;watch the temperature only;;increase output;;reduce the time step;;>20 frames already tell a lot.
+S;;A sudden temperature spike in NVT suggests;;*the model left its training domain;;a phase transition always;;a good thermostat;;a too large vacuum;;>Inspect the last frames.
+S;;If a defect energy is off by 0.3 eV, the first remedy is;;*add defect cells to the training data;;more bulk frames;;repeat the training with more bulk frames;;another thermostat;;>Missing environments.
+S;;Which quantity is most sensitive to small errors in the lattice constant of a sheet?;;*ZA frequencies near Γ;;Optical phonons;;Cohesive energy;;Atomic mass;;>Stress enters as σq².
+S;;Model comparison is fair only if models use;;*the same training and test data;;the same authors;;the same number of layers;;different functionals;;>Otherwise data effects dominate.
+S;;Time to solution should include;;*DFT labels, training and validation;;only the final production run;;training only;;queue names;;>MLIP projects are data projects.
+S;;A pre-trained model with fine-tuning on 50 frames versus training from scratch on 50 frames:;;*fine-tuning is usually far better;;scratch is better;;training from scratch is usually far better;;both fail always;;>Prior knowledge.
+S;;The best place to spend extra DFT time is;;*configurations where the model is uncertain and that matter physically;;random duplicates;;near-duplicates of structures that the model already predicts with high certainty;;very high energies;;>Active learning with physical relevance.
+S;;If experiments disagree with a validated MLIP, suspect;;*the DFT functional or missing physics;;only the network;;the file format;;only the random seed of the network;;>The model reproduces its reference.
+S;;For a property that depends on electrons, an MLIP can still provide;;*finite-temperature structures;;band gaps;;conductivity directly;;spin currents;;>Then apply DFT or an ML Hamiltonian.
+S;;Version control of data and scripts ensures;;*reproducibility;;accuracy;;speed;;symmetry;;>Record code versions too.
+S;;The stopping rule for adding data is;;*the target property no longer changes within its error;;the training loss has been reduced to exactly zero;;the loss is zero;;1000 structures always;;>Converge what you report.
+S;;An array job with %4 in SLURM means;;*at most 4 tasks run at once;;4 nodes per task;;4 % of the cluster;;4 hours;;>Limits concurrency.
+S;;A POTCAR change halfway through labelling requires;;*recomputing the earlier labels;;nothing;;a new cutoff;;a larger network;;>Energies are not comparable.
+S;;In the capstone, seven labelled structures gave a bulk modulus 10 % too low because;;*little pure biaxial strain was in the data;;the reference was wrong;;the time step was long;;the simulation cell contained too much vacuum;;>Targeted data fix it.
+S;;The most convincing evidence for a potential is;;*correct prediction of properties not used in training;;small training loss;;many parameters;;a very small loss on the structures used for training;;>Independent validation.
+S;;For a chemically complex interface with few DFT data, start from;;*a fine-tuned universal model;;UF2;;sGDML;;an EAM potential;;>It knows all elements.
+S;;When a project needs only three static energies,;;*DFT alone is the right tool;;train an MLIP;;train a committee;;use active learning;;>An MLIP pays off for many evaluations.
+S;;Which mistake is hardest to notice?;;*Swapped element order that still runs;;A job that stops with an error message;;A diverging loss;;A missing file;;>Check energies against DFT.
+M;;Which should be archived with a paper?;;*Training data;;*Model file;;*Input scripts;;Temporary log files of every job;;>What is needed for reproduction.
+M;;Which are valid reasons to train from scratch?;;*Special functional with large data set;;*Need for a very fast local model;;Ten structures available;;*Licence restrictions;;>Few data call for fine-tuning.
+M;;Which tests detect a bad deployment?;;*Compare energies between codes;;*Compare forces between codes;;*Check element mapping;;Compute the band gap;;>The model has none.
+M;;Which settings must match between training labels?;;*Functional;;*ENCUT;;*Smearing;;Number of MPI ranks;;>Parallelism does not matter.
+M;;Which observations suggest more data are needed?;;*Large spread between seeds;;*Test error much larger than training error;;*High uncertainty in production frames;;Equal small errors on all sets;;>The last is the goal.

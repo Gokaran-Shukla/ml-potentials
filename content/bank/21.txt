@@ -1,0 +1,53 @@
+S;;The natural unit of 2D elastic constants is;;*N/m;;GPa;;eV/Å³;;N;;>Energy per area.
+S;;Converting 340 N/m to GPa for graphene needs;;*a thickness convention (3.35 Å);;the measured mass density (g/cm³);;the temperature;;the area;;>About 1000 GPa results.
+S;;An isotropic (hexagonal) 2D sheet has how many independent in-plane elastic constants?;;*2;;3;;5;;1;;>C₁₁ and C₁₂.
+S;;A rectangular 2D lattice (phosphorene) has;;*4;;2;;3;;6;;>C₁₁, C₂₂, C₁₂, C₆₆.
+S;;The in-plane shear modulus for hexagonal symmetry is;;*(C₁₁ − C₁₂)/2;;C₁₂;;C₁₁;;(C₁₁ + C₁₂)/2;;>The last is the 2D bulk modulus.
+S;;A negative 2D Poisson ratio implies;;*C₁₂ < 0;;C₁₁ < 0;;instability;;metallicity;;>Auxetic behaviour, allowed by stability.
+S;;Bending energy of a sheet depends on;;*the square of the curvature;;the slope;;the height;;the area only;;>(∇²h)².
+S;;Graphene's bending rigidity is about;;*1.5 eV;;44 eV;;0.01 eV;;340 eV;;>Small compared with stretching.
+S;;MoS₂ has a larger bending rigidity than graphene because;;*it is three atoms thick;;it is heavier;;it has a gap;;S is soft;;>Bending strains the outer layers; about 10 eV.
+S;;For a thin plate, κ_b relates to Young's modulus and thickness as;;*Y h³/12(1 − ν²);;Y h;;Y/h;;Y h²;;>With 3D Y; it fails for graphene.
+S;;The ZA branch of a relaxed free sheet starts as;;*q²;;q;;constant;;√q;;>Bending dominated.
+S;;The density of states of a quadratic branch in 2D is;;*constant at low frequency;;linear;;quadratic;;proportional to the square of the frequency;;>Hence large thermal occupation.
+S;;On a substrate, the ZA mode at Γ;;*acquires a finite frequency;;stays zero;;becomes imaginary;;disappears;;>Coupling acts as a spring to the substrate.
+S;;Interlayer coupling in a bilayer splits ZA into;;*ZA and a layer-breathing mode;;LO and TO;;two linear branches;;three modes;;>In-phase and out-of-phase motion.
+S;;Shear modes of a bilayer have frequencies of about;;*1 THz;;40 THz;;0.001 THz;;100 THz;;>Weak interlayer restoring forces.
+S;;Tension on a sheet;;*stiffens long-wavelength flexural modes;;softens long-wavelength flexural modes;;has no effect;;makes them optical;;>Adds σq².
+S;;Compressing a free sheet leads to;;*buckling;;melting;;stiffer ZA modes;;metallisation;;>Long waves become unstable first.
+S;;The most frequent cause of false imaginary ZA modes with MLIPs is;;*a cell not relaxed with the same potential;;too many atoms;;wrong mass;;too small displacement always;;>Residual compression.
+S;;Besides residual compression, false imaginary ZA modes near Γ can come from;;*a supercell too small for the interaction range;;too large vacuum;;correct sum rules;;a supercell much larger than the interaction range;;>Folding errors of force constants.
+S;;The Born–Huang rotational conditions guarantee;;*absence of a linear ZA term at zero stress;;zero optical modes;;isotropy in plane;;a finite frequency of the ZA mode at zero wave vector;;>Rigid rotation costs no energy.
+S;;Models with rotation-invariant energy satisfy them;;*automatically;;only after correction;;never;;only in 3D;;>At their own equilibrium.
+S;;For graphene, terms with an odd number of u_z vanish because of;;*σ_h symmetry;;time reversal;;translation;;the cutoff;;>Reflection z → −z.
+S;;Breaking σ_h (substrate, Janus);;*opens extra scattering channels for ZA phonons;;forbids all scattering processes of ZA phonons;;has no effect;;removes ZA phonons;;>κ falls.
+S;;Harmonic theory predicts height fluctuations growing with size as;;*L;;√L;;log L;;L³;;>√⟨h²⟩ ∝ L.
+S;;Anharmonic coupling changes κ_b(q) at small q to;;*increase as q^(−η) with η ≈ 0.8;;decrease as q² with a finite slope;;stay constant;;decrease as q²;;>Membrane theory.
+S;;Graphene's in-plane thermal expansion at 300 K is;;*negative;;strongly positive;;zero by symmetry;;undefined;;>Ripples shorten the projection.
+S;;In the capstone the clamped sheet had positive stress on heating, showing;;*a tendency to contract;;a tendency to expand;;an error;;melting;;>It pulls on the frame.
+S;;Interlayer binding in graphite is about;;*50 meV/atom;;5 eV/atom;;1 μeV/atom;;500 meV/atom;;>Weak van der Waals bonding.
+S;;The most stable stacking of bilayer graphene is;;*AB (Bernal);;AA;;SP;;random;;>AA is the least stable.
+S;;In twisted bilayers at small angle, relaxation;;*enlarges AB regions and shrinks AA regions;;enlarges AA regions;;enlarges AA regions and shrinks AB regions;;removes the moiré;;>Reconstruction lowers energy.
+S;;Moiré period for equal lattices is;;*a/(2 sin(θ/2));;a·θ;;a/ cos θ;;2a sin θ;;>Large for small θ.
+S;;Halving a small twist angle multiplies the number of atoms by;;*4;;2;;8;;√2;;>Area of the moiré cell.
+S;;Training data for moiré systems are efficiently generated from;;*small cells with rigid shifts between layers;;full moiré cells only;;monolayers only;;isolated monolayers without any second layer;;>Local registry covers the pattern.
+S;;The required accuracy for sliding energies is;;*below 1 meV/atom;;about 50 meV/atom;;about 1 eV;;irrelevant;;>The landscape itself is a few meV.
+S;;Separating intra- and interlayer models helps because;;*energy scales differ by orders of magnitude;;layers are identical;;it reduces symmetry;;the two layers never exchange any momentum at all;;>Each part gets its own weights.
+S;;A Kolmogorov–Crespi potential describes;;*registry-dependent interlayer interaction;;covalent bonds;;the covalent bonds within one graphene sheet;;polar phonons;;>Beyond Lennard-Jones, which is too smooth.
+S;;Lennard-Jones between graphene layers underestimates;;*the sliding corrugation;;the binding energy always;;the mass;;the bending rigidity;;>π overlap repulsion is anisotropic.
+S;;Vacuum for DFT of monolayers should be at least;;*15–20 Å;;3 Å;;100 Å;;5 Å;;>More for charged or polar layers.
+S;;k-points along the vacuum direction:;;*1;;as many as in plane;;at least 8;;zero;;>No dispersion along z.
+S;;A Janus sheet tends to;;*curl spontaneously;;stay perfectly flat;;melt;;become magnetic;;>Different lattice preference of its two sides.
+S;;Rolling a sheet into tubes gives the bending rigidity from the slope of energy against;;*1/R²;;R;;1/R;;R²;;>κ_b A/2R².
+S;;Phosphorene differs from graphene elastically by;;*strong in-plane anisotropy;;isotropy;;infinite stiffness;;zero bending rigidity;;>Armchair is much softer.
+S;;Thermal conductivity of MoS₂ compared with graphene is;;*far lower;;equal;;higher;;infinite;;>Heavier atoms and stronger scattering: about 100 against thousands of W/mK.
+S;;Universal models usually perform worse on 2D than on 3D because;;*training sets contain mostly bulk crystals;;2D physics is non-local;;graphs cannot be flat;;layers have more neighbours per atom than bulk;;>Data imbalance.
+S;;Metal–2D contacts need training data that include;;*different registries and separations;;only the free sheet;;only the metal bulk;;only the relaxed freestanding metal slab;;>The interface environments.
+S;;CDW energies in NbSe₂ are;;*a few meV per formula unit or less;;about one electronvolt per formula unit;;100 meV per atom;;exactly zero;;>And depend on smearing.
+S;;Cracks propagate realistically only if training includes;;*strongly stretched and broken bonds;;equilibrium frames;;small vibrations around the equilibrium;;isolated atoms only;;>Far from equilibrium.
+S;;A rippled training cell uses a sine wave commensurate with;;*the periodic cell;;the vacuum;;the cutoff;;the k-mesh;;>Otherwise there is a jump at the boundary.
+S;;The model trained on flat data gave ZA modes of about 20i THz because;;*nothing in the data fixed out-of-plane force constants;;graphene is unstable;;the cutoff was too long;;graphene is truly unstable in the reference potential used;;>The coefficients were arbitrary.
+M;;Which checks suit a new 2D potential?;;*ZA dispersion;;*Bending rigidity from tubes;;*In-plane stiffness;;Bulk modulus with vacuum included;;>The last has no meaning.
+M;;Which frames teach out-of-plane physics?;;*Ripples;;*Nanotubes;;*Random z displacements;;Biaxially strained flat cells;;>Flat cells have no z information.
+M;;Which break mirror symmetry of a flat layer?;;*Substrate;;*Janus composition;;Biaxial strain;;*Perpendicular electric field;;>Strain keeps σ_h.
+M;;Which quantities are independent of the vacuum size?;;*2D stress in N/m;;*Energy per atom (converged);;Stress in GPa from the code;;*ZA frequency;;>GPa values scale with 1/L_z.

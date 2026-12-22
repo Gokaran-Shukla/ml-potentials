@@ -1,0 +1,53 @@
+S;;An equivariant function f satisfies;;*f(gx) = g f(x);;f(gx) = f(x);;f(gx) = 0;;f(x) = x;;>With the group acting suitably on both sides.
+S;;Invariance is equivariance with;;*the trivial representation on the output;;a two-dimensional representation of the input;;a linear map;;an odd parity;;>D_Y = 1.
+S;;The dimension of irreps of SO(3) is;;*2l + 1;;l;;l²;;2l;;>m = −l, …, l.
+S;;l = 2 corresponds to;;*traceless symmetric matrices;;vectors;;antisymmetric matrices;;scalars;;>Five components.
+S;;An antisymmetric 3 × 3 matrix transforms as;;*l = 1;;l = 0;;l = 2;;l = 3;;>It is equivalent to an axial vector.
+S;;The trace of a matrix transforms as;;*l = 0;;l = 1;;l = 2;;l = 3;;>A scalar.
+S;;Solid harmonics r^l Y_lm are;;*harmonic homogeneous polynomials of degree l;;periodic functions with l nodes along z;;periodic functions;;eigenfunctions of position;;>∇²p = 0.
+S;;The Laplacian matters in the proof because;;*it commutes with rotations;;it is positive;;it is first order;;it vanishes at infinity;;>So rotated harmonics remain harmonic.
+S;;Y_1m is proportional to;;*the components of the unit vector;;the distance;;a constant;;the square of the unit vector;;>In the real basis ordered (y, z, x).
+S;;Y_00 is;;*constant, 1/√(4π);;zero;;cos θ;;1;;>Normalised on the unit sphere.
+S;;Number of components of all harmonics up to l_max is;;*(l_max + 1)²;;2 l_max + 1;;l_max²;;l_max(l_max+1);;>Σ(2l + 1).
+S;;Parity of Y_l under inversion is;;*(−1)^l;;always +1;;always −1;;l;;>Polynomials of degree l.
+S;;A true vector such as a force is of type;;*1o;;1e;;0e;;2e;;>It changes sign under inversion.
+S;;A torque is of type;;*1e;;1o;;0o;;2o;;>A cross product of two true vectors.
+S;;The scalar triple product a·(b×c) is of type;;*0o;;0e;;1e;;1o;;>A pseudoscalar.
+S;;An electric polarisation is of type;;*1o;;1e;;0e;;2e;;>A polar vector.
+S;;A stress tensor contains;;*0e and 2e;;1o only;;0o and 2o;;1e only;;>Symmetric rank-2 tensor.
+S;;The product 1 ⊗ 1 decomposes into;;*0 ⊕ 1 ⊕ 2;;1 ⊕ 1;;0 ⊕ 2;;2 only;;>Dot, cross and traceless symmetric products.
+S;;The dimension check for 2 ⊗ 3 gives;;*35;;12;;6;;30;;>5·7 = 3+5+7+9+11.
+S;;2 ⊗ 2 contains the scalar;;*once;;twice;;never;;five times;;>Each allowed l appears once.
+S;;Clebsch–Gordan coefficients are fixed by;;*symmetry, up to a factor;;training;;DFT;;the cutoff;;>They are not learned.
+S;;The triangle rule for l₁, l₂, l₃ is;;*|l₁ − l₂| ≤ l₃ ≤ l₁ + l₂;;l₃ = l₁ l₂;;l₃ ≤ |l₁ − l₂|;;l₁ + l₂ + l₃ = 0;;>Otherwise the coupling vanishes.
+S;;The null-space method finds C by;;*requiring invariance under several random rotations;;integrating energies;;fitting the coefficients to DFT energies of molecules;;gradient descent on data;;>The eigenvector with eigenvalue one.
+S;;Schur's lemma: an equivariant linear map from l = 1 to l = 2 is;;*zero;;the identity;;arbitrary;;orthogonal;;>Different irreps cannot be connected linearly.
+S;;Equivariant linear maps between equal irreps are;;*multiples of the identity in m;;arbitrary matrices in m;;zero;;rotations;;>Channel mixing is free.
+S;;A bias term may be added to;;*scalars only;;vectors;;all features;;no features;;>A constant vector singles out a direction.
+S;;Which nonlinearity is allowed on a vector v?;;*σ(|v|) v;;tanh(v) componentwise;;ReLU(v) componentwise;;v + 1;;>It scales the vector by an invariant.
+S;;A gate multiplies an equivariant feature by;;*a function of a scalar;;a matrix in m;;another vector componentwise;;the position;;>Equivariance is preserved.
+S;;Full tensor products up to l_max cost about;;*l_max⁶ (naively);;l_max;;l_max²;;constant;;>Three l and three m indices.
+S;;Σ_j r̂_ij over neighbours is;;*a vector feature sensitive to asymmetry;;always zero;;a scalar equal to the coordination number;;invariant under rotation;;>It vanishes only for symmetric surroundings.
+S;;In a perfect fcc crystal, l = 1 features of an atom;;*vanish by inversion symmetry;;are large;;equal the forces;;are infinite;;>Odd-parity features need broken inversion.
+S;;In graphene, the sum of the three bond unit vectors is;;*zero;;one;;√3;;along z;;>120° arrangement.
+S;;In graphene the l = 3 feature at an atom is;;*allowed to be nonzero (no inversion at the atom);;zero by inversion;;equal to l = 1;;zero, because graphene has inversion at each atom;;>The site symmetry is D₃h.
+S;;Moving a graphene atom out of plane changes the z component of Σr̂;;*linearly;;quadratically;;not at all;;exponentially;;>−3h/d to first order.
+S;;Why do z-odd features vanish for flat sheets?;;*The mirror σ_h maps the sheet to itself;;Atoms have no z coordinate;;The cutoff removes them;;They are small;;>A symmetry argument.
+S;;Rotating all inputs of an equivariant network by R rotates vector outputs by;;*R;;R²;;R⁻¹;;nothing;;>By definition.
+S;;Predicting forces as an equivariant direct output guarantees;;*correct rotation behaviour, not energy conservation;;energy conservation;;energy conservation, but not correct rotation behaviour;;symmetric Hessian;;>Two independent properties.
+S;;Data augmentation is unnecessary for rotations in exactly equivariant models because;;*rotated copies carry no new information;;rotations are rare;;the loss ignores them;;rotations change the energy only by a constant;;>The symmetry is built in.
+S;;The Wigner matrix for l = 1 in the real basis is;;*the rotation matrix up to reordering;;the identity;;diagonal;;a diagonal matrix of complex phases;;>Vectors rotate with R.
+S;;Real Wigner matrices are;;*orthogonal;;symmetric;;singular;;triangular;;>They preserve length.
+S;;A rank-3 Cartesian tensor r⊗r⊗r has how many components?;;*27;;9;;7;;10;;>Only 10 are independent by symmetry, 7 belong to l = 3.
+S;;Irreducible Cartesian tensors are obtained by;;*removing traces from symmetric tensors;;adding the trace to antisymmetric tensors;;taking determinants;;Fourier transform;;>They correspond to single l values.
+S;;For l ≤ 1, Cartesian and spherical formulations are;;*equivalent;;contradictory;;of different accuracy;;incompatible;;>A change of basis.
+S;;e3nn notation "64x0e + 32x1o" has how many numbers per atom?;;*160;;96;;64;;128;;>64·1 + 32·3.
+S;;The antisymmetric part of u ⊗ v is proportional to;;*the cross product;;the dot product;;the norm;;zero always;;>It vanishes for parallel vectors.
+S;;For identical inputs u = v, the l = 1 output of 1 ⊗ 1 is;;*zero;;maximal;;equal to u;;the norm;;>u × u = 0.
+M;;Which are valid 0e quantities?;;*Dot product of two forces;;*Dot product of two spins;;Dot product of a force and a spin;;*Norm of a displacement;;>Force·spin is odd under inversion.
+M;;Which statements on spherical harmonics hold?;;*They are orthonormal on the sphere;;*They rotate within fixed l;;They depend on distance;;*Σ_m Y² is constant;;>Only directions enter.
+M;;Which maps are equivariant?;;*v ↦ 2v;;*(u, v) ↦ u × v (with parity);;v ↦ |v|·x̂;;*v ↦ (v·v) v;;>x̂ is a fixed direction and breaks symmetry.
+M;;Benefits of equivariant features:;;*Directional information in messages;;*Better data efficiency;;Lower cost per step in general;;*Tensor-valued outputs;;>They usually cost more per step.
+M;;Which can an equivariant model predict with the correct transformation law?;;*Dipole;;*Polarisability;;*Hamiltonian blocks;;The label of an arbitrary Cartesian axis;;>Axes are conventions.
+S;;SE(3) differs from E(3) by;;*excluding reflections;;excluding translations;;including time reversal;;including scaling;;>Proper rigid motions only.
+S;;A model that is only SO(3) equivariant could give;;*different energies to mirror images;;non-invariant energies under rotation;;non-conserved energy;;different energies under translation;;>Parity is not enforced.

@@ -37,6 +37,8 @@ import sys
 from pathlib import Path
 
 import markdown
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from bank import bank_markdown
 from pygments import highlight
 from pygments.formatters import HtmlFormatter
 from pygments.lexers import TextLexer, get_lexer_by_name
@@ -51,7 +53,7 @@ NODE = shutil.which("node") or "/opt/node22/bin/node"
 
 def _asset_version() -> str:
     h = hashlib.sha1()
-    for f in sorted(list(ASSETS.glob("*")) + list(CONTENT.glob("*.md"))):
+    for f in sorted(list(ASSETS.glob("*")) + list(CONTENT.glob("*.md")) + list(CONTENT.glob("bank/*.txt")) + [TOOLS / "bank.py"]):
         if f.is_file():
             h.update(f.read_bytes())
     return h.hexdigest()[:10]
@@ -558,6 +560,9 @@ def build() -> None:
     modules = []
     for f in sorted(CONTENT.glob("[0-9][0-9]-*.md")):
         meta, body = parse_frontmatter(f.read_text())
+        if (CONTENT / "bank" / f"{f.stem[:2]}.txt").exists():        # bring the module to 100 quizzes
+            i = body.index("## Challenge questions")
+            body = body[:i] + bank_markdown(int(f.stem[:2]), body.count("\n:::quiz")) + body[i:]
         summ = meta.get("summary", "")
         modules.append({"id": f.stem, "num": int(f.stem[:2]), "title": meta.get("title", f.stem), "summary": summ,
                         "summary_short": summ.split(" Project - ")[0], "focus": meta.get("focus", ""),

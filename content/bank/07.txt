@@ -1,0 +1,53 @@
+S;;"Linear potential" means linear in;;*the coefficients;;the distances;;the number of elements;;the temperature;;>The basis functions are nonlinear in positions.
+S;;Training a linear potential with squared loss has;;*a single minimum (for full rank or ridge);;many local minima;;many equivalent minima, one per basis function;;an exponential cost;;>A convex quadratic problem.
+S;;SNAP replaces the radial basis by;;*a third angle on a 4D sphere;;Bessel functions;;splines;;Gaussians;;>θ₀ grows linearly with r.
+S;;Functions on the 3-sphere are expanded in;;*Wigner U-matrices of SU(2);;Legendre polynomials only;;plane waves;;Laguerre functions;;>Hyperspherical harmonics.
+S;;Half-integer j values appear in SNAP because;;*SU(2) representations are used;;electrons have spin 1/2;;of time reversal;;of rounding;;>They are needed for completeness on the 3-sphere.
+S;;The number of SNAP bispectrum components for 2J_max = 6 is;;*30;;55;;14;;91;;>Standard counting: 5, 14, 30, 55 for 2J = 2, 4, 6, 8.
+S;;SNAP distinguishes elements through;;*weights in the density and element-specific coefficients;;separate cutoffs only;;atomic masses;;separate three-dimensional spheres for every pair of atoms;;>A single density may be ambiguous for alloys.
+S;;qSNAP remains linear because;;*products of bispectrum components are treated as new features;;products are ignored;;the quadratic terms are fixed in advance and never fitted to data;;coefficients are squared;;>The fit is linear in α and β.
+S;;A ZBL term is added to SNAP for;;*close collisions;;long-range forces;;magnetism;;bending;;>Radiation damage reaches very short distances.
+S;;M_{μ,0} in MTP is;;*a scalar density of neighbours;;a vector pointing to the neighbours;;a matrix;;an energy;;>ν = 0 has no indices.
+S;;M_{μ,1} transforms under rotation as;;*a vector;;a scalar;;a rank-2 tensor;;a spinor;;>One factor of r.
+S;;M_{μ,2} has how many independent components?;;*6;;9;;3;;5;;>A symmetric 3 × 3 matrix.
+S;;The rank-2 moment contains angular momenta;;*l = 0 and l = 2;;l = 1 only;;l = 0, 1, 2;;l = 2 only;;>Trace plus traceless symmetric part.
+S;;Which contraction is invariant?;;*M₂ : M₂;;M₂ alone;;M₁ alone;;the xx component of M₂;;>All indices must be paired.
+S;;The body order of M₁·M₁ is;;*3;;2;;4;;1;;>Two neighbours plus the centre.
+S;;The body order of M₁ᵀ M₂ M₁ is;;*4;;3;;5;;2;;>Three moments, three neighbours.
+S;;The first fundamental theorem of invariant theory for O(3) states that invariant polynomials are functions of;;*scalar products of the vectors;;cross products;;components;;angles in radians;;>This gives completeness of MTP contractions.
+S;;The "level" of an MTP controls;;*the size of the basis;;the cutoff;;the number of atoms;;the time step;;>Higher levels contain more contractions.
+S;;Typical MTP levels in practice are;;*about 10 to 28;;1 to 2;;100 to 200;;1000;;>Accuracy and cost rise with level.
+S;;Radial coefficients of MTP are;;*nonlinear parameters optimised iteratively;;fixed constants;;taken from tabulated atomic wavefunctions;;measured;;>Only the ξ are strictly linear.
+S;;The extrapolation grade in MTP is computed from;;*the inverse of the active-set matrix;;committee variance;;the largest eigenvalue of the dynamical matrix;;the band gap;;>γ = max|bᵀA⁻¹|.
+S;;MLIP-3 differs from MLIP-2 notably by;;*selecting local environments from large cells for training;;using neural networks;;training a neural network on top of the moment tensors;;removing active learning;;>Neighbourhood mode.
+S;;A cubic B-spline basis function is nonzero over;;*4 knot intervals;;1 interval;;all intervals;;2 intervals;;>So at each r only 4 functions contribute.
+S;;Evaluating a cubic UF2 potential costs per pair;;*4 terms regardless of resolution;;one term per knot;;a matrix inversion;;an exponential number of terms;;>Compact support.
+S;;Evaluating a UF3 three-body term needs;;*4³ = 64 products;;4 products;;12 products;;256 products;;>Three spline directions.
+S;;The curvature penalty in UF potentials favours;;*smooth functions;;short cutoffs;;large energies;;many elements;;>It penalises second differences of coefficients.
+S;;A useful feature of UF2 for the user is;;*the learned pair function can be plotted;;it contains the electrostatic interaction exactly;;it never needs data;;it is exact for metals;;>Interpretability.
+S;;The cubic B-spline at its central knot has value;;*2/3;;1;;1/2;;1/6;;>Its neighbours have 1/6 each; the sum is 1.
+S;;Uniform B-splines sum at every r to;;*1;;0;;the number of knots;;r;;>Partition of unity.
+S;;Which method is best for billion-atom shock simulations?;;*SNAP on GPUs;;GAP;;sGDML;;A deep message-passing network;;>SNAP has highly optimised kernels.
+S;;A linear model's forces are obtained from;;*−Σ c_k ∂B_k/∂r;;−Σ ∂c_k/∂r;;numerical differentiation only;;a second model;;>Analytic gradients of the basis.
+S;;Correlated basis functions cause;;*ill-conditioned least squares;;non-conservative forces;;larger cutoffs;;symmetry errors;;>Regularise or orthogonalise.
+S;;If the number of coefficients exceeds the number of independent labels, use;;*regularisation;;a larger time step;;fewer data;;no forces;;>Otherwise the fit is underdetermined.
+S;;Why are MTPs popular for 2D thermal conductivity?;;*Accurate forces with few data and moderate cost;;They are quantum mechanical;;They include electrons;;They include the electronic part of the conductivity;;>Together with active learning.
+S;;For graphene, what does a nearest-neighbour pair potential give for bending rigidity?;;*Zero to harmonic order;;1.5 eV;;Infinity;;A negative value;;>Tilting bonds changes lengths only to higher order.
+S;;Which additional configurations improve an MTP for strain at failure?;;*Highly strained and partially broken cells;;More frames at 100 K;;Additional frames of the unstrained sheet at 100 K;;Unstrained supercells;;>The relevant environments must be sampled.
+S;;A quadratic function of linear features has how many cross terms for K features (including squares)?;;*K(K+1)/2;;K²;;2K;;K!;;>Unordered pairs with repetition.
+S;;Trimming a basis by removing features with small coefficients requires;;*features on a common scale;;random order;;a neural network;;large forces;;>Otherwise magnitudes are not comparable.
+S;;The bispectrum is insensitive to;;*which atom is called neighbour 1;;distances;;angles;;the element of neighbours when weights differ;;>Permutation invariance.
+S;;Linear models can represent nonlinear physics because;;*their basis functions are nonlinear in positions;;all physical energies are linear in the atomic positions;;they have many layers;;forces are linear in energy;;>Like a Taylor or Fourier series.
+S;;Compared with GAP, prediction cost of a linear potential;;*does not depend on the number of training environments;;grows with training data;;grows with the square of the number of training environments;;is quadratic in atoms;;>Only the number of basis functions matters.
+S;;Pre-computing AᵀA and Aᵀy allows;;*refitting with new weights or data without storing A;;exact arithmetic;;adding elements;;computing uncertainties without any training structures;;>Rows can be accumulated.
+S;;What limits UF3 for strongly covalent amorphous carbon?;;*Missing four-body and higher terms;;Too many spline knots in the pair term;;Its smoothness;;The cutoff function;;>Dihedral-type information is absent.
+S;;Chebyshev polynomials are used in radial bases since;;*they are well conditioned on a finite interval;;they vanish at zero;;they automatically vanish at the cutoff radius;;they include angles;;>Near-optimal approximation properties.
+M;;Which potentials are linear in (most of) their coefficients?;;*SNAP;;*UF3;;*Linear ACE;;SchNet;;>SchNet is a deep network.
+M;;Which statements on MTP are right?;;*Cost linear in neighbours;;*Systematically improvable;;Limited to three-body terms;;*Active learning by D-optimality;;>Contractions reach any body order.
+M;;Which are true for B-splines?;;*Compact support;;*Smooth to second derivative (cubic);;Global support;;*Fast evaluation;;>Each function touches only four intervals.
+M;;Advantages of convex training:;;*Reproducible result;;*No dependence on random initial weights;;Zero bias;;*Fast refitting;;>Bias depends on the basis.
+M;;Which risks remain with linear potentials?;;*Extrapolation;;*Insufficient basis;;Local minima of the loss;;*Inconsistent labels;;>Convexity removes only the third.
+S;;ZBL repulsion should be switched off smoothly before;;*the region covered by training data;;the cutoff of 10 Å;;the second shell of a liquid only;;zero distance;;>Otherwise it is counted twice.
+S;;For a binary alloy a linear potential normally has separate coefficients for;;*each central element;;each atom;;each temperature;;each cell;;>Atomic energies depend on the species.
+S;;Which test shows that a basis, not data, limits accuracy?;;*Training error equals test error and both are large;;Training error is zero;;Test error is much larger than training error;;The loss is negative;;>Underfitting.
+S;;Going from 2J_max = 6 to 8 in SNAP mainly increases;;*angular and radial resolution, and cost;;the cutoff radius and the range of forces;;the number of elements;;the range of forces;;>More bispectrum components.

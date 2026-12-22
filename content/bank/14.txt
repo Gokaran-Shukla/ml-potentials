@@ -1,0 +1,53 @@
+S;;Attention coefficients must be;;*invariant under rotation;;vectors;;negative;;equal for all neighbours;;>They multiply equivariant values.
+S;;Softmax weights over neighbours sum to;;*1;;0;;the number of neighbours;;the energy;;>By normalisation.
+S;;A consequence of softmax normalisation for a dimer near the cutoff is;;*full weight until the neighbour disappears, unless an envelope is applied;;zero weight always;;a weight that decreases smoothly to zero even without any envelope function;;exact smoothness;;>The single weight is 1 for any distance.
+S;;eSCN aligns each edge with;;*the z axis;;the x axis of the cell;;the largest force;;the dipole;;>Then only m = 0 harmonics survive.
+S;;The remaining symmetry in the aligned frame is;;*rotation about the edge;;full SO(3);;inversion only;;none;;>SO(2).
+S;;Maps commuting with SO(2) act on (m, −m) pairs as;;*multiplication by a complex number;;arbitrary 2 × 2 matrices;;zero;;reflections only;;>Scaling plus rotation.
+S;;The eSCN trick reduces the scaling with l_max from sixth to;;*third power;;first power;;fifth power;;second power;;>Dominated by the rotations.
+S;;The price of eSCN per edge is;;*two Wigner rotations;;a DFT step;;a matrix inversion;;a sort;;>To the edge frame and back.
+S;;High l_max mainly improves;;*angular resolution;;the cutoff;;the time step;;long-range forces;;>Fine directional features.
+S;;eSEN's design goal was;;*a smooth, conservative energy surface;;the smallest model;;direct forces;;the smallest possible number of parameters;;>Tested by energy conservation and phonons.
+S;;Which feature of a model harms energy conservation?;;*A maximum number of neighbours;;A smooth envelope;;Conservative forces;;A twice differentiable activation;;>Edges are dropped abruptly.
+S;;UMA is built on;;*the eSEN backbone;;SchNet;;GAP;;NEP;;>With a mixture of linear experts.
+S;;The mixture weights in UMA depend on;;*composition, charge, spin and task;;each atom's position;;the time step;;the random seed;;>Global information only.
+S;;Merging experts before MD gives;;*the cost of a single model;;higher accuracy;;non-conservative forces;;more memory use;;>Weights are constant during the run.
+S;;GRACE stands for;;*graph atomic cluster expansion;;gradient-corrected energy;;group-averaged convolution;;general reactive ACE;;>By the group that introduced ACE.
+S;;GRACE-1L is;;*local, with one layer;;a one-element model;;limited to l = 1;;non-equivariant;;>2L and 3L are semi-local.
+S;;ORB models learn rotational symmetry;;*from data (approximately);;exactly by construction;;not at all;;through Clebsch–Gordan coefficients;;>Unconstrained architecture.
+S;;A conservative ORB variant differs from a direct one by;;*computing forces as energy gradients;;using a longer cutoff in every layer;;a longer cutoff;;being equivariant;;>It costs a backward pass.
+S;;PET is;;*an unconstrained transformer on edges;;a kernel method;;a linear potential;;a classical force field;;>Point edge transformer.
+S;;PET-MAD was trained on;;*a compact and diverse dataset (MAD);;OMat24 only;;experimental data;;all 10⁸ structures of the OMat24 dataset;;>With PBEsol labels.
+S;;Direct forces have a nonzero curl in general because;;*nothing forces the Jacobian to be symmetric;;the neighbour list is rebuilt during the run;;atoms rotate;;of the cutoff;;>Only gradients have symmetric Jacobians.
+S;;Work around a closed loop is zero for;;*conservative forces only;;all forces;;direct forces;;friction;;>The definition of a potential force.
+S;;The dynamical matrix from a direct-force model may have;;*complex eigenvalues;;only positive eigenvalues;;no eigenvalues;;integer eigenvalues;;>It need not be Hermitian.
+S;;Symmetrising the Hessian of a direct-force model;;*hides the defect without curing it;;makes the model conservative;;is exact;;improves the energy;;>MD still uses the raw forces.
+S;;Direct forces save;;*the backward pass;;the neighbour list;;the forward pass;;training data;;>About a factor 2–3 in time.
+S;;A sensible use of direct forces is;;*pre-relaxation followed by a conservative finish;;NVE dynamics;;long NVE runs for vibrational spectra and transport;;elastic constants;;>Final results come from the gradient model.
+S;;DeNS denotes;;*denoising non-equilibrium structures as an auxiliary task;;a density functional;;a neighbour search;;density-dependent nonlocal screening of the Coulomb interaction;;>Improves training of large equivariant models.
+S;;Pre-training with direct forces and fine-tuning with gradients;;*saves training time;;is impossible;;breaks symmetry;;needs no data;;>Used for eSEN.
+S;;Denoising pretraining asks the network to;;*predict the noise added to positions;;predict the electronic charge density;;filter energies;;predict charges;;>Related to learning a force field near minima.
+S;;Matbench Discovery's κ_SRME penalises;;*rough energy surfaces;;small models;;slow models;;2D structures;;>It tests second and third derivatives.
+S;;Rotational averaging at inference;;*reduces symmetry error at higher cost;;removes symmetry error at no extra cost;;makes forces direct;;needs retraining;;>Average over a grid or random rotations.
+S;;A 3 meV rotation error per cell matters when computing;;*stacking energies of bilayers;;cohesive energies;;melting temperatures of metals;;bulk moduli to 10 %;;>Comparable in size to the signal.
+S;;TACE and HotPP use;;*irreducible Cartesian tensors;;splines;;kernels;;random features;;>No spherical harmonics required.
+S;;EquiformerV2 increased l_max to 6 thanks to;;*eSCN convolutions;;smaller cutoffs;;float16;;fewer atoms;;>The cost became manageable.
+S;;The number of parameters of leading 2026 models ranges from;;*a few million to hundreds of millions;;exactly one million to two million parameters;;1 to 10 billion only;;exactly one million;;>Small ones can be competitive.
+S;;More parameters in a universal model;;*increase cost and need more data to pay off;;always reduce error;;always lower the error at the same speed;;guarantee stability;;>See the accuracy–cost front.
+S;;Distillation trains;;*a small fast model on labels from a large one;;a large model on DFT;;a large slow model on labels from a small one;;a model without labels;;>Useful for large-scale MD.
+S;;Which test measures smoothness directly?;;*NVE energy drift versus time step;;Test energy MAE;;Training loss;;Number of parameters;;>Discontinuities produce drift.
+S;;A hard cap on neighbours breaks crystal symmetry since;;*degenerate shells are cut arbitrarily;;caps are too large;;atoms are identical;;of rounding errors only;;>Some of equal-distance neighbours are dropped.
+S;;An envelope with p = 6 in attention values ensures;;*the message vanishes smoothly at the cutoff;;weights sum to 2;;faster convergence;;the attention weights add up to exactly two;;>Together with weighted softmax.
+S;;Fine-tuning a direct-force model into a conservative one requires;;*training with gradients of the energy;;only new data;;only a change of the output file format;;removing attention;;>The energy head must be consistent.
+S;;In the curl experiment, a rotational force of 2.6 meV/Å caused;;*steady heating;;no effect;;cooling to zero;;a phase transition;;>Energy rose linearly with time.
+S;;Random, uncorrelated force errors in NVE lead to;;*a random-walk increase of energy;;exact conservation;;cooling;;oscillation only;;>Like Langevin noise without friction.
+S;;The accuracy–speed Pareto front contains models that;;*no other model beats in both accuracy and speed;;are most accurate;;are both the largest and the most recent in the benchmark;;are largest;;>Choose along the front by need.
+S;;DPA-4 uses;;*SO(2) convolutions in edge-local frames;;three-dimensional B-splines on a fixed grid;;B-splines;;4D harmonics as in SNAP;;>An SE(3)-equivariant network.
+M;;Which models are exactly rotation equivariant (up to numerics)?;;*eSEN;;*MACE;;ORB;;*GRACE;;>ORB is unconstrained.
+M;;Which design choices support smooth MD?;;*Envelope in all messages;;*No neighbour cap;;*Smooth activations;;Direct force head;;>The last loses conservation.
+M;;Which tasks demand conservative forces?;;*NVE MD;;*Phonons;;*Free energies;;Coarse pre-relaxation;;>The last tolerates errors.
+M;;Which are steps of the eSCN convolution?;;*Rotate features to the edge frame;;*Apply SO(2)-linear maps;;*Rotate back;;Average over all rotations;;>No averaging is needed.
+M;;Which can be learned approximately from data instead of built in?;;*Rotation symmetry;;*Smoothness;;Permutation symmetry in a sum readout;;*Energy conservation;;>A sum is permutation invariant exactly.
+S;;Rotation augmentation multiplies;;*the effective amount of training needed;;the number of DFT calculations;;the cutoff;;the body order;;>Labels are reused with rotated inputs.
+S;;Compared with early universal models, the 2025–2026 generation improved mostly through;;*larger off-equilibrium datasets and smoother architectures;;better pseudopotentials;;replacing neural networks with classical force fields again;;removing forces;;>OMat24 and conservative training.
+S;;The review of 2026 interprets most MLIPs as;;*different evaluations of a graph cluster expansion;;unrelated methods;;unrelated methods without a common mathematical basis;;classical potentials;;>Products or learned updates create many-body terms.

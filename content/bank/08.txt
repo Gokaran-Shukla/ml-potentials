@@ -1,0 +1,53 @@
+S;;ACE stands for;;*atomic cluster expansion;;adaptive cutoff energy;;angular correlation energy;;atomic charge equilibration;;>Introduced by Drautz in 2019.
+S;;The one-particle basis of ACE is;;*R_nl(r) Y_lm(r̂) times a species factor;;exp(ik·r) times a plane-wave coefficient;;a Gaussian network;;a B-spline of angles;;>One neighbour at a time.
+S;;The atomic base A_iv is;;*the sum of a basis function over neighbours;;a product over neighbours;;an average over atoms;;the product of basis functions over all neighbours;;>The projection of the neighbour density.
+S;;"ν" in ACE counts;;*the number of neighbours correlated;;the number of message-passing layers;;elements;;radial functions;;>Body order is ν + 1.
+S;;Why are products of A complete?;;*Products of complete one-particle functions span functions of several particles;;Products of A are eigenfunctions of the electronic Hamiltonian of the crystal;;Because of the cutoff;;By numerical tests only;;>Then symmetrisation keeps the invariant part.
+S;;The restricted and unrestricted sums over j ≠ k differ by;;*a function of one neighbour;;a constant;;a four-body term;;nothing;;>The diagonal j = k.
+S;;The cost of computing all A_iv is proportional to;;*neighbours × basis size;;neighbours squared;;basis size cubed;;number of atoms squared;;>One pass per neighbour.
+S;;Permutation invariance of A follows from;;*summation;;the Clebsch–Gordan coefficients;;the cutoff;;normalisation;;>Order of terms is irrelevant.
+S;;Rotation invariance of B follows from;;*coupling to total angular momentum zero;;summation over neighbours;;the radial basis;;linear regression;;>Generalised Clebsch–Gordan coefficients.
+S;;For ν = 3, allowed (l₁, l₂, l₃) satisfy;;*the triangle rule and even sum;;l₁ = l₂ = l₃;;an odd sum;;l₁ + l₂ = l₃ only;;>Even sum for inversion symmetry.
+S;;Is (1, 2, 4) an allowed ν = 3 triple?;;*No, it violates the triangle rule;;Yes, because the sum 1 + 2 + 4 is odd;;Only for metals;;Only in 2D;;>4 > 1 + 2.
+S;;Is (1, 1, 2) allowed?;;*Yes;;No, odd sum;;No, triangle rule;;Only without inversion;;>Sum 4 is even and 2 ≤ 1 + 1.
+S;;The group-averaging operator P satisfies;;*P² = P;;P² = 0;;P² = −P;;P⁻¹ = P for all ranks;;>It is a projector.
+S;;SOAP corresponds to ACE with;;*ν = 2;;ν = 1;;ν = 3;;ν = 4;;>Power spectrum.
+S;;SNAP corresponds to ACE with;;*ν = 3;;ν = 2;;ν = 1;;ν = 5;;>Bispectrum.
+S;;A pair potential corresponds to;;*ν = 1;;ν = 0;;ν = 2;;ν = 3;;>Only A_{n00} appears.
+S;;EAM is described by;;*a nonlinear function of a ν = 1 expansion;;ν = 2 linear;;ν = 3 linear;;a linear combination of ν = 3 invariants;;>The embedding function acts on A_{000}.
+S;;The number of symmetric products of order 2 from K functions is;;*K(K+1)/2;;K²;;2K;;K;;>Order does not matter.
+S;;Total-degree truncation limits;;*Σ(n + w l) over the factors;;the number of atoms;;the cutoff;;the number of layers;;>Fewer functions at high ν.
+S;;Higher ν usually uses;;*smaller n_max and l_max;;larger n_max and l_max;;no angular terms;;longer cutoffs;;>High-order contributions are smoother and smaller.
+S;;Homometric structures have the same;;*multiset of pair distances or angles;;crystal structure and total DFT energy;;volume;;symmetry group;;>Known from the phase problem.
+S;;Four-body terms resolved the example because;;*they contain products of three density components with phases;;they include the absolute orientation of the sheet in the laboratory frame;;they use a longer cutoff;;they are nonlinear in energy;;>Triple correlations carry phase information.
+S;;Descriptor degeneracy matters less in practice since;;*neighbouring atoms' descriptors usually differ;;DFT is approximate;;the total energy does not depend on descriptors;;it is a rounding error;;>Total energy sums over all environments.
+S;;PACE is;;*a fast implementation of ACE;;a DFT code;;a database of DFT calculations;;a thermostat;;>Used in LAMMPS.
+S;;pacemaker is used to;;*fit ACE models;;visualise crystals;;compute k-points;;run VASP;;>It handles nonlinear embeddings and ladder fitting.
+S;;The recursive evaluator reuses;;*lower-order products;;forces of the last step;;DFT densities;;neighbour lists of other atoms;;>One multiplication per new product.
+S;;The Finnis–Sinclair-like form uses;;*φ₁ + sign·√|φ₂|-type combinations;;products of energies;;tanh layers;;Fourier series;;>Two expansions, one under a root.
+S;;Ladder fitting means;;*adding basis functions step by step while refitting;;raising the temperature;;increasing the cutoff each MD step;;training on layers;;>It stabilises nonlinear fits.
+S;;Smoothness priors in linear ACE penalise;;*basis functions with high n and l more strongly;;all functions equally;;low-degree functions;;basis functions with low n and l more strongly;;>Rough functions need strong evidence.
+S;;Which ACE parameter most affects angular resolution?;;*l_max;;n_max;;r_c;;the batch size;;>Radial resolution comes from n_max.
+S;;An l = 0 only model of silicon misses;;*angular forces;;bond length;;cohesion;;momentum conservation;;>No information on θ.
+S;;Expanding (cos θ − cos θ₀)² in Legendre polynomials gives nonzero terms up to;;*l = 2;;l = 1;;l = 4;;infinite l;;>Degree two in cos θ.
+S;;The project's error dropped strongly up to l = 2 because;;*the reference has exactly that angular content;;l = 3 is not implemented;;the data were 2D;;higher harmonics cannot be evaluated numerically;;>DFT would need more.
+S;;Forces in ACE need the derivative of ε_i with respect to;;*A_iv, then of φ_v with respect to r;;the coefficients;;the DFT density;;the lattice vectors, then of the cell volume;;>Chain rule in two stages.
+S;;The number of A functions for one element, n_max = 5 and l ≤ 2 is;;*45;;15;;30;;9;;>5 × (1 + 3 + 5).
+S;;For real spherical harmonics, the ν = 2 invariant is;;*Σ_m A_nlm A_n′lm;;Σ_m (−1)^m A_nlm;;A_nl0²;;Π_m A_nlm;;>The factor (−1)^m belongs to complex harmonics.
+S;;Species enter ACE as;;*an additional index of the one-particle basis;;a separate network;;a constant energy only;;a separate cutoff function for every atom;;>δ_{zZ_j}, or a learned embedding.
+S;;The number of ν = 2 functions with S neighbour species scales as;;*S²;;S;;S³;;constant;;>Two species indices.
+S;;Tensor-decomposed (low-rank) ACE solves;;*the growth of the basis with the number of elements;;long-range forces;;the conditional convergence of the Coulomb sum;;spin symmetry;;>Used in MACE and GRACE.
+S;;A magnetic ACE extends φ by;;*functions of the moments m_j;;charges only;;extra layers;;the positions of the electrons;;>With separate or joint coupling depending on SOC.
+S;;Vector-valued properties (dipoles) can be expanded by coupling to;;*L = 1;;L = 0;;L = 2;;no coupling;;>Equivariant ACE.
+S;;Which statement on self-interaction is right?;;*Keeping it changes coefficients of lower orders only;;It violates energy conservation;;It must be removed for accuracy;;It equals the DFT self-interaction error;;>With a sufficiently complete basis.
+S;;Compared with GAP, PACE prediction is;;*much faster at similar accuracy;;much slower but far more accurate;;never accurate;;non-conservative;;>One to two orders of magnitude.
+S;;The carbon ACE covers;;*graphene, graphite, diamond and defects;;carbon monoxide, methane and benzene only;;only diamond;;only nanotubes;;>One model for sp² and sp³ carbon.
+S;;A useful extra term for layered carbon is;;*a long-range pair or dispersion contribution;;an explicit spin–orbit coupling correction;;a charge equilibration;;a time-reversal term;;>The ACE cutoff misses the tail.
+S;;Linear ACE uncertainty can be computed from;;*the posterior covariance or extrapolation grade;;only a committee;;nothing;;a second model trained on the same coefficients;;>As for every linear model.
+M;;Which are steps of the ACE construction?;;*Choose a one-particle basis;;*Sum over neighbours;;*Take products;;Diagonalise the Hamiltonian;;>Then couple to invariants.
+M;;Which invariants exist for ν = 2?;;*(l, l) with l = 0;;*(l, l) with l = 3;;(1, 2);;(0, 1);;>Only equal l values.
+M;;Which descriptors are complete in the limit of infinite basis and order?;;*ACE;;*MTP;;SOAP power spectrum alone;;Radial symmetry functions;;>The others have fixed body order.
+M;;Which factors reduce the cost of ACE?;;*The density trick;;*Recursive products;;Explicit triplet loops;;*Splined radial functions;;>Explicit loops are what is avoided.
+M;;Raising the correlation order;;*adds many-body information;;*increases the number of coefficients;;extends the cutoff;;*may require stronger regularisation;;>The cutoff is independent.
+S;;The multiplicity label q appears when;;*several independent couplings give the same (l₁…l_ν) → 0;;elements are mixed;;the cell is periodic;;the number of neighbours is larger than the number of radial functions;;>From ν = 4 on.
+S;;The bias–variance trade-off in ACE is controlled by;;*basis size and regularisation;;time step;;cell shape;;number of processors;;>Larger bases reduce bias and increase variance.

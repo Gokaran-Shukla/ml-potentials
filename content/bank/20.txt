@@ -1,0 +1,52 @@
+S;;The first validation of a bulk potential is usually;;*the energy–volume curve of relevant phases;;the band structure;;the electronic band structure along symmetry lines;;the dielectric constant;;>Quick and informative.
+S;;The Birch–Murnaghan equation uses;;*Eulerian finite strain;;Lagrangian velocity;;phonons;;the density of states;;>Third order in f.
+S;;The bulk modulus is;;*V ∂²E/∂V²;;∂E/∂V;;−∂E/∂V;;V/E;;>At the equilibrium volume.
+S;;Pressure is;;*−∂E/∂V;;∂²E/∂V²;;E/V;;V ∂E/∂V;;>At T = 0.
+S;;A cubic crystal has how many independent elastic constants?;;*3;;2;;6;;21;;>C₁₁, C₁₂, C₄₄.
+S;;A hexagonal crystal has;;*5;;3;;9;;2;;>C₁₁, C₁₂, C₁₃, C₃₃, C₄₄.
+S;;A triclinic crystal has;;*21;;6;;9;;36;;>Symmetric 6 × 6 matrix.
+S;;An isotropic solid has;;*2;;3;;1;;5;;>For example bulk and shear modulus.
+S;;Zener anisotropy A = 2C₄₄/(C₁₁ − C₁₂) equals 1 for;;*an elastically isotropic crystal;;every cubic crystal;;diamond;;a liquid;;>Tungsten is close to 1.
+S;;Internal relaxation under shear is described by;;*the Kleinman parameter;;the Grüneisen parameter;;the Born charge;;the Debye length;;>In diamond and zincblende.
+S;;The dynamical matrix is;;*Hermitian;;antisymmetric;;always real;;singular at all q;;>Hence ω² is real.
+S;;A crystal with p atoms per cell has how many branches?;;*3p;;p;;3;;6p;;>Three acoustic and 3p − 3 optical.
+S;;Silicon (2 atoms per primitive cell) has optical branches:;;*3;;6;;0;;2;;>3·2 − 3.
+S;;An imaginary frequency means;;*the structure is unstable against that mode;;a numerical impossibility;;a very high frequency;;the mode has an infinite vibration frequency;;>Negative curvature.
+S;;Real imaginary modes at the zone boundary often signal;;*a cell-doubling distortion;;wrong units;;a perfect crystal;;a gas;;>Follow the eigenvector.
+S;;The displacement for finite-difference phonons is typically;;*0.01 Å;;1 Å;;10⁻⁸ Å;;0.5 Å;;>Balance between noise and anharmonicity.
+S;;Supercell size in phonon calculations limits;;*the range of force constants;;the number of branches;;the masses;;the temperature;;>Must exceed the interaction range.
+S;;The harmonic free energy contains;;*zero-point energy and an entropy term;;only zero-point energy;;electronic entropy;;the electronic entropy and the band gap;;>Per mode.
+S;;In the quasi-harmonic approximation frequencies depend on;;*volume;;temperature explicitly;;time;;amplitude;;>Temperature enters through occupation.
+S;;Quasi-harmonic theory fails for;;*strongly anharmonic crystals near transitions;;diamond at 300 K;;low temperature;;stiff crystals far below their Debye temperature;;>Explicit phonon–phonon effects.
+S;;The Grüneisen parameter is;;*−∂ln ω/∂ln V;;∂ω/∂T;;ω/V;;C/V;;>Volume sensitivity of a mode.
+S;;A positive average Grüneisen parameter gives;;*positive thermal expansion;;negative expansion;;no expansion;;melting;;>α ∝ γC/BV.
+S;;Lattice thermal conductivity at high T falls as;;*1/T;;T;;T³;;constant;;>Umklapp scattering grows with occupation.
+S;;In κ = Σ c v² τ, the third-order force constants determine;;*τ;;c;;v;;the volume;;>Scattering rates.
+S;;Diamond has high κ because of;;*light atoms, stiff bonds and weak anharmonicity;;heavy atoms;;free electrons;;heavy atoms, soft bonds and strong anharmonicity;;>High velocities and long lifetimes.
+S;;The Wigner (coherence) contribution to κ matters in;;*complex crystals and glasses;;diamond;;pure copper;;silicon at 300 K;;>Overlapping branches.
+S;;Vacancy formation energy in an N-atom cell is;;*E(N−1) − (N−1)/N · E(N);;E(N) − E(N−1);;E(N)/N;;E(N−1)/N;;>Removed atom goes to the bulk reservoir.
+S;;A migration barrier is computed by;;*nudged elastic band or dimer methods;;Ewald sums;;Birch–Murnaghan fits;;Birch–Murnaghan or Vinet fits;;>Saddle-point search.
+S;;Surface energy uses the factor 1/2A because;;*a slab has two surfaces;;of spin;;the cell is doubled;;atoms are shared;;>Top and bottom.
+S;;If slab energies are fitted, bulk energy should come from;;*a consistent calculation or slope of E(N);;another functional;;experiments;;a calculation with a different functional;;>Otherwise the surface energy diverges with thickness.
+S;;Stacking-fault energies in fcc metals test;;*small energy differences of second-neighbour stackings;;strong bonds;;magnetism;;large energy differences between broken nearest-neighbour bonds;;>Requires a cutoff beyond the first shells.
+S;;fcc and hcp differ first in;;*the third-neighbour shell;;the first shell count;;the second-neighbour shell count;;density of ideal packing;;>hcp has 2 neighbours at √(8/3) d.
+S;;Short-range order in alloys is explored by;;*Monte Carlo swaps;;phonons;;NVE only;;Ewald;;>Diffusion is too slow for MD.
+S;;The melting temperature depends on;;*free energies of solid and liquid;;the lattice constant only;;the cutoff only;;the mass only;;>Equality of Gibbs energies.
+S;;Amorphous silicon requires quench rates;;*as slow as affordable, e.g. 10¹¹ K/s;;as fast as possible;;of 1 K/s in MD;;as fast as possible, e.g. 10¹⁵ K/s;;>MLIPs made slow quenches possible.
+S;;Ionic conductors: the relevant event is;;*a hop over a barrier;;a phonon;;a magnon;;an electron transition;;>Rare on the MD time scale.
+S;;Arrhenius plots of D give;;*the activation energy;;the band gap;;the bulk modulus;;the mass;;>Slope −E_a/k_B.
+S;;For shock simulations the potential must be accurate at;;*high compression;;low density;;0 K;;surfaces only;;>Include compressed cells.
+S;;Radiation damage requires;;*a ZBL-type short-range repulsion;;long-range dispersion;;magnetic terms;;2D elasticity;;>Collisions at keV energies.
+S;;Cu is well described by local MLIPs because;;*screening is strong;;it is an insulator;;it is layered;;it is light;;>Metallic screening.
+S;;For NaCl, a purely short-range MLIP fails for;;*LO phonons at Γ;;the lattice constant;;the density of the melt entirely;;momentum conservation;;>Non-analytic term.
+S;;For bcc iron near T_C you need;;*spin degrees of freedom;;dispersion;;a longer cutoff only;;more k-points only;;>Magnetic disorder drives the physics.
+S;;High-throughput screening is best done with;;*a universal model with high F1;;a kernel model for a single molecule;;sGDML;;ReaxFF;;>Followed by DFT checks.
+S;;Polymorph energy differences are often;;*1–10 meV/atom;;1 eV/atom;;0.1 eV per electron;;100 meV/atom at least;;>Near the error of models.
+S;;Common-tangent construction gives;;*the transition pressure;;the elastic constants;;the Debye temperature;;the diffusion constant;;>Equal enthalpies.
+S;;The Debye temperature is high for;;*stiff, light crystals;;soft, heavy crystals;;liquids;;all metals;;>ω_D ∝ √(k/M).
+S;;In the silicon project, adding vacancy data;;*repaired the vacancy energy and slightly changed C₁₂;;ruined all properties;;made the vacancy energy worse and left all else unchanged;;fixed the lattice constant;;>Trade-offs of a small model.
+S;;Mechanical stability of a cubic crystal under zero stress requires all of;;*C₁₁ − C₁₂ > 0, C₁₁ + 2C₁₂ > 0, C₄₄ > 0;;C₁₁ > 0 only;;C₁₂ − C₁₁ > 0, C₁₁ − 2C₁₂ > 0, C₄₄ < C₁₂;;C₄₄ > C₁₁;;>Born criteria.
+M;;Which properties depend on second derivatives only?;;*Elastic constants;;*Harmonic phonons;;Thermal conductivity;;Thermal expansion;;>The others need third order.
+M;;Which data help surfaces?;;*Slabs of several orientations;;*Cleaved and relaxed layers;;Perfect bulk only;;*Low-coordination clusters;;>Missing neighbours must be seen.
+M;;Which bulk properties can a good MLIP predict?;;*Melting point;;*Phonon dispersion;;Optical absorption;;*Diffusion barriers;;>Optics needs electrons.
+M;;Convergence tests for κ from the Boltzmann equation:;;*q-point mesh;;*Cutoff of third-order force constants;;*Supercell size;;Spin polarisation of silicon;;>Silicon is non-magnetic.

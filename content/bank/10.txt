@@ -1,0 +1,52 @@
+S;;In a crystal graph, edges connect;;*atoms closer than the cutoff, including images;;only atoms joined by a chemical bond in the file;;only chemical bonds;;only different elements;;>No bond definition is required.
+S;;A crystal graph is a multigraph because;;*one pair of atoms can be linked through several images;;atoms have several colours;;edges have weights;;every atom carries several different features at once;;>Each image gives its own edge.
+S;;The message function M acts on;;*edges;;cells;;the total energy;;k-points;;>It combines sender, receiver and distance.
+S;;The update function U acts on;;*nodes;;edges only;;the loss;;the cell;;>h_i ← U(h_i, m_i).
+S;;The readout must be a sum over atoms to be;;*size extensive;;rotation invariant;;smooth;;fast;;>An average would make the energy intensive.
+S;;Averaging node features is suitable for;;*intensive properties;;total energies;;forces;;stress;;>For example band gaps or formation energies per atom.
+S;;Initial node features depend on;;*the element only;;the forces;;the coordination;;the temperature;;>Environment information enters through messages.
+S;;Learned element embeddings of chemically similar elements tend to;;*lie close to each other;;be orthogonal;;be identical;;be random after training;;>The network discovers periodic trends.
+S;;After T layers the maximal distance of influence is;;*T·r_c;;r_c;;r_c^T;;T/r_c;;>Triangle inequality.
+S;;Two sheets separated by more than r_c;;*exchange no messages;;exchange messages after enough layers;;merge into one graph;;repel;;>No edge, no path.
+S;;SchNet's filter W(r) is;;*a network of radial basis functions;;a fixed Gaussian;;a fixed table of Gaussian weights;;a constant matrix;;>Continuous-filter convolution.
+S;;SchNet's messages are;;*invariant;;vectors;;tensors of rank 2;;complex numbers;;>Only distances enter.
+S;;DimeNet's messages live on;;*directed edges;;atoms;;faces;;cells;;>So that angles between edges can be used.
+S;;Angles in DimeNet cost;;*O(n²) per atom;;O(n);;O(1);;O(n³);;>Pairs of edges at each atom.
+S;;GemNet goes beyond DimeNet by including;;*dihedral angles;;charges;;spin;;long-range forces;;>Two-hop geometric information.
+S;;The spherical Bessel function j₀(x) is;;*sin x / x;;cos x / x;;e^{−x};;x sin x;;>It gives the radial basis for l = 0.
+S;;The roots of j₀ are at;;*nπ;;n;;n²π;;2n;;>Zeros of the sine except x = 0.
+S;;Physical radial bases vanish at r_c because;;*they satisfy a boundary condition there;;atoms are forbidden to reach the cutoff;;of normalisation;;they are Gaussians;;>Like a particle in a spherical box.
+S;;M3GNet includes three-body interactions by;;*updating bond features with angles;;using charges;;adding a fourth dimension;;long cutoffs;;>Spherical Bessel functions and harmonics.
+S;;M3GNet was trained mainly on;;*Materials Project relaxation data;;coupled-cluster molecules;;experimental structures;;2D materials;;>Hence bias to near-equilibrium bulk crystals.
+S;;A line graph has nodes that are;;*bonds of the original graph;;atoms of the original graph;;cells;;k-points;;>Its edges are angles.
+S;;ALIGNN-FF comes from the;;*JARVIS project;;Materials Project;;OC20 project;;ANI project;;>With DFT data mainly from OptB88vdW.
+S;;CHGNet's extra training label is;;*the atomic magnetic moment;;the band gap;;the Born charge;;the phonon frequency;;>From DFT(+U) data in MPtrj.
+S;;Magnetic moments help CHGNet to;;*infer oxidation states;;simulate magnons;;select AFM order;;compute spin torque;;>For example Mn³⁺ and Mn⁴⁺.
+S;;MatterSim extends the training range in;;*temperature and pressure;;spin states;;electric fields;;molecular size;;>Up to thousands of kelvin and high pressure.
+S;;The Weisfeiler–Leman test compares graphs by;;*iterative colour refinement;;eigenvalues;;energies;;diagonalising the adjacency matrix;;>Message passing has the same power at most.
+S;;A distance-only network fails for the hexagon and two triangles because;;*every atom sees two neighbours at the same distance;;they have different sizes;;the cutoff is infinite;;the two structures contain different numbers of atoms;;>All colours stay equal.
+S;;Increasing the cutoff to include second neighbours in that example;;*separates the two structures;;does not help;;makes them identical;;breaks invariance;;>The hexagon has second neighbours at √3 d, the triangles none.
+S;;Residual connections h ← h + Δh are used to;;*train deep networks stably;;enforce symmetry;;reduce the cutoff;;conserve energy;;>Gradients flow through the identity.
+S;;Oversmoothing means;;*node features become similar after many layers;;the energy is too smooth;;the cutoff is too long;;the energy surface loses its minima in training;;>A limit on useful depth.
+S;;The number of parameters of a graph network depends on the number of atoms;;*not at all;;linearly;;quadratically;;exponentially;;>Weights are shared.
+S;;Edge features usually encode;;*distances in a radial basis;;absolute positions;;forces;;velocities;;>Absolute positions would break translation symmetry.
+S;;Training memory grows with;;*atoms × neighbours × layers;;number of elements;;learning rate;;cell volume;;>All intermediate activations are stored.
+S;;In the project, gradients with respect to edge vectors are combined into forces by;;*Module 02's assembly formula;;the optimiser;;the thermostat of the MD program;;normalisation;;>Add at centres, subtract at neighbours.
+S;;Halving the learning rate at a plateau;;*lets the optimiser settle into finer details;;restarts training;;increases variance;;increases the size of the next parameter steps;;>A standard schedule.
+S;;For batches, the segment index sid tells;;*which structure an atom belongs to;;the element;;which element the atom belongs to;;the epoch;;>Used to sum energies per structure.
+S;;Which part of a GNN potential must be smooth in r?;;*Every function of distance, including the cutoff;;Only the readout;;Only the embedding;;Only the last linear layer that gives the energy;;>Forces need continuous derivatives.
+S;;A k-nearest-neighbour graph is problematic because;;*edges appear and disappear discontinuously;;it is too small;;it has directed edges;;it cannot be evaluated on graphics cards;;>The energy jumps.
+S;;Uni2D is specialised to;;*two-dimensional materials;;molecules;;molecular liquids and glasses;;liquids;;>About 20 000 monolayers in training.
+S;;Early universal models give imaginary ZA modes mainly because;;*few low-dimensional structures and small forces were in the training data;;graphs cannot describe layers;;the time step is wrong;;message-passing networks cannot represent sheets that are only one atom thick;;>A data problem more than an architecture problem.
+S;;Which network layer raises the body order of an invariant model most cheaply?;;*A nonlinear update after summation;;A longer cutoff;;A larger embedding;;A larger table of element embeddings;;>Powers of sums contain products of neighbours.
+S;;Force error in the project's distance-only model was relatively worse for;;*out-of-plane components;;in-plane components;;both equally;;the total force;;>Small signal and second-order distance changes.
+S;;Domain decomposition with a semi-local model requires;;*larger halos or feature communication;;no communication;;a smaller number of neighbours per atom;;double precision;;>Because of the extended receptive field.
+S;;Graph networks replace hand-made descriptors by;;*learned features;;DFT densities;;look-up tables;;random numbers;;>Trained end to end.
+M;;Which models use bond angles explicitly?;;*DimeNet;;*M3GNet;;SchNet;;*ALIGNN;;>SchNet is distance-only.
+M;;Which are universal (many-element) potentials?;;*M3GNet;;*CHGNet;;*MatterSim;;sGDML;;>sGDML is for one molecule.
+M;;Which increase the receptive field?;;*More layers;;*Longer cutoff;;More channels;;Smaller learning rate;;>Channels increase capacity only.
+M;;Which operations are permutation equivariant or invariant?;;*Sum over neighbours;;*Mean over neighbours;;*Maximum over neighbours;;Concatenation in file order;;>Order must not matter.
+M;;Which problems does message passing not solve?;;*Long-range Coulomb interaction across a vacuum;;*Missing spin input;;Angular information (with suitable messages);;*Wrong DFT functional;;>Physics absent from inputs or data stays absent.
+S;;An intensive target predicted with a sum readout;;*would wrongly double when the cell is doubled;;is always right;;is invariant;;always be correct for any cell size;;>Use a mean for intensive quantities.
+S;;Directed edges are needed because;;*messages i→j and j→i differ;;graphs must be trees;;atoms have charge;;of periodicity;;>Sender and receiver play different roles.
+S;;The Gaussian basis centres μ_k in SchNet cover;;*distances from 0 to r_c;;angles from 0 to 180 degrees;;energies;;elements;;>A smeared one-hot encoding of distance.

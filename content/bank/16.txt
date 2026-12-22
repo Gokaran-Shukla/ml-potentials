@@ -1,0 +1,54 @@
+S;;The Coulomb interaction in a cutoff model is;;*lost beyond the receptive field;;exact at all distances;;screened exactly;;replaced by spin;;>Only its short-range part can be absorbed.
+S;;The lattice sum of 1/r in 3D is;;*conditionally convergent;;absolutely convergent;;zero;;exponentially convergent;;>The result depends on the order of summation.
+S;;Ewald's idea is to split 1/r into;;*a short-range and a smooth long-range part;;attractive and repulsive parts;;spin channels;;odd and even parts;;>Each converges fast in its own space.
+S;;erfc(x) + erf(x) equals;;*1;;0;;x;;2;;>The split is exact.
+S;;The smooth part is summed in;;*reciprocal space;;real space;;time;;spin space;;>Its Fourier series converges as a Gaussian.
+S;;Increasing σ (wider Gaussians);;*shifts work to the real-space sum;;shifts work to reciprocal space;;changes the energy;;removes the self term;;>The erfc part becomes longer ranged.
+S;;The result of a converged Ewald sum depends on σ;;*not at all;;linearly;;quadratically;;exponentially;;>A standard test.
+S;;The k = 0 term is omitted for;;*neutral cells with conducting boundary conditions;;charged cells without correction;;charged cells with an open boundary in all directions;;metals only;;>A charged cell needs a neutralising background.
+S;;Particle-mesh Ewald scales as;;*N log N;;N²;;N³;;N^1.5 at best;;>By fast Fourier transforms.
+S;;The Madelung constant of NaCl is about;;*1.748;;1.000;;2.408;;0.577;;>Referred to the nearest-neighbour distance.
+S;;The 2D Fourier transform of 1/r at height z is;;*2π e^{−k|z|}/k;;4π/k²;;e^{−k²};;1/z;;>Decays exponentially with height.
+S;;A sheet with zero net dipole and charge produces at large z;;*an exponentially small field;;a constant field;;a 1/z field;;a 1/z² field;;>Only nonzero in-plane k contribute.
+S;;A sheet of perpendicular dipoles creates;;*a potential step across the sheet;;a field decaying as 1/z³;;no effect;;a magnetic field;;>Like a capacitor.
+S;;In periodic DFT cells, a slab dipole is handled by;;*a dipole correction;;more k-points;;a smaller vacuum;;spin polarisation;;>IDIPOL and LDIPOL in VASP.
+S;;Truncating the Coulomb kernel along z requires;;*vacuum at least as thick as the slab;;a cell without any vacuum region at all;;a cubic cell;;zero charge density;;>L_z/2 larger than the slab.
+S;;Janus MoSSe stacks need long-range models because;;*each layer has a net dipole;;Mo is heavy;;they are metallic;;S and Se are magnetic;;>The dipole–dipole effects do not decay between layers.
+S;;Third-generation HDNNP charges depend on;;*the local environment;;the whole system;;nothing;;the temperature;;>Fourth generation is global.
+S;;Charge equilibration minimises a function that is;;*quadratic in the charges;;linear;;exponential;;periodic;;>Hence a linear system.
+S;;The Lagrange multiplier in QEq enforces;;*the total charge;;zero forces;;zero dipole;;the lattice constant;;>And equals minus the common electronegativity.
+S;;At equilibrium all atoms have the same;;*effective electronegativity (chemical potential);;partial charge, independent of the element;;hardness;;radius;;>∂E/∂q_i is equal for all.
+S;;Hardness J_i in QEq;;*penalises charge accumulation;;attracts electrons;;sets the mass;;is the bulk modulus;;>The second-order term in q.
+S;;Forces from E_Q need no ∂q/∂r because;;*the energy is stationary in q;;charges are constant;;q is small;;χ is zero;;>As in the Hellmann–Feynman theorem.
+S;;LES needs as training labels;;*energies and forces;;Bader charges;;dipoles;;Born charges;;>Latent charges are inferred.
+S;;In LES, charges are "latent" because;;*they are hidden variables without direct labels;;they are taken from tables of heat capacities;;they are random;;they are measured later;;>They are found through their effect on E and F.
+S;;LES can be combined with;;*many short-range architectures;;NEP only;;DFT only;;no equivariant model;;>For example MACE, NequIP, CACE.
+S;;Dispersion originates from;;*correlated charge fluctuations;;permanent charges;;exchange;;covalent bonds;;>A pure correlation effect.
+S;;The leading dispersion term between atoms decays as;;*r⁻⁶;;r⁻³;;r⁻¹;;r⁻¹²;;>Induced dipole–induced dipole.
+S;;Between an atom and a sheet it decays as;;*z⁻⁴;;z⁻⁶;;z⁻³;;z⁻²;;>Integration over a plane.
+S;;Between an atom and a half-space it decays as;;*z⁻³;;z⁻⁴;;z⁻⁶;;z⁻¹;;>One more integration.
+S;;D3 coefficients depend on;;*the coordination of the atoms;;the temperature of the thermostat;;temperature;;k-points;;>Interpolated from reference systems.
+S;;Damping in D3 serves to;;*avoid double counting and divergence at short range;;make the attraction stronger at very short distance;;add repulsion between layers;;include retardation;;>BJ damping gives a finite value.
+S;;PBE without dispersion gives for graphite;;*almost no interlayer binding;;overbinding;;the correct distance;;a covalent bond;;>Hence D3 or vdW functionals.
+S;;Learning a model on PBE-D3 labels with r_c = 5 Å;;*loses part of the interlayer attraction;;counts the interlayer attraction twice;;double counts dispersion;;removes repulsion;;>About (z/r_c)⁴ of it.
+S;;The cleanest approach for layered materials is;;*learn dispersion-free DFT, add D3 analytically in MD;;train on PBE only and never include any dispersion;;ignore dispersion;;double the k-points;;>Each part has its natural range.
+S;;LO phonons in 3D polar crystals are stiffened by;;*the macroscopic electric field;;spin–orbit coupling;;isotope disorder;;the cutoff;;>Field energy independent of |q|.
+S;;TO phonons near Γ have no such field because;;*q·P = 0;;they have no dipole;;they are acoustic;;Z* = 0;;>Transverse polarisation gives no bound charge.
+S;;The splitting is proportional to;;*Z*²/ε∞;;Z*;;ε∞;;1/Z*;;>Charge squared over screening.
+S;;LO–TO splitting is zero in;;*silicon;;NaCl;;GaN;;MgO;;>Non-polar: Born charges vanish.
+S;;In a polar monolayer the LO branch near Γ is;;*linear in q above TO;;flat above TO;;below TO;;quadratic with negative slope;;>The 2D kernel is 2π/q.
+S;;Non-analytic corrections need;;*Born charges and the dielectric tensor;;magnetic moments and the Fermi energy;;magnetic moments;;the Fermi energy;;>From DFPT or finite fields.
+S;;Two charged fragments 15 Å apart in a 6 Å local model;;*do not interact;;interact correctly;;attract too strongly;;exchange electrons;;>No shared environment.
+S;;Why do short-range models work for bulk water in many properties?;;*Dielectric screening averages out distant charges;;Water has no charges;;The cutoff is infinite;;Water molecules carry no permanent dipole moment;;>Dielectric response and interfaces are the exceptions.
+S;;Vapour–liquid interfaces need long range because;;*screening is asymmetric at the surface;;temperature is high;;the vapour phase has a higher density;;pressure is zero;;>Far-field contributions no longer cancel.
+S;;Metallic image charges near a metal surface are;;*a non-local electronic response;;captured by any local model;;zero;;dispersion only;;>Difficult for fixed local charges.
+S;;MACE-POLAR-1 targets;;*molecular chemistry with polarisable electrostatics;;bulk metals;;elemental metals with itinerant magnetic order;;superconductors;;>A molecular foundation model.
+M;;Which systems need explicit electrostatics?;;*Electrolyte interfaces;;*Janus stacks;;Bulk copper;;*Charged defects in insulators;;>Metals screen within a few ångströms.
+M;;Which are parts of the Ewald energy?;;*Real-space sum with erfc;;*Reciprocal sum with |S(k)|²;;*Self-energy correction;;Exchange energy;;>Exchange is quantum mechanical.
+M;;Which statements about 4G-HDNNPs hold?;;*Charges depend on all atoms;;*A linear system is solved;;*Total charge can be fixed;;They need no reference charges at all;;>Reference charges are used for training.
+M;;Which reduce the error of interlayer binding?;;*Longer cutoff;;*Analytic D3 term;;Smaller learning rate;;*Training on separation curves;;>The physics and data must be there.
+M;;Which quantities vanish for silicon by symmetry?;;*Born effective charges;;*LO–TO splitting at Γ;;Dispersion energy;;Force constants;;>Only the first two.
+S;;Coulomb's constant e²/4πε₀ in eV Å is;;*14.4;;1.44;;27.2;;13.6;;>Two unit charges at 1 Å have 14.4 eV.
+S;;Doubling the distance between two sheets reduces their dispersion energy by;;*16;;64;;4;;8;;>z⁻⁴ law.
+S;;Retardation (Casimir) effects matter for distances;;*above roughly 10 nm;;below 1 Å;;equal to a bond;;never;;>They change the power law.
+S;;Three-body Axilrod–Teller dispersion is;;*a smaller correction, relevant for accurate layer energies;;larger than the pair term;;zero in solids;;the dominant attractive term, larger than all pair terms;;>Included in some D3/D4 variants.

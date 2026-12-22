@@ -1,0 +1,52 @@
+S;;In the general equivariant kernel, the angular part is;;*fixed by symmetry;;learned freely;;random;;a Gaussian;;>Spherical harmonics with Clebsch–Gordan coefficients.
+S;;What is learned in R_{l₁l₂l₃}(r)?;;*The radial dependence;;The harmonics;;The parity;;The rotation;;>Usually by an MLP of radial basis functions.
+S;;NequIP's first layer creates vectors from;;*scalars times Y₁(r̂);;random initial vectors;;forces;;velocities;;>0e ⊗ 1o → 1o.
+S;;A NequIP model with l_max = 0 is comparable to;;*an invariant distance-based network;;MACE;;a MACE model with four-body messages;;a transformer;;>No directional information.
+S;;The self-connection in NequIP depends on;;*the element of the central atom;;the neighbour distance;;the temperature;;the batch;;>A linear map per species.
+S;;Typical NequIP layers number;;*3 to 6;;1;;20 to 50;;100;;>Two-body messages need several layers.
+S;;Dividing messages by √n̄ assumes;;*roughly independent random contributions;;equal contributions;;zero mean energy;;contributions that are all equal in sign and size;;>Variance grows with n.
+S;;Per-species scale and shift in the readout;;*set typical energies for each element;;rotate features;;change the cutoff;;rotate the features of each element;;>They help training converge.
+S;;SevenNet's name refers to;;*a scalable equivariance-enabled neural network;;a network limited to exactly seven chemical elements;;seven elements;;version seven;;>Scalable EquiVariance-Enabled Neural NETwork.
+S;;SevenNet's parallel MD communicates;;*node features and their gradients;;only positions;;DFT densities;;the DFT density on a real-space grid;;>After each layer, forward and backward.
+S;;PaiNN stands for;;*polarizable atom interaction neural network;;pairwise neural network;;parity-invariant network;;pairwise additive interatomic neural network;;>Scalars and vectors per atom.
+S;;PaiNN's vector features start as;;*zero;;the unit vectors;;the forces;;random numbers;;>Directions enter with the first message.
+S;;In PaiNN, scalars learn about angles through;;*norms or dot products of vectors;;direct angle inputs;;dihedrals;;a line graph;;>In the update block.
+S;;The cost of angular information in PaiNN per atom is;;*linear in the number of neighbours;;quadratic;;cubic in the number of neighbours;;constant;;>Density trick with l = 1.
+S;;The maximal rotation order in PaiNN is;;*l = 1;;l = 0;;l = 2;;l = 3;;>Vectors only.
+S;;TensorNet uses as features;;*3 × 3 matrices;;scalars only;;l = 4 harmonics;;quaternions;;>Decomposed into l = 0, 1, 2.
+S;;Allegro has no;;*message passing between centres;;equivariant features;;neural networks;;cutoff;;>It is strictly local.
+S;;Allegro's energy is a sum over;;*ordered pairs;;atoms only;;triplets;;cells;;>E = Σ_i Σ_j ε_ij.
+S;;Each Allegro layer increases the body order by;;*one (or more);;zero;;exactly ten;;minus one;;>Another sum over neighbours is multiplied in.
+S;;Allegro's memory use is high because;;*features are stored for every pair;;it stores the DFT density;;the network is wide;;the time step is small;;>Pairs outnumber atoms by 30–60.
+S;;For parallel MD, the ghost region of Allegro is;;*one cutoff;;three cutoffs;;half a cutoff;;the whole cell;;>Independent of the number of layers.
+S;;The scalar track in Allegro;;*controls the weights of equivariant products;;stores the velocities of both atoms of a pair;;is removed after training;;holds velocities;;>MLPs act on it.
+S;;Equivariant models typically need, for equal accuracy,;;*fewer training structures;;more structures;;no structures;;the same number always;;>Data efficiency.
+S;;For equal hardware time, an invariant local model may win when;;*data are plentiful and speed matters;;fewer than fifty structures are available;;tensors are predicted;;the system is small;;>Accuracy per second differs from accuracy per structure.
+S;;The path 1o ⊗ 2e → 1o means;;*a vector feature combined with the l = 2 edge harmonic;;two scalars;;a scalar feature combined with a pseudoscalar of the edge;;a forbidden coupling;;>Allowed by triangle rule and parity.
+S;;If parity is ignored (SO(3) only), features;;*do not distinguish polar from axial vectors;;cannot rotate;;are no longer equivariant under proper rotations;;are complex;;>Fewer labels, slightly different constraints.
+S;;Force error in the toy comparison with roughly equal steps was;;*about half for the equivariant model;;equal;;double for the equivariant model;;zero;;>With more parameters and higher cost per step.
+S;;Before training, an equivariance test should show errors of order;;*machine precision;;1 meV;;the learning rate;;1 eV;;>Otherwise there is a bug.
+S;;float32 models show equivariance errors of about;;*10⁻⁷ relative;;10⁻¹⁶ relative;;1 %;;zero;;>Single precision round-off.
+S;;Which property makes l_max ≥ 2 useful for TMDs?;;*Trigonal prismatic coordination has rich angular structure;;Chalcogen atoms are lighter than transition metals;;Mo is magnetic;;the layer is thick;;>Vectors alone describe it poorly in one layer.
+S;;The radial MLP input in NequIP is;;*Bessel functions times a polynomial envelope;;raw positions;;the raw Cartesian coordinates of both atoms;;the energy;;>Eight Bessel functions are typical.
+S;;Choosing l_max = 3 instead of 1;;*increases cost and often accuracy;;reduces the cutoff;;reduces both cost and memory;;reduces memory;;>Diminishing returns beyond 2–3.
+S;;In the convolution m = Σ R(r)(h ⊗ Y), rotation equivariance is preserved because;;*Clebsch–Gordan products of equivariant objects are equivariant;;R is constant;;sums are linear;;the radial function is chosen to be constant in every direction;;>And R depends only on distance.
+S;;Deploying a NequIP or Allegro model requires;;*compiling it to a stand-alone model file;;retraining;;repeating the training on the target machine;;a new cutoff;;>Then ASE or LAMMPS can load it.
+S;;Models trained with a "conservative" setup compute forces as;;*negative gradients of the energy;;a separate head;;finite differences;;averages;;>One backward pass.
+S;;For a bilayer with 6.2 Å layer spacing, Allegro needs;;*a cutoff that reaches atoms of the next layer;;more layers;;higher l_max;;at least six message-passing layers between centres;;>Locality forbids indirect communication.
+S;;The largest published Allegro simulations contain;;*tens of millions of atoms;;about 1000 atoms;;10⁵ atoms at most;;10¹² atoms;;>For example a solvated virus capsid.
+S;;EGNN achieves equivariance by updating;;*coordinates along relative vectors;;energies along lattice vectors;;energies;;charges;;>With invariant weights.
+S;;Average neighbour normalisation trained on bulk and applied to a surface atom;;*stays the same constant;;is recomputed per atom;;becomes zero;;breaks symmetry;;>Fewer neighbours simply give a smaller sum.
+S;;A data set of 200 monolayer frames is best used with;;*an equivariant model or fine-tuning;;a deep invariant network from scratch;;sGDML;;qSNAP with 1595 coefficients without regularisation;;>Few data favour strong inductive bias.
+S;;Tensor-product features and ACE products are related since;;*both couple angular momenta with Clebsch–Gordan coefficients;;both evaluate the electronic Hamiltonian in a local basis;;both are non-local;;neither uses harmonics;;>MACE unites them.
+M;;Which models are message-passing networks?;;*NequIP;;*PaiNN;;Allegro;;*SevenNet;;>Allegro avoids message passing.
+M;;Which models use only scalars and vectors?;;*PaiNN;;*EGNN;;NequIP with l_max = 2;;MACE with max_ell = 3;;>The others use higher l.
+M;;Which are allowed ways to create a 0e feature?;;*0e ⊗ 0e;;*1o ⊗ 1o;;*2e ⊗ 2e;;1o ⊗ 2e;;>Equal l and equal parity.
+M;;Which factors speed up equivariant models?;;*Lower l_max;;*GPU kernels such as cuEquivariance;;Longer cutoff;;*Fewer layers;;>A longer cutoff adds neighbours.
+M;;Which systems profit from strict locality?;;*Moiré cells with 10⁵ atoms;;*Polycrystals;;A 20-atom relaxation;;*Biomolecules in water;;>Small cells do not need domain decomposition.
+S;;The equivariant kernel theorem was introduced with;;*tensor field networks;;Gaussian approximation potentials;;SchNet;;CHGNet;;>Thomas et al., 2018.
+S;;Rotating the input of a PaiNN by 180° about z changes v_z;;*not at all;;to −v_z;;to zero;;to v_x;;>The z component is unchanged by that rotation.
+S;;In the project vectors were stored as three arrays because;;*the same channel matrix must act on x, y and z;;memory was short;;z is special;;each Cartesian component needs its own channel matrix;;>Schur's lemma.
+S;;An isolated atom in NequIP has energy;;*given by its species-dependent readout without messages;;zero always;;equal to the average energy of all atoms in the training set;;undefined;;>Fix it with reference energies.
+S;;Which regularity should radial weights have at r = 0?;;*It is unimportant if atoms never get there, but repulsion must be ensured;;They must follow the Coulomb law of the two bare nuclei for every element;;They must diverge as 1/r;;They must equal one;;>Short distances need data or a ZBL term.
+S;;The word "steerable" features means;;*features with a known transformation under rotation;;features controlled by the user;;features that move atoms;;features that the user can adjust during the simulation;;>Another name for equivariant features.

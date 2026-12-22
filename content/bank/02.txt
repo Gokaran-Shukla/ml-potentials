@@ -1,0 +1,57 @@
+S;;Translation invariance of E implies;;*the total force is zero;;each force is zero;;the energy is zero;;the torque is constant;;>Differentiate with respect to a uniform shift.
+S;;Rotation invariance of E implies;;*the total torque of internal forces is zero;;the total force is constant;;the total energy depends on the lattice orientation;;each atom has zero torque;;>Differentiate with respect to an infinitesimal rotation.
+S;;Which symmetry does a lookup of sorted neighbour distances break?;;*Smoothness of the derivatives when distances cross;;Translation;;Invariance of the descriptor under rigid translations;;Inversion;;>Sorting is permutation invariant, but forces jump at crossings.
+S;;An energy model takes raw Cartesian coordinates. Data augmentation with rotations;;*teaches approximate invariance;;guarantees exact invariance;;has no effect;;guarantees energy conservation;;>Exact symmetry must be built in.
+S;;The group O(3) consists of;;*rotations and reflections (including inversion);;translations and rotations;;translations combined with permutations of atoms;;rotations only;;>SO(3) contains proper rotations only.
+S;;E(3) adds to O(3);;*translations;;permutations;;time reversal;;scaling;;>It is the full Euclidean group in three dimensions.
+S;;Why must an energy be invariant under inversion?;;*Electromagnetism, which binds matter, conserves parity;;Crystals always have inversion centres;;DFT assumes it for convenience;;Atoms are spherical;;>Mirror-image molecules have the same energy.
+S;;If the energy is a sum over atoms, computing it for 2N atoms costs;;*twice as much as for N;;four times as much;;eight times as much;;the same;;>Linear scaling follows from locality.
+S;;Nearsightedness is a statement about;;*local density at fixed chemical potential;;the decay of phonon correlations with temperature;;phonon mean free paths;;the range of gravity;;>Kohn's principle for electronic matter.
+S;;The density matrix of an insulator decays with distance;;*exponentially;;as 1/r;;as 1/r²;;not at all;;>The decay rate grows with the gap.
+S;;In a metal at T = 0 the density matrix decays;;*algebraically;;exponentially;;as a Gaussian;;in steps;;>Finite electronic temperature restores exponential decay.
+S;;How can the minimum force error of a cutoff be measured with DFT?;;*Fix atoms inside r_c, vary those outside and record the scatter of the central force;;Increase the k-points;;Compare two functionals;;Increase the plane-wave cutoff until the energy of the central atom no longer changes;;>No local model can do better than this scatter.
+S;;Atomic energies in an MLIP are;;*a gauge choice of the model;;measurable by calorimetry;;equal to Bader energies;;given by DFT eigenvalues;;>Only the sum and its derivatives are physical.
+S;;The body order of cos θ_jik terms is;;*3;;2;;4;;1;;>Central atom plus two neighbours.
+S;;A dihedral angle involves;;*4 atoms;;3 atoms;;2 atoms;;5 atoms;;>Hence a four-body term.
+S;;The number of terms of order ν for n neighbours is;;*n!/(ν!(n−ν)!);;n^ν exactly;;ν^n;;n + ν;;>Unordered ν-tuples of distinct neighbours.
+S;;The many-body expansion summed to full order is;;*exact;;an approximation;;divergent;;valid only for pairs;;>Inclusion–exclusion makes it an identity.
+S;;Which function of a pair sum has infinite body order?;;*The square root;;The identity;;Multiplication by a constant;;Addition of a constant;;>Its Taylor series has all powers.
+S;;The square of a pair sum has maximal body order;;*3;;2;;4;;infinite;;>Products of two neighbours plus the centre.
+S;;In F_k = Σ_j g_kj − Σ_i g_ik, the first sum comes from;;*atom k as a centre;;atom k as a neighbour;;periodic images only;;the cutoff function;;>Moving the centre shifts all its neighbour vectors.
+S;;For a pair potential g_ij and g_ji satisfy;;*g_ij = −g_ji;;g_ij = g_ji;;g_ij = 0;;no relation;;>For many-body models this fails in general.
+S;;Which quantity needs only g_ij and r_ij?;;*The virial;;The temperature;;The band gap;;The entropy;;>Ξ = −Σ g r.
+S;;The cosine cutoff at r = 0 equals;;*1;;0;;1/2;;π;;>(1 + cos 0)/2.
+S;;At r = r_c/2 the cosine cutoff equals;;*1/2;;1/4;;3/4;;0;;>(1 + cos(π/2))/2.
+S;;A sharp cutoff (step function) causes;;*energy jumps and drift in NVE;;faster convergence;;equivariance errors;;larger neighbour lists;;>Atoms crossing the sphere change the energy abruptly.
+S;;Continuity of forces across the cutoff requires;;*f_c and f_c′ to vanish at r_c;;only f_c to vanish;;f_c′ = 1;;f_c to be a polynomial;;>The force contains f_c and f_c′.
+S;;Increasing p in the polynomial envelope;;*keeps it near 1 longer and makes it fall more steeply;;increases the cutoff;;lowers its value at short distance and widens the switching;;removes the need for a cutoff;;>High p concentrates the switching near r_c.
+S;;Three conditions determine three coefficients of the envelope. They are;;*value, slope and curvature zero at x = 1;;value one at x = 0, 0.5 and 1;;integral, mean and variance;;three distances;;>A 3×3 linear system.
+S;;The number of neighbours in bulk grows with cutoff as;;*r_c³;;r_c²;;r_c;;exp(r_c);;>Volume of the sphere.
+S;;In a monolayer it grows as;;*r_c²;;r_c³;;r_c;;constant;;>Area of the disc.
+S;;Doubling r_c in bulk multiplies the pair cost by about;;*8;;4;;2;;16;;>Cubic scaling.
+S;;A cell list with boxes of side r_c searches in 3D;;*27 boxes;;9 boxes;;6 boxes;;all boxes;;>The own box and 26 neighbours.
+S;;In 2D the same method searches;;*9 boxes;;27 boxes;;4 boxes;;8 boxes;;>3 × 3.
+S;;A Verlet skin δ allows the list to be reused until an atom has moved;;*δ/2;;δ;;2δ;;r_c;;>Two atoms may approach each other from both sides.
+S;;Too thin a skin leads to;;*frequent rebuilding of the list;;a systematic error in the bond lengths;;loss of symmetry;;larger cutoffs;;>Too thick a skin adds useless pairs.
+S;;The minimum-image convention fails when;;*r_c exceeds half the shortest face distance;;the cell is cubic;;there are more than 100 atoms;;the pressure is zero;;>Then several images of one atom are neighbours.
+S;;A one-atom primitive cell can be handled by an MLIP if;;*the neighbour list includes multiple periodic images;;the minimum image is used;;the cutoff is below the lattice constant;;pbc is switched off;;>Correct lists loop over all images within r_c.
+S;;Neighbour entries (i, j, S) carry the shift S because;;*the vector r_ij depends on the image;;the shift stores the spin of the neighbour;;S labels the element;;it speeds up sorting;;>r_ij = r_j − r_i + S·cell.
+S;;Which directions should be periodic for a nanotube?;;*One;;Two;;Three;;None;;>Only along the axis.
+S;;Why not build a graphene model with only in-plane symmetry?;;*Real sheets bend and ripple out of the plane;;In-plane symmetry is wrong;;It would be slower;;It violates permutation symmetry;;>The full O(3) covers every shape of the sheet.
+S;;The mirror σ_h of flat graphene forbids;;*forces along z linear in in-plane displacements;;all in-plane forces;;all displacements that change the bond lengths;;optical phonons;;>z-odd couplings vanish in the flat sheet.
+S;;A Janus layer has no σ_h, hence;;*coupling between in-plane strain and z forces is allowed;;no phonons;;no cutoff is needed;;its energy is not invariant under rotations;;>Lower symmetry permits more terms.
+S;;For layered graphite (spacing 3.35 Å), a 3 Å cutoff means;;*layers do not interact;;layers bind too strongly;;the energy diverges;;angles are lost;;>No pair crosses the gap.
+S;;What is the smallest cell height without self-interaction for a flat sheet and local cutoff r_c?;;*Anything larger than r_c;;2 r_c exactly;;r_c/2;;10 r_c;;>Images must be farther away than the cutoff.
+S;;Size extensivity means;;*E(A + B at large separation) = E(A) + E(B);;E(A + B at contact) = 2E(A) − E(B) for all A and B;;E is independent of N;;E is always negative;;>Local sums satisfy it exactly.
+S;;Which model input violates size extensivity if used directly?;;*A global descriptor averaged over the cell feeding a nonlinear network;;Local neighbour distances;;Element types;;A sum of atomic energies computed from local neighbour distances;;>A nonlinear function of an average is not additive.
+M;;Which are exact symmetries of E without external fields?;;*Translation;;*Rotation;;*Exchange of identical atoms;;Exchange of different elements;;>Swapping Mo and S changes the structure.
+M;;Which are consequences of the locality ansatz?;;*Linear scaling;;*Transfer from small to large cells;;*Parallelisation by domains;;Exact Coulomb energies;;>Long-range electrostatics is what is lost.
+M;;Which conditions make MD smooth at the cutoff?;;*f_c(r_c) = 0;;*f_c′(r_c) = 0;;f_c(0) = 0;;f_c(r_c) = 1;;>The value at the origin is irrelevant.
+M;;Which reasons justify a longer cutoff in layered systems?;;*The interlayer gap is above 3 Å;;*Neighbour counts grow more slowly in 2D;;In-plane bonds are long;;*Dispersion has a long tail;;>In-plane bonds are short.
+M;;Which changes leave all physical predictions of Σε_i unchanged?;;*Adding antisymmetric pair terms g_ij = −g_ji to ε_i;;Multiplying every ε_i by 1.1;;*Adding terms that sum to zero over atoms;;Dropping neighbours beyond 3 Å;;>Only the partition changes in the allowed cases.
+S;;Forces that are equivariant satisfy;;*F(QR) = Q F(R);;F(QR) = F(R);;F(QR) = −F(R);;F(QR) = 0;;>They rotate with the structure.
+S;;A scalar function of all pair distances of a cluster is invariant under;;*translations, rotations and reflections;;only translations;;only rotations;;uniform expansion and shear of the cluster;;>Distances are unchanged by all isometries.
+S;;Distances alone cannot distinguish;;*a molecule from its mirror image;;a dimer from a trimer;;a stretched from a relaxed bond;;H₂ from Cl₂ when species are given;;>This is no problem for the energy.
+S;;If an atom's neighbours number 12 (fcc first shell), how many bond angles are there?;;*66;;132;;12;;144;;>12·11/2.
+S;;A model with a 5 Å cutoff gives force constants up to;;*10 Å;;5 Å;;2.5 Å;;20 Å;;>Two atoms can share a common centre between them.
+S;;Which is the most common bug in hand-written periodic neighbour lists?;;*Using lattice-vector lengths instead of face distances in skewed cells;;Using eV instead of meV;;Counting each pair twice and dividing the pair energy by two;;Counting angles twice;;>It misses images.

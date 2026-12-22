@@ -1,0 +1,53 @@
+S;;Epistemic uncertainty can be reduced by;;*more data;;better thermostats;;smaller cells;;nothing;;>It is lack of knowledge.
+S;;Aleatoric uncertainty arises from;;*noise or missing input information;;too small a number of training frames;;small networks;;short training;;>More of the same data do not help.
+S;;Committee members should differ in;;*random initialisation and/or data subset;;the units used for energies and distances;;file names;;atomic masses;;>To sample the variance.
+S;;A bias shared by all committee members is;;*invisible in their spread;;the largest part of the spread;;always zero;;removed by averaging;;>Compare with DFT.
+S;;Averaging a committee usually;;*lowers the error a little;;increases the error;;makes forces non-conservative;;breaks symmetry;;>Variance is reduced.
+S;;The average of conservative models is;;*conservative;;not conservative;;direct;;undefined;;>Gradient of the mean energy.
+S;;Model deviation in DP-GEN is evaluated on;;*forces;;band gaps;;positions;;k-points;;>The maximum over atoms.
+S;;Candidate structures have model deviation;;*between the lower and upper thresholds;;below the lower threshold;;above the upper threshold;;equal to zero;;>Informative and still physical.
+S;;A too low lower threshold causes;;*many unnecessary DFT calculations;;missed regions of high uncertainty;;missed regions;;wrong units;;>Accurate frames are labelled again.
+S;;A too high lower threshold causes;;*missed inaccurate regions;;too many labels;;slow MD;;nothing;;>The model appears converged too early.
+S;;Predictive variance of a linear model is quadratic in;;*the feature vector;;the labels;;the energy;;the temperature;;>σ² bᵀ(AᵀA+λ)⁻¹b.
+S;;The matrix determinant lemma gives det(M + bbᵀ) =;;*det(M)(1 + bᵀM⁻¹b);;det(M) + bᵀb;;det(M)·bᵀb;;det(M)²;;>Rank-one update.
+S;;D-optimal design maximises;;*det(AᵀA);;the trace of A;;the number of atoms;;the energy;;>It minimises the volume of the posterior ellipsoid.
+S;;Geometrically, |det A| of the active set is;;*the volume spanned by its rows;;the sum of rows;;the cutoff volume;;the cell volume;;>In feature space.
+S;;γ ≤ 1 for all training rows means;;*the active set has locally maximal volume;;all training energies are reproduced exactly;;the rows are orthogonal;;the model is linear in r;;>No swap increases the determinant.
+S;;The extrapolation grade is;;*dimensionless;;in eV;;in eV/Å;;in Å;;>A ratio of volumes.
+S;;γ = 1.5 is usually;;*acceptable, slight extrapolation;;a reason to stop at once;;impossible;;an error of 1.5 eV;;>Typical break thresholds are 2–10.
+S;;MaxVol terminates because;;*the volume increases at each swap and is bounded;;the number of rows decreases by one at every swap;;of a time limit;;the energy converges;;>Finite set of rows.
+S;;For polynomial features on [−1, 1], active points cluster;;*near the interval ends;;in the centre;;at one point;;uniformly;;>Like Chebyshev or Fekete points.
+S;;Last-layer Bayesian uncertainty uses as features;;*activations of the last hidden layer;;input positions;;gradients of the loss;;positions of all atoms in the simulation cell;;>The final layer is linear.
+S;;Calibration scales predicted σ so that;;*errors match them statistically;;σ becomes zero;;energies shift;;all predicted uncertainties become equal;;>On held-out data.
+S;;An overconfident model has;;*errors larger than its predicted σ;;errors smaller than σ;;zero σ and zero error;;random σ;;>Multiply σ by α > 1.
+S;;For well-calibrated Gaussian errors, the fraction within ±2σ is about;;*95 %;;68 %;;50 %;;100 %;;>Two standard deviations.
+S;;Conformal prediction needs;;*a calibration set from the same distribution;;Gaussian errors;;a linear model;;a model with normally distributed errors;;>Only exchangeability.
+S;;Conformal guarantees fail in MD when;;*the trajectory leaves the calibration distribution;;the time step is 1 fs;;the calibration set contains more than one hundred frames;;energies are negative;;>Distribution shift.
+S;;Uncertainty-biased MD adds a term that;;*pushes the system towards uncertain regions;;keeps it at minima;;removes the thermostat;;keeps the system close to known minima;;>Speeds up exploration.
+S;;Too strong a bias leads to;;*unphysical structures;;faster convergence always;;zero uncertainty;;better labels;;>Balance with the physical energy.
+S;;Farthest-point sampling after thresholding avoids;;*labelling near-duplicates;;DFT convergence;;large cells;;symmetric structures;;>Consecutive frames are alike.
+S;;Active learning ends when;;*long MD at target conditions yields no new candidates;;the budget is zero only;;the training loss is exactly zero for all labelled frames;;all atoms are labelled;;>Plus validation.
+S;;Uncertainty per atom in a large cell is used to;;*cut out small cells for DFT;;delete atoms;;set masses;;define elements;;>Local environments are what matters.
+S;;When cutting a cluster from a large cell one must check;;*that the surroundings of the uncertain atom are preserved within r_c;;the total charge only;;that the cluster has exactly the same number of atoms as the unit cell used before;;the time step;;>And treat the artificial surface properly.
+S;;The leverage of a training row is always;;*between 0 and 1;;larger than 1;;negative;;equal to its energy;;>Diagonal of the hat (projection) matrix.
+S;;A leverage near 1 means;;*the fit is determined there by that row alone;;the row is redundant;;the row is wrong;;the row is redundant and can be deleted safely;;>A unique structure.
+S;;Average leverage for m parameters and N rows is;;*m/N;;N/m;;1;;m;;>Trace divided by N.
+S;;In the project, the ridge parameter in the variance had to equal that of the fit because;;*otherwise irrelevant directions dominate the variance;;units differ;;the ridge parameter sets the temperature of the MD run;;MD would stop;;>A consistent prior.
+S;;Active learning cannot remove;;*the bias of the descriptor;;lack of data;;extrapolation in sampled regions;;large variance;;>Model form is fixed.
+S;;Why start active learning from a universal model?;;*Stable exploration from the first step;;It needs no DFT at all;;Exact labels without any DFT calculation;;It removes the cutoff;;>Fewer failed trajectories.
+S;;Exploration should include conditions;;*somewhat beyond the target (higher T, strain);;exactly at the target only;;well below the target (lower T, no strain);;at zero temperature;;>A safety margin.
+S;;A validation set for active learning should be;;*independent of the selection procedure;;the selected frames;;the seed set;;made of the frames chosen by the algorithm;;>Selected frames are not representative.
+S;;For a bilayer, uncertainty may stay low at unusual stackings if;;*the descriptor weights interlayer neighbours weakly;;the layers are flat;;the two layers are described by the same functional;;the cell is large;;>Uncertainty is only as good as the features.
+S;;Dropout-based uncertainty is computed by;;*several stochastic forward passes;;deleting data;;removing atoms;;removing atoms from the structure at random;;>Spread over random masks.
+S;;Mean–variance networks output;;*a prediction and its variance;;two energies;;forces twice;;charge and spin;;>Trained with a Gaussian likelihood.
+S;;Such a variance output mostly captures;;*aleatoric uncertainty;;epistemic uncertainty;;symmetry errors;;bias only;;>It is unreliable out of distribution.
+S;;FLARE bases its uncertainty on;;*Gaussian-process variance;;committees;;dropout;;random forests;;>Mapped to fast evaluation.
+S;;An error bar on a derived property (e.g. κ) can be obtained by;;*computing it with each committee member;;multiplying the force error by 3;;reading the loss;;DFT smearing;;>Propagation through the whole workflow.
+M;;Which signals can trigger a DFT call?;;*Bayesian error;;*Extrapolation grade;;*Committee disagreement;;A constant total energy;;>The last is normal in NVE.
+M;;Why skip frames above the upper threshold?;;*Likely unphysical;;*DFT may fail;;They are too accurate;;*They distort the fit;;>Restart from an earlier frame.
+M;;Which are true for D-optimality?;;*Needs no labels;;*Works for linear models;;Requires a committee;;*Selects extreme, diverse environments;;>Only features are used.
+M;;Which belong to a good exploration protocol?;;*Several temperatures;;*Several volumes or strains;;*Defects of interest;;One short 10 K run;;>Coverage of target conditions.
+M;;Which errors remain invisible to every internal uncertainty estimate?;;*Errors of the DFT functional;;*Shared descriptor bias;;Variance between seeds;;*Missing spin degrees of freedom;;>External checks are needed.
+S;;If committee spread and true error are uncorrelated, one should;;*recalibrate or change the uncertainty method;;trust the spread;;reduce the data;;use the spread as an error bar without any change;;>The estimate is not informative.
+S;;Random selection sometimes matches active learning when;;*the pool is already homogeneous and relevant;;the model is large;;the candidate pool contains many different phases;;the cutoff is short;;>Then all frames are equally useful.
+S;;For the example with 10 structures, the active set had lower error since;;*it contained large displacements of the target temperature;;it had more structures;;it used another model;;its structures were computed with a more accurate functional;;>Same number of labels, better coverage.

@@ -1,0 +1,53 @@
+S;;A Gaussian process is defined by;;*a mean function and a covariance function;;a set of weights;;a cutoff;;a set of basis functions and their coefficients;;>All finite sets of values are jointly Gaussian.
+S;;A kernel matrix must be;;*symmetric and positive semi-definite;;antisymmetric with imaginary eigenvalues;;antisymmetric;;orthogonal;;>It is a covariance matrix.
+S;;The GP mean prediction is;;*a linear combination of kernels centred on training points;;the nearest label;;a polynomial of fixed degree;;the average of all training labels weighted by their energies;;>Weights α = (K+σ²)⁻¹y.
+S;;With zero noise the GP mean at a training point;;*equals the label;;equals zero;;is half the label;;is undefined;;>Exact interpolation.
+S;;With large noise σ² the prediction at a training point;;*is pulled towards the prior mean;;equals the label;;reproduces the label more exactly than before;;becomes negative;;>The label is trusted less.
+S;;The length scale of the kernel expresses;;*how fast the function is expected to vary;;how many training points are needed for a fit;;the label noise;;the number of data;;>Shorter scales allow more wiggles.
+S;;Too short a length scale leads to;;*predictions that fall back to the prior between points;;predictions that become straight lines between points;;a singular matrix;;smaller variance everywhere;;>Points no longer inform each other.
+S;;The log marginal likelihood balances;;*data fit and model complexity;;energy and forces;;speed and memory;;2D and 3D;;>Its determinant term penalises flexible models.
+S;;Exact GP training scales with the number of labels as;;*n³;;n;;n²;;log n;;>Cholesky factorisation.
+S;;Sparse GAP with M representatives costs;;*n M²;;n³;;M only;;n + M;;>Dominated by forming K_Mn K_nM.
+S;;Representative environments in GAP are chosen by;;*CUR or farthest-point sampling;;alphabetical order;;energy only;;the user by hand always;;>The aim is diversity.
+S;;The covariance between two total energies is;;*a double sum of atomic kernels;;a single atomic kernel;;zero;;a product of energies;;>E = Σε, and ε is a GP.
+S;;The covariance between two force components uses;;*the mixed second derivative of the kernel;;the product of the two corresponding energies;;the first derivative only;;the third derivative;;>Forces are derivatives of ε.
+S;;Since DFT gives no atomic energies, GAP learns them from;;*sums and derivatives of them;;Bader analysis;;atomic reference tables;;random numbers;;>Linear operators on a GP.
+S;;SOAP represents neighbours by;;*Gaussians placed on their positions;;point charges;;the electron density computed with DFT;;graphs;;>A smooth density allows overlap.
+S;;The SOAP width σ_atom controls;;*spatial resolution of the descriptor;;the regression noise;;number of neighbours inside the cutoff;;the temperature;;>Typically 0.3–0.5 Å.
+S;;If σ_atom is too small, two slightly different environments;;*appear dissimilar;;appear identical;;have negative kernel;;swap elements;;>The overlap of narrow Gaussians vanishes.
+S;;Averaging the overlap over rotations with power ν = 1;;*loses angular information;;gives the bispectrum;;is exact;;breaks permutation symmetry;;>Only l = 0 survives.
+S;;The power spectrum corresponds to ν =;;*2;;1;;3;;4;;>Two factors of the density.
+S;;The bispectrum corresponds to ν =;;*3;;2;;1;;4;;>Three factors.
+S;;Under rotation the coefficients c_nlm mix;;*only in m;;in n and l;;in all indices;;not at all;;>Each l is an irreducible representation.
+S;;Summing |c_nlm|² over m gives;;*a rotation invariant;;a vector;;a tensor of rank l;;a complex phase;;>Wigner matrices are unitary.
+S;;The orthogonality of Wigner D-matrices is used to;;*perform the rotational integral analytically;;normalise radial functions;;invert the kernel matrix;;reduce the number of radial basis functions;;>Only equal indices survive.
+S;;The addition theorem relates Σ_m Y*Y to;;*a Legendre polynomial of the angle between two directions;;a Bessel function;;a Gaussian of the distance between two neighbouring atoms;;the identity matrix;;>Hence SOAP is a three-body descriptor.
+S;;Length of the one-element power spectrum for n_max = 8, l_max = 6 using n ≤ n′ is;;*252;;448;;56;;64;;>8·9/2·7.
+S;;With two elements the SOAP length grows by roughly;;*a factor of 4;;a factor of 2;;a factor of 8;;nothing;;>It is quadratic in the number of radial-species channels.
+S;;Normalising the kernel K/√(K₁₁K₂₂) makes;;*self-similarity equal to one;;all kernels zero;;the energy extensive;;the density smooth;;>It compares shapes of environments.
+S;;The exponent ζ = 1 gives;;*a linear model in the normalised power spectrum;;a two-body model;;a many-body model of unlimited body order;;a neural network;;>Higher ζ adds nonlinear terms.
+S;;ζ = 4 is preferred over ζ = 1 because it;;*sharpens the distinction between similar environments;;reduces the number of representative environments needed;;needs no data;;removes the cutoff;;>Small differences near similarity one are magnified.
+S;;In GAP input, "sigma" per configuration type allows;;*tight fits for crystals and loose fits for liquids;;different cutoff radii for crystals and for liquids;;different elements;;different kernels;;>Expected errors differ between phases.
+S;;A GAP often includes explicit two-body terms because;;*strong short-range repulsion is easier to learn separately;;the SOAP kernel cannot represent interatomic distances at all;;they are cheaper than nothing;;they enforce rotation symmetry;;>SOAP then handles the weaker many-body part.
+S;;For multilayer graphene a GAP needs;;*a long-range dispersion baseline;;more k-points;;ζ = 1;;no cutoff function;;>The SOAP cutoff is too short for the r⁻⁶ tail.
+S;;Predictive variance close to the prior variance signals;;*an environment unlike any in training;;a perfect prediction;;a structure that has been labelled many times;;a symmetric crystal;;>Nothing was learned about it.
+S;;Variance reduction by a new data point is largest;;*at and near that point;;far away;;uniformly everywhere;;at the origin;;>Within about one length scale.
+S;;Adding the same structure twice;;*reduces noise but adds no new region;;doubles the accuracy everywhere;;makes K indefinite;;is impossible;;>With independent noise it acts like averaging.
+S;;A small "jitter" added to the diagonal of K serves;;*numerical stability;;symmetry;;physical noise in DFT;;speed;;>It bounds the condition number.
+S;;Cholesky factorisation is applicable because the matrix is;;*positive definite;;sparse;;triangular;;orthogonal;;>K + σ²I has positive eigenvalues.
+S;;Cost of a GAP prediction per atom grows linearly with;;*the number of representatives and descriptor length;;the number of training energies;;the number of atoms squared;;the number of k-points used for the training labels;;>One dot product per representative.
+S;;GP regression and kernel ridge regression have;;*the same mean prediction;;different kernels always;;no relation;;the same training cost as linear regression;;>The GP adds the variance and its interpretation.
+S;;Kernel ridge weights minimise;;*squared error plus λ times the squared norm of the function;;the number of kernels;;the variance only;;the maximum error over all training points plus the number of kernels;;>The representer theorem gives the finite sum.
+S;;A dot-product kernel on a descriptor p is equivalent to;;*linear regression on p;;a decision tree;;a Fourier series;;nearest-neighbour search;;>Hence it can be collapsed into K coefficients.
+S;;Collapsing a ζ = 2 kernel into explicit features gives a vector of length about;;*K²/2;;K;;2K;;K³;;>All products of pairs.
+S;;SOAP kernels of an atom in fcc and in hcp crystals (first shell only) differ because;;*the angular arrangement differs;;the coordination differs;;the distances differ;;the elements differ;;>Both have 12 neighbours at the same distance.
+S;;The silicon GAP of 2018 was notable for;;*describing many phases, defects and surfaces in one model;;reaching coupled-cluster accuracy for all silicon molecules;;being two-body;;speed above Lennard-Jones;;>It set a standard for general-purpose potentials.
+S;;Soap_turbo improves on SOAP mainly in;;*speed through a separable radial–angular density;;long-range physics;;accuracy through explicit long-range electrostatics;;symmetry;;>The density expansion becomes cheaper.
+M;;Which quantities can be labels in the same GP?;;*Total energies;;*Forces;;*Virials;;Band gaps with the same kernel meaning;;>The first three are linear functionals of ε.
+M;;Which increase the predictive variance at a point?;;*Greater distance from data;;*A shorter length scale;;More data nearby;;*A larger prior amplitude;;>Nearby data reduce it.
+M;;SOAP is invariant to;;*rotation;;*reflection;;*permutation of like atoms;;uniform expansion;;>Expansion changes the density.
+M;;Good choices for a graphene GAP are;;*small force noise for near-equilibrium frames;;*rippled frames in training;;one common large noise;;*a dispersion term for multilayers;;>Small forces carry the ZA branch.
+M;;Reasons to use a sparse GP:;;*Cubic cost of the full GP;;*Many redundant environments;;It removes hyperparameters;;*Memory for K;;>Hyperparameters remain.
+S;;The prior mean is often chosen as a simple physical potential because;;*the model then falls back to physics away from data;;it makes K diagonal;;it avoids forces;;the kernel matrix then becomes diagonal and easy to invert;;>Better than falling back to zero.
+S;;If the hyperparameter σ_E is set 100 times too small,;;*the model overfits noise in energies;;the energies are ignored;;K becomes singular always;;forces vanish;;>It is forced through every label.
+S;;The variance formula contains no labels, so it can be used to;;*choose new structures before running DFT;;improve DFT convergence;;correct the systematic errors of the DFT functional;;correct the functional;;>The basis of active learning.

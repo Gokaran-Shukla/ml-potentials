@@ -1,0 +1,52 @@
+S;;MACE combines;;*ACE many-body products with message passing;;GAP with SNAP;;Ewald sums with kernels;;GAP kernels with Ewald summation and charges;;>Hence its name.
+S;;The initial node features of MACE depend on;;*the chemical element;;positions;;forces;;the cell;;>A learnable embedding of Z.
+S;;In the first layer, only scalars h exist, so φ_ij reduces to;;*R(r) Y_lm h_j;;a constant;;Y_00 only;;an angle;;>l₂ = 0.
+S;;The A-features of MACE are obtained by;;*summing φ_ij over neighbours;;multiplying over neighbours;;averaging over layers;;attention;;>The density trick.
+S;;The products in MACE are taken;;*within the same channel;;between all channels;;between atoms;;between layers;;>Element-wise in k.
+S;;After symmetrisation the B-features have;;*definite L and M;;no symmetry;;only L = 0;;half-integer L;;>They transform as irreps.
+S;;The message m_i is;;*a linear combination of B-features;;a softmax;;a maximum;;the softmax of all pair distances;;>Weights depend on the element and L.
+S;;The readout of the last layer in MACE is;;*a small MLP on scalars;;a kernel;;a tensor product;;a Fourier transform;;>Earlier layers use linear readouts.
+S;;Why do linear readouts exist for the early layers?;;*They keep a body-ordered part of the energy;;They guarantee that forces are conservative;;They enforce parity;;They give charges;;>Low-order contributions are read directly.
+S;;Default correlation in MACE is;;*3;;1;;10;;0;;>Four-body messages.
+S;;Default number of interactions is;;*2;;6;;12;;1;;>Enough with ν = 3.
+S;;The option max_ell sets;;*l_max of the edge spherical harmonics;;number of layers;;the number of message-passing layers;;batch size;;>max_L refers to the messages.
+S;;"128x0e + 128x1o" as hidden irreps means;;*128 channels with L up to 1;;128 atoms with one hidden layer;;256 layers;;l_max = 128;;>Same as num_channels = 128, max_L = 1.
+S;;The canonical polyadic decomposition writes a symmetric tensor as;;*a sum of products of vectors;;a single vector;;a diagonal matrix;;a rotation;;>Rank-one terms.
+S;;Because of learned channel mixing, cost with the number of elements;;*stays constant;;grows cubically;;grows quadratically;;falls;;>Elements are embedded in the channels.
+S;;The receptive field with r_max = 5 Å and two layers is;;*10 Å;;5 Å;;25 Å;;2.5 Å;;>T·r_c.
+S;;Which triple is a pseudoscalar for ν = 3?;;*(1, 1, 1);;(1, 1, 2);;(0, 1, 1);;(2, 2, 2);;>Odd sum of l.
+S;;The free energy key is preferred in VASP data because;;*forces are its derivatives;;it is printed first;;it is lower;;it excludes entropy;;>Consistency of labels.
+S;;In extended XYZ files, config_type = IsolatedAtom marks;;*frames used for reference energies;;test data;;frames that are excluded from training;;broken runs;;>E0s can be read from them.
+S;;--E0s="average" computes references by;;*least squares over the training set;;separate DFT runs for each element;;averaging forces;;setting zero;;>Convenient but without the correct atomic limit.
+S;;--swa switches to;;*a second training stage with weight averaging and larger energy weight;;a smaller cutoff;;a smaller cutoff radius together with a larger number of message-passing layers;;single precision;;>Also called stage two.
+S;;--ema activates;;*an exponential moving average of the weights;;electron–magnon coupling;;early stopping;;an electron–magnon coupling term in the loss;;>The averaged model is evaluated.
+S;;The best precision for phonons is;;*float64;;float32;;float16;;int8;;>Small force differences.
+S;;For long MD, float32 is acceptable because;;*thermal forces are much larger than round-off;;single precision conserves energy better than double;;it conserves energy better;;of the cutoff;;>Check the drift.
+S;;Stress labels are needed if you want;;*reliable NPT simulations and cell relaxation;;band gaps;;faster training;;electronic band gaps and optical spectra;;>Energy and force labels alone constrain it weakly.
+S;;Compared with NequIP at similar accuracy, MACE is usually;;*faster, thanks to fewer layers;;slower, because of its many layers;;less accurate;;not equivariant;;>Two layers.
+S;;Compared with ACE, MACE gains accuracy through;;*semi-local information and learned features;;an explicit treatment of electrons and spins;;a shorter cutoff;;removing symmetry;;>At higher cost.
+S;;cuEquivariance is;;*an NVIDIA library that accelerates equivariant operations;;a dataset of cuprate superconductors for equivariant models;;a potential;;a thermostat;;>Usable in MACE.
+S;;MACE-OFF is intended for;;*organic molecules;;metals;;2D magnets;;oxide glasses;;>Trained on SPICE.
+S;;A model with max_L = 0;;*still contains angular information through products;;sees only distances;;reduces to a pair potential without any angles;;cannot give forces;;>Edge harmonics up to max_ell enter A and B.
+S;;Increasing num_channels raises;;*capacity and cost;;the cutoff;;body order;;equivariance;;>Rank of the decomposition.
+S;;The project's features were invariant to about;;*10⁻¹⁵;;10⁻³;;1;;10⁻⁷;;>Double precision.
+S;;Third order gave no gain in the project since;;*the reference potential is three-body and only 700 energies were used;;correlation order three is only defined for crystals with inversion symmetry;;silicon is a metal;;of the cutoff;;>DFT data behave differently.
+S;;Relaxing a 2D cell with ASE requires a mask that;;*frees only xx, yy and xy strain;;frees all components;;fixes all atoms;;frees zz only;;>The vacuum must stay.
+S;;Relaxing with the potential itself before phonons is needed because;;*residual stress shifts frequencies;;DFT geometry is wrong;;of file formats;;atoms are heavy;;>Especially the ZA branch.
+S;;Which data are most valuable to add for a MACE model of a layer?;;*Rippled, strained and rattled frames;;Copies of the ground state;;Bulk metals;;Isolated dimers only;;>They cover the relevant distortions.
+S;;A wrong key name for energies in the file leads to;;*training without energies (a warning in the log);;an automatic search for the right key by the code;;an equivariance error;;automatic correction;;>Always read the log.
+S;;The recommended force threshold before computing force constants is about;;*10⁻⁴ eV/Å;;0.1 eV/Å;;1 eV/Å;;10⁻¹⁵ eV/Å;;>Tighter for soft modes.
+S;;A committee of MACE models can be obtained by;;*training with different seeds;;using different file names;;rotating the cell;;changing the unit;;>Their spread estimates variance.
+S;;Which is a sign of label inconsistency?;;*A force error floor that does not depend on model size;;A validation error that falls when data are added;;A small file;;High GPU load;;>Check DFT settings.
+S;;The generalised CG coefficients for ν = 3 are built from;;*chains of ordinary Clebsch–Gordan coefficients;;random numbers;;products of neighbour distances and elements;;Bessel roots;;>Couple l₁ and l₂, then l₃.
+S;;MACE's messages are "many-body" because;;*they are products of sums over neighbours;;they include many atoms' velocities;;they use attention;;the cell is large;;>ν factors of A.
+M;;Which statements about MACE are correct?;;*Forces are gradients of the energy;;*It is E(3) equivariant;;It is strictly local;;*It uses Clebsch–Gordan products;;>Two layers make it semi-local.
+M;;Which hyperparameters influence accuracy most?;;*r_max;;*num_channels and max_L;;The job name;;*Quality of data;;>Data come first.
+M;;Which labels does mace_run_train accept?;;*Energy;;*Forces;;*Stress;;k-point weights;;>DFT internals are not used.
+M;;Which reduce the cost of MACE MD?;;*max_L = 0;;*Fewer channels;;*float32;;Larger r_max;;>A larger cutoff adds edges.
+M;;Good practice for the training file:;;*One DFT setup for all frames;;*Isolated atoms included;;*Structures of all relevant types;;Only frames of one MD run;;>Diversity matters.
+S;;If the training force RMSE is 5 and validation 50 meV/Å,;;*the model overfits or validation is out of distribution;;training is perfect;;training has converged and the model can be used safely;;the model is too small;;>Add data or regularise.
+S;;In two layers with ν = 3, body order reaches up to;;*13;;4;;7;;6;;>1 + 3 + 9.
+S;;With ν = 1 and T layers (linear updates) the body order is;;*T + 1;;2^T;;3T;;T²;;>One more atom per layer.
+S;;The self-connection in the update adds;;*a linear function of the old features;;the force on the central atom of the layer;;a random term;;the neighbour's charge;;>A residual path.
+S;;The number of radial Bessel functions (default 8) controls;;*radial resolution at the input of the MLP;;the number of neighbours;;angular resolution;;angular resolution of the edge spherical harmonics;;>The MLP mixes them.

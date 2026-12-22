@@ -1,0 +1,57 @@
+S;;Minimising squared errors is equivalent to maximum likelihood for;;*independent Gaussian noise;;uniform noise;;no noise;;exponentially distributed inputs;;>The negative log of a Gaussian is quadratic.
+S;;If energies are expected to be fitted to σ_E, their weight is proportional to;;*1/σ_E²;;σ_E;;σ_E²;;1/σ_E;;>Weights are inverse variances.
+S;;Why divide energy errors by the number of atoms?;;*So that large cells do not dominate the loss;;So that the forces are given in the correct units;;To make forces smaller;;To remove the zero of energy;;>Total-energy errors grow with size.
+S;;The Huber loss is;;*quadratic for small and linear for large errors;;linear everywhere;;constant for small and quadratic for large errors;;constant for large errors;;>It limits the influence of outliers.
+S;;Ridge regression adds to the loss;;*λ|c|²;;λ|c|;;λ/c;;λ times the energy;;>A Gaussian prior centred on zero.
+S;;The L1 penalty λ|c| tends to;;*set many coefficients exactly to zero;;increase all coefficients;;make the loss non-convex;;double the data;;>It gives sparse models (LASSO).
+S;;In the SVD solution, small singular values are dangerous because;;*their inverse amplifies noise;;they are negative;;they slow down MD;;they change symmetry;;>Regularisation damps them.
+S;;The condition number of AᵀA is;;*the square of that of A;;the same as that of A;;half that of A;;always one;;>Precision is lost when forming normal equations.
+S;;For a fixed composition, least-squares atomic reference energies are;;*not unique;;exact;;always zero;;equal to DFT atoms;;>Only one linear combination is determined.
+S;;Isolated atoms in DFT reference calculations should be;;*spin polarised in a large box;;non-magnetic in the crystal cell;;computed with another functional;;charged;;>Most free atoms have open shells.
+S;;The energy zero chosen by isolated atoms makes Σε_i equal to;;*minus the cohesive energy;;the band energy;;the Fermi energy;;zero in the crystal;;>Up to the sign convention of cohesion.
+S;;How many independent force labels does a non-periodic 10-atom cluster give (translations and rotations removed)?;;*24;;30;;10;;27;;>3·10 − 6.
+S;;Reverse-mode differentiation is efficient when there are;;*many inputs and one output;;one input and many outputs;;equal inputs and outputs;;no parameters;;>One backward pass gives the whole gradient.
+S;;Forward-mode differentiation of E with respect to 3N coordinates needs;;*3N passes;;1 pass;;N² passes;;no pass;;>One per input direction.
+S;;The adjoint of a gather operation (h_j → edges) is;;*a scatter-add from edges to atoms;;a transpose of the cell;;a sort;;a softmax;;>Gradients flowing back along edges are summed at their source.
+S;;The adjoint of y = AB with respect to A is;;*ȳ Bᵀ;;Aᵀ ȳ;;B ȳ;;ȳ A;;>Shapes fix the order.
+S;;Force matching with a network requires;;*mixed second derivatives of the energy;;third derivatives of the network;;only first derivatives with respect to weights;;no derivatives;;>∂F/∂θ = −∂²E/∂θ∂r.
+S;;In double backward, the force error is treated as;;*a constant vector contracted with ∂E/∂r;;a trainable parameter;;a random variable;;an additional trainable weight of the network;;>This reduces the Hessian to one extra pass.
+S;;Which activation is smooth enough for force training?;;*SiLU;;ReLU;;Step function;;Leaky ReLU;;>The second derivative must exist and be useful.
+S;;tanh′(x) equals;;*1 − tanh²x;;1 + tanh²x;;tanh x;;sech x;;>Convenient since it reuses the output.
+S;;The learning rate in gradient descent on a quadratic with largest curvature λ_max must be below;;*2/λ_max;;λ_max;;1;;λ_max/2;;>Otherwise the step overshoots and diverges.
+S;;Momentum in optimisers;;*averages gradients over steps;;increases the batch size;;normalises inputs;;conserves energy;;>It damps oscillations across narrow valleys.
+S;;Adam divides by the root of the running average of;;*squared gradients;;gradients;;losses;;weights;;>This gives each parameter its own step size.
+S;;The bias correction 1/(1 − β^t) matters mostly;;*in the first steps;;at the end of training;;for linear models;;for large batches;;>Averages start at zero.
+S;;An exponential moving average of weights is used to;;*reduce noise in the final model;;speed up each step;;enforce symmetry;;compute forces;;>It approximates averaging over the last iterations.
+S;;Gradient clipping protects against;;*occasional huge gradients from outlier structures;;a steady decrease of the learning rate with time;;symmetry breaking;;small learning rates;;>The norm of the update is bounded.
+S;;Early stopping uses;;*the validation error;;the training error;;the test error;;the learning rate;;>The test set must stay untouched.
+S;;Choosing hyperparameters by the test error;;*makes the test error optimistic;;is recommended;;has no effect;;reduces the training error;;>Use a separate validation set.
+S;;RMSE is always;;*at least as large as MAE;;smaller than MAE;;equal to MAE;;negative;;>Large errors count more in the RMSE.
+S;;For Gaussian errors the ratio RMSE/MAE is about;;*1.25;;1.0;;2.0;;0.8;;>√(π/2) = 1.253.
+S;;A ratio RMSE/MAE of 5 indicates;;*a few large outliers;;perfect Gaussian errors;;too much regularisation;;a wrong unit;;>Look for unusual structures or failed DFT runs.
+S;;On a log–log learning curve, better physics in the model typically;;*lowers or steepens the line;;makes it horizontal;;turns it upward;;changes the unit;;>Prefactor and exponent.
+S;;Consecutive MD frames 1 fs apart are;;*nearly identical;;independent samples;;different phases;;always outliers;;>They add little information to training.
+S;;Decorrelated frames should be separated by at least;;*a vibrational correlation time, of order 0.1–1 ps;;one integration time step, of order 1 femtosecond;;one time step;;1 μs;;>Otherwise labels are redundant.
+S;;Which quantity do energies fix that forces cannot?;;*Relative energies of disconnected phases;;Vibrational frequencies;;Equilibrium angles;;Vibrational frequencies near each equilibrium;;>Forces determine E up to a constant per region.
+S;;Including high-energy frames far above the relevant range can;;*reduce accuracy in the relevant range;;only improve the accuracy in the relevant range;;guarantee stability;;reduce DFT cost;;>The loss is spent on irrelevant regions unless they are down-weighted.
+S;;Energy-dependent weighting such as exp(−E/E₀);;*focuses the fit on low-energy configurations;;removes low energies;;makes the model linear;;focuses the fit on the highest-energy structures;;>Common in fits for phase stability.
+S;;For phonons, which frames deserve large weight?;;*Small displacements around equilibrium;;Liquid snapshots;;Snapshots of the melt at high temperature;;Isolated atoms;;>Small forces need small tolerated errors.
+S;;An out-of-plane force RMSE should be compared with;;*the spread of out-of-plane forces;;the in-plane spread;;the band gap;;the total energy;;>A pooled RMSE hides poor z forces.
+S;;The bias of a model is;;*the error left with infinite data;;the noise of the labels;;the variance between seeds;;the learning rate;;>It is set by the model form.
+S;;Variance of a model shows up as;;*differences between fits to different data samples;;a constant offset;;an error that is identical for every training set;;systematic softening;;>It falls as data are added.
+S;;Overfitting appears as;;*falling training error with rising validation error;;training and validation errors falling together;;rising training error;;zero gradients;;>Stop earlier, regularise or add data.
+S;;More parameters than data points in a linear model with ridge;;*still has a unique solution;;has no solution;;gives zero error on tests;;cannot be computed;;>The prior selects one solution.
+S;;Standardising features (zero mean, unit variance);;*improves the conditioning of training;;changes the physics;;removes the need for forces;;breaks invariance;;>All directions then have similar curvature.
+S;;A batch of structures is usually processed as;;*one disconnected graph;;one averaged structure;;separate programs;;a single atom;;>No edges link different structures.
+S;;A "stage two" in training with higher energy weight is used because;;*energies need fine adjustment after forces are fitted;;forces are unimportant;;forces cannot be fitted before the energies are exact;;labels are recomputed;;>It is usually combined with a low learning rate.
+S;;Which test would reveal poor transferability best?;;*Predicting a phase or defect absent from training;;Predicting a training frame;;Predicting frames taken between two training frames;;Repeating with the same seed;;>Out-of-distribution tests.
+S;;Parity plots show;;*predicted against reference values;;loss against epoch;;energy against volume;;parity of wavefunctions;;>Deviations from the diagonal reveal bias and outliers.
+S;;A parity-plot slope of 0.8 for forces means;;*systematic underestimation of forces;;random scatter of forces around the diagonal;;a unit error of 10;;perfect agreement;;>The signature of softening.
+M;;Which measures reduce overfitting?;;*More diverse data;;*Weight decay;;*Early stopping;;More training epochs;;>More epochs do the opposite.
+M;;Which split strategies are honest?;;*By trajectory;;*By temperature or phase;;Random frames of one trajectory;;*By composition;;>Random frames are correlated.
+M;;Which labels help the equilibrium volume?;;*Stress;;*Energies at several volumes;;Forces in the perfect crystal;;Atomic masses;;>Forces vanish by symmetry there.
+M;;Why are forces such efficient labels?;;*3N values per calculation;;*They are local;;They fix the energy zero;;*They give gradient information;;>The zero must come from energies.
+M;;Which statements on Adam are right?;;*It rescales steps per parameter;;*It uses momentum;;It needs the Hessian;;*It needs bias correction at the start;;>It is a first-order method.
+S;;The unit of the force weight divided by the energy weight (squared-error loss) is;;*Å²;;eV;;Å;;dimensionless;;>(Å/eV)² relative to eV⁻².
+S;;A Bayesian posterior becomes narrower when;;*informative data are added;;the prior is removed;;labels are repeated without noise model;;the test set grows;;>AᵀA grows.
+S;;A learning rate that is too high shows as;;*a loss that jumps or diverges;;a very slow smooth decrease;;perfect test error;;symmetry breaking;;>Reduce it or use a schedule.

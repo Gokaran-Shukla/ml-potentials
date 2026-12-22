@@ -9,7 +9,8 @@ From the Born–Oppenheimer surface to MACE, universal models and active learnin
 ## At a glance
 
 - **22 modules in 5 parts**, about 150 hours of study
-- **169 quizzes** (48 multiple-answer) and **26 auto-graded Python exercises**, each with an explained solution
+- **2200 quiz questions, 100 in every module** (156 multiple-answer, 847 calculations), each with an explanation
+- **26 auto-graded Python exercises** with explained solutions
 - **9 worked projects**, including a neural-network potential, a message-passing and an equivariant potential trained on forces, active learning, and a complete 2D capstone
 - **18 interactive simulations** (live MD, Gaussian processes, flexural phonons, moiré cells, extrapolation grade, a potential picker, and more)
 - **A searchable catalogue of 68 potentials and families** with their suitability for 2D and 3D

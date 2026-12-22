@@ -1,0 +1,56 @@
+S;;The generalised coordinates of DeepPot-SE have how many columns?;;*4;;3;;1;;9;;>s and the three components s·x/r, s·y/r, s·z/r.
+S;;The matrix product R̃R̃ᵀ is rotation invariant because;;*it contains only scalar products between neighbours;;it is symmetric;;the function s(r) vanishes at the cutoff distance;;s(r) is smooth;;>Orthogonal matrices cancel.
+S;;The embedding matrix G multiplies R̃ on the neighbour index to achieve;;*permutation invariance;;rotation invariance;;long range;;speed only;;>The neighbour index is summed.
+S;;The descriptor D has size;;*M₁ × M₂;;N_c × N_c;;4 × 4;;N × 3;;>Independent of the number of neighbours.
+S;;Using only a submatrix G_< (M₂ columns);;*reduces the descriptor size;;breaks symmetry;;increases the body order;;removes angles;;>M₂ ≪ M₁ is enough in practice.
+S;;The fitting network of DeePMD maps;;*D to an atomic energy;;positions to forces;;charges to potentials;;cells to stress;;>Forces follow by differentiation.
+S;;"sel" in a DeePMD input is;;*the maximum number of neighbours per type;;the selected GPU;;the number of layers;;the number of selected training frames;;>Too small a value drops neighbours.
+S;;"rcut_smth" sets;;*where the smooth switching begins;;the cutoff;;the time step;;the training length;;>Between rcut_smth and rcut the weight goes to zero.
+S;;se_e2_r in DeePMD uses;;*radial information only;;angles;;four-body terms;;charges;;>se_e2_a includes angles.
+S;;se_e3 adds;;*explicit three-body embedding;;electrostatics;;an electrostatic correction;;attention;;>Higher angular resolution at higher cost.
+S;;Model compression replaces;;*the embedding network by tabulated polynomials;;the fitting network by a kernel;;DFT by GAP;;forces by energies;;>Because its input is one-dimensional.
+S;;The loss prefactors of DeePMD change so that;;*forces dominate early and energies gain weight later;;energies are never used;;energies are fitted first and forces only at the end;;the learning rate grows;;>They follow the learning rate.
+S;;dpdata is used to;;*convert DFT outputs to training data;;run MD with several potentials;;visualise bands;;compress models;;>Among other formats.
+S;;DP-GEN automates;;*active learning of DeePMD models;;DFT functional development;;visualisation;;GPU programming;;>Explore, label, train.
+S;;The record DeePMD simulations reached;;*billions of atoms;;thousands of atoms;;only 100 atoms;;one mole;;>On leading supercomputers.
+S;;NEP stands for;;*neuroevolution potential;;neural embedding of phonons;;non-equilibrium potential;;nearest-neighbour energy potential;;>Trained by an evolution strategy.
+S;;NEP is implemented in;;*GPUMD;;VASP;;Quantum ESPRESSO;;MACE;;>A CUDA-based MD package.
+S;;A NEP network typically has;;*one hidden layer;;ten hidden layers;;an attention block;;no hidden layer;;>10–100 neurons.
+S;;NEP's radial functions use;;*Chebyshev polynomials;;Gaussians;;splines;;spherical Bessel functions;;>With trainable expansion coefficients per species pair.
+S;;The angular descriptors of NEP are computed through;;*spherical harmonics and the addition theorem;;explicit triplet loops;;Fourier transforms;;explicit loops over all neighbour triplets;;>Linear cost in neighbours.
+S;;NEP uses different radial and angular cutoffs because;;*angular terms are more expensive;;angles are long-ranged;;of symmetry;;of GPUs' memory only;;>For example 8 and 5 Å.
+S;;Evolution strategies need the loss to be;;*evaluable, not differentiable;;convex;;linear;;zero at the start;;>They are black-box optimisers.
+S;;In SNES each parameter has;;*its own mean and standard deviation;;a common standard deviation;;a covariance with all others;;no uncertainty;;>"Separable".
+S;;Rank-based utilities make the update independent of;;*monotonic transformations of the loss;;the population;;the learning rate;;the choice of the training structures;;>Only the ordering matters.
+S;;The σ update is multiplicative (exponential) to;;*keep σ positive;;make σ grow;;save memory;;enforce symmetry;;>exp(…) > 0.
+S;;If the best samples have |s| > 1 on average, σ;;*increases;;decreases;;stays;;becomes negative;;>Exploration widens towards promising regions.
+S;;The variance of the score-function gradient estimate;;*decreases with population size;;is zero;;increases with population size;;does not depend on it;;>As 1/λ.
+S;;Evolution strategies become inefficient when;;*the number of parameters is very large;;the loss is noisy;;the loss function is noisy or discrete;;the data are few;;>Backpropagation wins for millions of weights.
+S;;HNEMD in GPUMD computes;;*thermal conductivity with a small driving force;;the electronic conductivity from the band structure;;the lattice constant;;elastic constants;;>Homogeneous non-equilibrium MD.
+S;;The driving force F_e in HNEMD must be;;*small enough for linear response;;as large as possible;;zero;;equal to the temperature;;>Check that κ does not depend on it.
+S;;UNEP-v1 covers;;*16 elemental metals and their alloys;;89 elements;;organic molecules;;organic molecules with 16 elements;;>A NEP model for metals.
+S;;NEP89 covers;;*89 elements, inorganic and organic;;89 different crystal structures of carbon;;only 2D materials;;only carbon;;>A universal NEP.
+S;;Compared with large equivariant networks, NEP89 is;;*much faster and less accurate;;slower and more accurate;;equal in both;;not usable for MD;;>Different places on the speed–accuracy front.
+S;;The energy scale mismatch between datasets was handled in NEP89 by;;*aligning reference energies during training;;using only data computed with one functional;;using one functional only;;deleting molecules;;>Different DFT references need shifts.
+S;;DPA-1 introduced;;*attention over neighbours and type embeddings;;Ewald sums;;SO(2) convolutions;;explicit Ewald summation of atomic charges;;>Better transfer between element sets.
+S;;Type embeddings avoid;;*separate networks for every pair of elements;;the use of a cutoff for heavy elements;;angular information;;energy conservation;;>One network receives the type as input.
+S;;Multitask pre-training (DPA-2) means;;*one shared descriptor with several datasets and heads;;one network trained at the same time on many graphics cards;;many time steps;;training on forces and energies;;>Different DFT levels can coexist.
+S;;For MoS₂ (Mo, S) a type map lists;;*the order of elements used by the model;;the bond lengths;;the k-points;;the lattice constants of the two sublattices;;>It must match the MD input.
+S;;Why is s(r) multiplied into the angular columns as well?;;*To make them vanish smoothly at the cutoff;;To add electrostatics;;To normalise vectors;;To add the Coulomb interaction to the angles;;>Otherwise far neighbours would jump in and out.
+S;;The normalisation by N_c²;;*keeps descriptor values of order one;;makes the descriptor matrix symmetric;;makes D symmetric;;enforces permutation;;>It is a fixed constant.
+S;;With l = 0, 1 only, how can DeepPot-SE learn sharp angular dependence?;;*Through nonlinear products in the fitting network and many learned radial functions;;It cannot in any way;;By a longer cutoff;;Through explicit spherical harmonics up to l = 8 added after the embedding step;;>At the price of more data.
+S;;Which package has a built-in correct many-body heat current for its potential?;;*GPUMD;;VASP 5.4.4;;phonopy;;ASE;;>Important for κ.
+S;;NEP-D3 adds;;*the D3 dispersion correction;;three-body angles;;a third layer;;3D periodicity;;>Useful for layered systems.
+S;;A key reason for NEP's use in moiré systems is;;*10⁵–10⁶ atoms on a single GPU;;explicit electrons;;exact dispersion;;no training;;>Speed.
+S;;Which quantity in nep.in sets the number of radial basis functions before contraction?;;*basis_size;;neuron;;batch;;lambda_e;;>n_max sets the contracted functions.
+S;;lambda_e, lambda_f and lambda_v are;;*loss weights;;wavelengths;;Lagrange multipliers of temperature;;cutoffs;;>For energy, force and virial.
+S;;Which data split is wise for NEP training of a 2D sheet?;;*Separate trajectories for test, including rippled frames;;Every second MD frame;;Every second frame of the single training trajectory;;Only training energies;;>Independent and relevant test data.
+M;;Which properties hold for D = GᵀR̃R̃ᵀG_<?;;*Rotation invariant;;*Permutation invariant;;*Smooth at the cutoff;;Contains explicit l = 4 terms;;>Only l = 0 and 1.
+M;;Which belong to NEP?;;*Single-hidden-layer network;;*Evolutionary training;;Message passing;;*Chebyshev radial basis;;>NEP is strictly local.
+M;;Which make very large MD possible?;;*Strict locality;;*GPU implementation;;*Tabulated embeddings;;Deep message passing;;>Deep message passing enlarges the halo.
+M;;When is DeePMD a good choice?;;*Large systems with ample training data;;*Few-component materials;;Ten training structures only;;*Long trajectories;;>With very few data use fine-tuning or equivariant models.
+M;;Which checks precede a thermal-conductivity run?;;*Size convergence;;*Linearity in the driving force;;*ZA phonons against DFT;;The band gap;;>Electrons are not part of the model.
+S;;∇ln π for a Gaussian mean equals;;*(z − m)/σ²;;(z − m)²;;σ/(z − m);;1/σ;;>Derivative of −(z−m)²/2σ².
+S;;The log-derivative trick is also known from;;*policy-gradient reinforcement learning;;density functional theory;;the Ewald method;;symmetry analysis;;>REINFORCE.
+S;;If lcurve.out shows falling training error but constant validation error, one should;;*add diverse data or reduce model size;;train longer;;increase the learning rate;;remove forces;;>Overfitting.
+S;;A NEP trained on 300 K graphene is used at 2000 K. The first check is;;*force errors on 2000 K frames recomputed with DFT;;the thermal conductivity measured at 300 K in experiment;;the atomic mass;;the k-point grid of training;;>Domain of validity.

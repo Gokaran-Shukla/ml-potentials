@@ -1,0 +1,52 @@
+S;;The Liouville operator generates;;*time evolution in phase space;;symmetry operations;;the partition function;;the neighbour list;;>Γ(t) = exp(iLt)Γ(0).
+S;;Trotter splitting is needed because;;*the position and momentum parts do not commute;;forces are noisy;;forces cannot be evaluated at more than one position;;the cell is periodic;;>Each part alone is exactly solvable.
+S;;The symmetric splitting has a local error of order;;*Δt³;;Δt;;Δt²;;Δt⁴;;>Global error Δt².
+S;;Velocity Verlet needs how many force evaluations per step?;;*One;;Two;;Four;;Three;;>The last force is reused.
+S;;Symplectic integrators preserve;;*phase-space volume (and more);;temperature;;the instantaneous temperature;;positions;;>Which prevents systematic drift.
+S;;The shadow Hamiltonian differs from H by terms of order;;*Δt²;;Δt;;1;;Δt⁴ always;;>For Verlet.
+S;;The highest frequency in the system determines;;*the largest stable time step;;the temperature;;the cutoff;;the cell size;;>Δt < 2/ω_max.
+S;;For systems with hydrogen a typical time step is;;*0.25–0.5 fs;;5 fs;;2 fs;;10 fs;;>O–H stretch near 110 THz.
+S;;Replacing H by D allows;;*a longer time step by about √2;;a time step longer by a factor of four;;a shorter step;;a longer cutoff;;>ω ∝ 1/√M.
+S;;Energy drift per atom and time should be below about;;*0.1 meV/atom/ps;;10 meV/atom/ps;;1 eV/ps;;0 exactly;;>Smaller for long runs.
+S;;Instantaneous temperature is defined from;;*kinetic energy and degrees of freedom;;potential energy;;pressure;;the potential energy per degree of freedom;;>T = 2K/(N_f k_B).
+S;;Relative temperature fluctuations in a cell of N atoms are about;;*√(2/3N);;1/N;;3N;;zero;;>Canonical distribution of K.
+S;;The Langevin noise and friction are linked by;;*the fluctuation–dissipation theorem;;Newton's third law;;the ergodic theorem;;the conservation of angular momentum;;>Noise strength 2γMk_BT.
+S;;Large friction γ;;*slows diffusion;;speeds diffusion;;has no effect on dynamics;;conserves energy;;>Dynamics become overdamped.
+S;;BAOAB refers to;;*a splitting scheme for Langevin dynamics;;a potential;;a barostat for layered two-dimensional crystals;;a lattice type;;>B kick, A drift, O friction and noise.
+S;;Nosé–Hoover thermostats are;;*deterministic;;stochastic;;isothermal only for ideal gases;;non-reversible;;>An extended-system method.
+S;;Nosé–Hoover chains cure;;*non-ergodicity in small or stiff systems;;discontinuities of the energy at the cutoff;;long cutoffs;;symmetry breaking;;>A harmonic oscillator is the classic failure.
+S;;The Berendsen thermostat is discouraged for averages because;;*it does not sample the canonical ensemble;;it needs two force evaluations in every step;;it breaks periodicity;;it needs DFT;;>Fluctuations are suppressed.
+S;;Parrinello–Rahman dynamics allows;;*changes of cell shape;;only isotropic volume change;;fixed cells;;no stress;;>Needed for structural transitions.
+S;;For a layer, NPT should act on;;*the in-plane cell vectors only;;all three vectors;;the vacuum only;;none ever;;>The vacuum has no meaning.
+S;;g(r) tends at large r in a liquid to;;*1;;0;;the coordination number;;infinity;;>No correlation.
+S;;Integrating 4πr²ρg(r) to the first minimum gives;;*the coordination number;;the energy;;the density;;the diffusion constant;;>Number of neighbours in the first shell.
+S;;The Einstein relation in d dimensions uses the factor;;*2d;;d;;6 always;;4π;;>⟨r²⟩ = 2dDt.
+S;;Positions used for MSD must be;;*unwrapped;;wrapped into the cell;;scaled;;rounded;;>Otherwise jumps at boundaries appear.
+S;;Diffusion from a too short run suffers from;;*the ballistic or caged regime;;quantum effects;;the barostat;;k-points;;>MSD must be linear in t.
+S;;Green–Kubo expresses transport coefficients by;;*time integrals of equilibrium correlation functions;;energy differences;;energy differences between two equilibrium structures;;forces at t = 0;;>Fluctuations contain the response.
+S;;The heat current needs, for an MLIP,;;*atomic energies and their derivatives;;only total energy;;only the total energy and the cell volume;;stress alone;;>The many-body form.
+S;;κ from Green–Kubo is independent of the choice of ε_i because of;;*gauge invariance;;symmetry of the cell;;the thermostat;;small cells;;>Different partitions differ by total time derivatives.
+S;;The thickness convention influences;;*κ of a monolayer in W/mK;;the sheet thermal conductance;;the forces;;the temperature;;>κh does not depend on it.
+S;;Classical MD at 300 K overestimates for graphene;;*the heat capacity;;the mass;;the lattice constant by 10 %;;the cutoff;;>High-frequency modes are quantum frozen.
+S;;The classical limit of C_V per atom is;;*3 k_B;;k_B;;3/2 k_B;;zero;;>Dulong–Petit.
+S;;Path-integral MD represents each nucleus by;;*a ring of beads;;a wave packet;;a single particle;;an electron cloud;;>Isomorphism to classical polymers.
+S;;The number of beads needed scales roughly as;;*ħω_max/k_BT;;T;;the number of atoms;;the cutoff;;>More beads at low temperature.
+S;;Thermodynamic integration computes;;*free-energy differences;;forces between two phases;;phonons;;stress;;>Integral of ⟨∂E/∂λ⟩.
+S;;A suitable reference for a crystal's free energy is;;*the Einstein crystal;;the ideal gas;;a liquid;;vacuum;;>Its free energy is known analytically.
+S;;Melting points are reliably obtained from;;*two-phase coexistence;;heating a perfect crystal;;the band gap;;phonon softening only;;>Perfect crystals superheat.
+S;;Superheating occurs because;;*there is no surface or defect to nucleate melting;;the thermostat fails;;the cutoff is long;;the thermostat removes heat faster than it is supplied;;>Periodic perfect crystal.
+S;;Before production one must;;*equilibrate and discard the initial part;;change the potential;;reset velocities every step;;remove periodicity;;>Averages must be stationary.
+S;;Block averaging estimates;;*statistical errors of correlated data;;systematic errors;;systematic errors of the potential;;the potential;;>Blocks longer than the correlation time.
+S;;Error bars of a mean over correlated samples are;;*larger than for independent samples;;smaller;;equal;;equal to those of independent samples;;>Fewer effective samples.
+S;;A dimer scan of a potential reveals;;*holes at short distance;;phonons;;thermal conductivity;;elastic anisotropy;;>A simple stability test.
+S;;Fused atoms in MD indicate;;*missing repulsion at short distance;;a too low temperature;;a too small time step;;a good potential;;>Add ZBL or short-range data.
+S;;Removing centre-of-mass drift is needed because;;*thermostats and round-off can set the system moving;;it changes forces;;otherwise the potential energy depends on the velocity;;of symmetry breaking;;>Otherwise the "flying ice cube" appears.
+S;;The flying ice cube is;;*energy accumulating in overall translation;;a crystal structure;;frozen water;;a crystal of water used to test barostats;;>Caused by velocity rescaling.
+S;;Flexural waves in 2D demand;;*large cells and long runs;;small cells;;short runs;;high friction;;>Slow long-wavelength modes.
+S;;Free-energy perturbation is asymmetric: the average is over;;*the reference (sampled) ensemble;;the target ensemble;;both;;neither;;>⟨e^{−βΔ}⟩ in the sampled ensemble.
+S;;If fluctuations of E_DFT − E_ML are Gaussian, F_DFT − F_ML ≈;;*⟨Δ⟩ − var(Δ)/2k_BT;;⟨Δ⟩ + var(Δ);;0;;var(Δ);;>Second-order cumulant expansion.
+M;;Which observables depend on dynamics, not only on configurations?;;*Diffusion coefficient;;*Thermal conductivity;;Radial distribution function;;*Vibrational spectrum;;>g(r) is a static average.
+M;;Which thermostats sample the canonical ensemble?;;*Langevin;;*Nosé–Hoover chains;;*Stochastic velocity rescaling;;Berendsen;;>Bussi's rescaling repairs Berendsen.
+M;;Which tests should a new MLIP pass before production?;;*NVE drift;;*Hot stability run;;*Dimer curves;;Band-gap test;;>No electrons in the model.
+M;;Which reduce statistical error?;;*Longer runs;;*Several independent runs;;A longer cutoff;;*Larger cells;;>The cutoff affects systematics.
+M;;Which are quantum effects missing in classical MD?;;*Zero-point motion;;*Reduced heat capacity at low T;;Thermal expansion as such;;*Isotope effect on structure;;>Classical anharmonic crystals also expand.

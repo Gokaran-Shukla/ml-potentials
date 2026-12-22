@@ -1,0 +1,54 @@
+S;;MPtrj consists mainly of;;*relaxation trajectories of Materials Project crystals;;long molecular-dynamics runs of liquids and glasses;;molecules;;experimental structures;;>About 1.6 million frames.
+S;;OMat24 improved models by including;;*rattled and high-temperature non-equilibrium structures;;only ground states;;only fully relaxed ground states of known compounds;;measured energies;;>More than 100 million calculations.
+S;;The label "OAM" indicates training on;;*OMat24, then sAlex and MPtrj;;oxides and metals;;one atom at a time;;orbital angular momentum;;>Pre-training and fine-tuning.
+S;;The label "MPA" indicates;;*MPtrj plus sAlex;;metals per atom;;multi-phase alloys;;MP data at one atmosphere;;>For example MACE-MPA-0.
+S;;MatPES provides labels at;;*PBE and r²SCAN level;;HSE only;;CCSD(T);;LDA;;>With careful sampling.
+S;;SPICE is a dataset of;;*molecules;;metals;;layered crystals;;phonons;;>At the ωB97M-D3 level.
+S;;OC20 targets;;*catalysis: adsorbates on surfaces;;organic crystals;;transport: electrons in nanowires;;oxide cathodes;;>RPBE functional.
+S;;Energy above hull is;;*the energy to decompose into the most stable phases;;the cohesive energy;;the energy to separate the compound into free atoms;;the formation energy from atoms;;>Zero for stable compounds.
+S;;Precision in stability classification is;;*TP/(TP + FP);;TP/(TP + FN);;TN/(TN + FP);;(TP + TN)/all;;>The fraction of predicted-stable crystals that are stable.
+S;;Recall is;;*TP/(TP + FN);;TP/(TP + FP);;FP/(FP + TN);;FN/TP;;>The fraction of stable crystals found.
+S;;F1 is the;;*harmonic mean of precision and recall;;arithmetic mean;;larger of precision and recall;;maximum;;>It is small if either is small.
+S;;A model that calls everything stable has;;*recall 1 and low precision;;precision 1;;precision 1 and low recall;;recall 0;;>All positives are found, with many false alarms.
+S;;κ_SRME lies between;;*0 and 2;;0 and 1;;−1 and 1;;0 and infinity;;>Symmetric relative mean error.
+S;;In the CPS the largest weight belongs to;;*F1;;κ_SRME;;RMSD;;speed;;>0.5, 0.4 and 0.1.
+S;;"Compliant" models on the leaderboard are trained;;*only on the allowed MP-type data;;on every public dataset without limits;;without forces;;on experiments;;>For fair architecture comparison.
+S;;High leaderboard rank does not prove accuracy for;;*surfaces and layers;;bulk inorganic crystals;;relaxation of ordered compounds;;hull distances;;>Those are what the benchmark tests.
+S;;Softening is caused mostly by;;*under-sampling of high-energy configurations;;too many parameters;;wrong masses;;too many parameters in the message layers;;>Curvatures shrink towards the prior.
+S;;A softened model gives phonon frequencies that are;;*too low;;too high;;random;;exact;;>ω ∝ √curvature.
+S;;Softening is easy to correct because it is;;*systematic;;random;;large;;non-local;;>A few data fix a slope.
+S;;The parity slope 0.8 for forces implies frequencies too low by about;;*11 %;;20 %;;4 %;;36 %;;>1 − √0.8 = 0.106.
+S;;Surface energies from early universal models are typically;;*underestimated;;overestimated;;exact;;negative;;>Another facet of softening.
+S;;Fine-tuning starts from;;*pre-trained weights;;random weights;;zero weights;;DFT orbitals;;>And uses a small learning rate.
+S;;Early stopping in fine-tuning acts like;;*a prior centred on the pre-trained weights;;a prior centred on zero;;a prior centred on zero for all of the weights;;a larger model;;>Weakly constrained directions hardly move.
+S;;Catastrophic forgetting means;;*loss of accuracy on the original domain;;a crashed job;;loss of the training files on the original disk;;a diverging loss;;>New data overwrite old knowledge.
+S;;Multihead replay prevents it by;;*continuing to train on a sample of the original data;;freezing all weights;;freezing all of the weights except the element embeddings;;lowering the cutoff;;>A second head keeps the old level of theory.
+S;;Different heads are needed when;;*datasets use different functionals or references;;cells have different sizes;;elements differ;;datasets contain cells with different numbers of atoms;;>Each head has its own energy scale.
+S;;LoRA adds to a weight matrix;;*a low-rank product BA;;a diagonal matrix;;random noise;;a rotation;;>Few trainable numbers.
+S;;In equivariant layers LoRA must act on;;*channels, separately for each l;;the m index;;positions;;the m index, mixing the different l;;>Schur's lemma again.
+S;;Delta-learning targets;;*the difference between two levels of theory;;the change with time;;the change of the energy between two time steps;;gradients of weights;;>A smoother, smaller function.
+S;;Delta-learning needs few data because;;*the correction is smoother than the total energy;;the cheaper method already gives exact total energies;;the model is linear;;it ignores forces;;>Less structure to learn.
+S;;When fine-tuning with your own VASP data, atomic reference energies must be;;*re-estimated for your settings;;kept from the original model always;;set to zero;;taken from experiments;;>Total energies differ by element-dependent constants.
+S;;Minimum check after fine-tuning is;;*errors on held-out configurations of the target application;;training loss only;;the size of the model file compared with the original model;;GPU memory;;>Plus a stability run.
+S;;Dispersion should be added to a PBE-trained model for;;*multilayers;;isolated silicon bulk;;diamond;;tungsten;;>PBE lacks long-range attraction.
+S;;A universal model without spin input predicts for FM and AFM NiO;;*the same energy at the same geometry;;correct splitting;;the correct antiferromagnetic ground state;;an error message;;>The input is identical.
+S;;Which quick test is best for a new monolayer?;;*Compare forces for ten rattled supercells with DFT;;Compare the atomic number;;Read the leaderboard;;Compare its position on the bulk leaderboard with others;;>Component by component.
+S;;The licence matters since;;*some models restrict commercial or other use;;it changes accuracy;;the licence determines the numerical precision;;it fixes the functional;;>Read it before building products.
+S;;Uncertainty for a universal model can come from;;*comparing several independent universal models;;repeating the same prediction several times;;the k-point mesh;;the POSCAR format;;>Disagreement signals risk.
+S;;PBE universal models inherit;;*PBE's lattice constant and energy errors;;experimental accuracy;;exact exchange;;the accuracy of measured lattice constants;;>A model cannot exceed its reference.
+S;;Hull distances from a model should be computed with;;*all competing phases relaxed by the same model;;MP energies for the others;;experimental heats;;hull energies taken from any public database;;>Errors then partly cancel.
+S;;Zero-shot use means;;*applying the model without further training;;using no GPU;;zero temperature;;training the model with a learning rate of zero;;>The first thing to try.
+S;;For 50 new structures, a good learning rate for naive fine-tuning is;;*about 10⁻³ or smaller;;about 1, as in training from scratch;;10;;0;;>Large rates destroy pre-trained knowledge.
+S;;The Alexandria database is notable for;;*including many hypothetical and low-dimensional compounds;;molecules only;;containing only measured structures from diffraction work;;experimental data;;>2D and 1D sets exist.
+S;;Mixing PBE and PBE+U labels;;*creates inconsistent energies between chemistries;;improves the energies of all chemistries;;improves accuracy;;is required;;>Element- and compound-dependent jumps.
+S;;Model size and MD: a 700-million-parameter model is;;*too expensive for long MD in most projects;;the best for every task;;the fastest choice for long MD on one GPU;;always conservative;;>Use distillation or a smaller model.
+S;;The Benedini benchmark found that accuracy;;*falls from 3D to 0D;;rises from 3D to 0D;;is constant;;is best in 1D;;>Training data are mostly bulk.
+S;;The RMSD in CPS measures;;*geometric deviation of relaxed structures;;energy error;;phonon error;;the error of the formation energies;;>Against DFT-relaxed structures.
+M;;Which reduce softening?;;*Training on rattled structures;;*Fine-tuning with a few high-energy frames;;More relaxation end points;;*Larger off-equilibrium datasets;;>End points are near minima.
+M;;Which belong in a fine-tuning set for a new monolayer?;;*Rippled cells;;*Strained cells;;*Finite-temperature snapshots;;Bulk iron;;>Unrelated materials do not help.
+M;;Which statements about F1 are right?;;*It ignores true negatives;;*It lies between 0 and 1;;It measures thermal conductivity;;*It equals 1 for perfect classification;;>κ_SRME covers conductivity.
+M;;When is a universal model insufficient without changes?;;*Magnetic ordering energies;;*Charged defects;;Relaxing a new binary oxide roughly;;*Electric-field response;;>Those need extra inputs.
+M;;Which are fine-tuning strategies?;;*Naive;;*Multihead replay;;*LoRA;;Random re-initialisation;;>The last is training from scratch.
+S;;Freezing early layers during fine-tuning assumes;;*general geometric features transfer;;the readout is perfect;;forces vanish;;the cutoff changes;;>Only late layers adapt.
+S;;If fine-tuning improves in-domain error but MD crashes,;;*add replay or more diverse data;;train longer on the same data;;remove the thermostat;;increase the learning rate;;>Out-of-domain regions were damaged.
+S;;The energy MAE of a universal model on total energies is less relevant than;;*errors of energy differences you need;;the number of parameters in the model;;its file format;;its year;;>Systematic parts cancel.

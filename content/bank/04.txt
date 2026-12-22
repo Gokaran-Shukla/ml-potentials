@@ -1,0 +1,55 @@
+S;;In "high-dimensional neural network potential", high-dimensional refers to;;*applicability to systems with many atoms;;networks with many layers;;crystals in more than three dimensions;;many output values;;>Earlier networks could treat only a few degrees of freedom.
+S;;How many different networks does a binary HDNNP use?;;*Two, one per element;;One per atom;;Four;;One in total;;>Atoms of the same element share weights.
+S;;Sharing one network among all atoms of an element guarantees;;*permutation invariance and transferability in size;;rotation invariance;;energy conservation;;exact rotation invariance even for raw coordinates;;>The sum over identical functions is symmetric.
+S;;G¹ = Σ f_c(r_ij) measures;;*a smooth coordination number;;the bond angle;;the charge;;the mean distance;;>Every neighbour counts with weight f_c.
+S;;Increasing η in G² with R_s = 0;;*confines the function to short distances;;extends its range;;adds angular dependence;;extends the function to larger distances;;>The Gaussian becomes narrower.
+S;;Shifting R_s in G²;;*selects neighbours in a spherical shell;;changes the element;;rotates the environment;;selects neighbours by their bond angle;;>With large η the shell is thin.
+S;;λ = −1 in an angular function puts its maximum at;;*180°;;0°;;90°;;109.5°;;>(1 − cos θ) is largest at θ = 180°.
+S;;For λ = +1 the function has its maximum at;;*0°;;180°;;90°;;120°;;>(1 + cos θ).
+S;;For ζ = 1 and λ = +1, the angular factor at 90° is what fraction of its maximum?;;*1/2;;1/4;;0;;1;;>(1 + 0)/(1 + 1).
+S;;The prefactor 2^(1−ζ);;*normalises the maximum to 2 for any ζ;;makes the function vanish at the cutoff;;gives the units;;enforces symmetry;;>2^(1−ζ)·2^ζ = 2.
+S;;G⁵ compared with G⁴;;*includes triplets whose two neighbours are far apart;;includes only triplets whose three distances are equal;;needs four atoms;;excludes 180° angles;;>There is no cutoff on r_jk.
+S;;The gradient of cos θ_jik with respect to r_ij is;;*perpendicular to r_ij;;parallel to r_ij;;zero;;parallel to r_ik;;>Stretching a bond does not change the angle.
+S;;The gradient ∂cos θ/∂r_ij scales with distance as;;*1/r_ij;;r_ij;;1/r_ij²;;constant;;>Far atoms change the angle less for equal displacement.
+S;;The force on a neighbour j from ε_i is;;*−Σ_k (∂ε_i/∂G_ik)(∂G_ik/∂r_j);;ε_i r_ij;;+Σ_k (∂²ε_i/∂G_ik²)(∂G_ik/∂r_i);;G_ik/r_j;;>Chain rule through the descriptor.
+S;;A network with linear activation in all layers is equivalent to;;*a linear model in the descriptors;;a kernel method;;a two-body potential always;;a graph network;;>Products of matrices are one matrix.
+S;;With one hidden layer of 20 nodes and 30 inputs, the number of weights and biases (one output) is;;*641;;600;;620;;50;;>30·20 + 20 + 20 + 1.
+S;;The output node of the atomic network is usually;;*linear;;tanh;;softmax;;ReLU;;>Energies are unbounded.
+S;;Feature scaling must use statistics of;;*the training set only;;the test set;;each structure separately;;the current MD frame;;>And stay fixed afterwards.
+S;;If features are divided by s_k, ∂G/∂r must;;*also be divided by s_k;;be multiplied by s_k;;be unchanged;;be set to one;;>Otherwise forces do not match the energy.
+S;;A feature with zero variance over the training set;;*should be removed;;is the most important one;;doubles the accuracy;;fixes the cutoff;;>Scaling would divide by zero.
+S;;CUR decomposition selects;;*actual columns (features) that best represent the matrix;;random linear combinations of all columns of the matrix;;linear combinations;;the largest numbers;;>Selected symmetry functions keep their meaning.
+S;;Farthest-point sampling picks;;*the candidate most distant from those already chosen;;the nearest neighbour;;the candidate closest to the mean of those already chosen;;a random point;;>It maximises diversity.
+S;;Number of element pairs for angular functions with 4 elements is;;*10;;16;;6;;4;;>4·5/2 including equal pairs.
+S;;Weighted ACSFs keep the length fixed by;;*multiplying contributions with element-dependent weights;;removing the angular functions of all but one element;;using one element;;averaging over time;;>Different mixtures can then look alike.
+S;;ANI's angular functions differ by;;*using shifted angular centres θ_s;;using dihedral angles instead of bond angles;;using quaternions;;being non-local;;>This improves angular resolution.
+S;;ANI-1ccx reaches coupled-cluster quality through;;*transfer learning from a DFT-trained network;;training on CCSD(T) forces of crystals;;a longer cutoff;;reactive force fields;;>Only some layers are retrained on scarce accurate data.
+S;;Second-generation HDNNPs omit;;*long-range electrostatics;;three-body angular descriptors;;forces;;cutoffs;;>They are purely local.
+S;;Third-generation HDNNPs add;;*environment-dependent local charges;;global charge equilibration;;spins;;attention;;>Fourth generation makes charges non-local.
+S;;Training by a Kalman filter is a form of;;*sequential second-order optimisation;;Monte Carlo sampling;;stochastic sampling without gradients;;symmetry reduction;;>It keeps an estimate of the parameter covariance.
+S;;Why can one precompute descriptors for training?;;*They depend only on geometry;;They depend on the weights;;Forces are ignored;;DFT provides them;;>This makes epochs cheap.
+S;;Memory for stored ∂G/∂r grows with;;*atoms × neighbours × features;;number of weights;;epochs;;batch size only;;>It can be the limiting factor.
+S;;The function ε(G) learned by a network extrapolates;;*unreliably outside the training range;;always correctly;;correctly as long as the network is deep enough;;as a constant;;>tanh units saturate and hide new information.
+S;;A saturated tanh unit contributes to forces;;*almost nothing;;the maximum;;a constant energy slope;;an infinite force;;>Its derivative is near zero.
+S;;Two atoms approach far below the training distances. A tanh network will likely give;;*a finite, too soft energy;;a correct repulsive wall;;an error message;;infinite energy;;>Add a physical short-range repulsion.
+S;;The energy of an isolated atom in an HDNNP is;;*the network output for all G = 0 (scaled), if not fixed separately;;always zero;;the DFT value automatically;;always exactly the DFT energy of the free atom, by construction of the sum;;>Subtracting reference energies helps.
+S;;In the project, D_ik denotes;;*∂ε_i/∂G_ik;;∂G/∂r;;the DFT energy;;the distance matrix;;>It is contracted with ∂G/∂r to give forces.
+S;;The quantity Q_ik = Σ ΔF·∂G_ik/∂r is;;*fixed during the weight update of one step;;a trainable parameter like the network weights;;the energy error;;a second derivative;;>It carries the force error to feature space.
+S;;Why do the energy and force gradients share the array r in the code?;;*Both multiply G in ∂L/∂W;;Both are zero;;They have the same unit;;By accident;;>The force part has an additional φ′Q term.
+S;;A finite-difference gradient check should agree to about;;*6–8 digits in double precision;;1 digit;;16 digits;;exactly zero digits;;>Central differences balance truncation and round-off.
+S;;Which test error is expected if the network is trained without angular functions on silicon?;;*A large floor independent of network size;;An error that goes to zero as nodes are added;;The same as with angles;;A diverging loss;;>The descriptor lacks information.
+S;;More hidden nodes cannot fix;;*degenerate descriptors;;underfitting of a smooth function;;slow training;;large bias of a tiny network;;>Information lost in G is lost for good.
+S;;For MoS₂, how many species-resolved radial channels does Mo have?;;*Two (Mo–Mo and Mo–S);;Four (one per atom in the cell);;Three;;Four;;>One per neighbour element.
+S;;Which descriptor set resolves the 3.35 Å gap in graphite?;;*Radial functions with centres between 3 and 7 Å;;Only functions with R_s < 2 Å;;Only λ = +1 functions;;Angular functions confined to distances below 2 Å;;>Information must exist at the relevant distances.
+S;;A flat and a slightly buckled sheet with equal bond lengths differ in angles;;*to second order in the height;;to first order;;not at all;;to first order in the height of the atom;;>cos θ changes with h².
+S;;Compared with graph networks, HDNNPs on CPUs are;;*faster per atom;;much slower;;unable to run;;always more accurate;;>Fixed descriptors and small networks.
+S;;n2p2 couples to LAMMPS to provide;;*large-scale MD with HDNNPs;;DFT labels;;band structures;;visualisation;;>It is an implementation of the method.
+S;;Which element count makes standard ACSFs impractical?;;*Beyond about four or five elements;;As soon as a second element is present;;One;;Exactly three;;>The number of angular functions grows quadratically.
+S;;The derivative of f_c appears in forces because;;*descriptors contain f_c(r);;atoms cross the cell;;of the thermostat;;the network is deep;;>Omitting it gives wrong forces near the cutoff.
+M;;Which are invariances of ACSFs?;;*Rotation;;*Translation;;*Permutation of like neighbours;;Scaling of all distances;;>Distances carry a physical scale.
+M;;Which signals point to extrapolation in MD?;;*Features outside the training range;;*Large disagreement in a committee;;A constant temperature;;*Sudden energy jumps;;>Monitor them during the run.
+M;;Which choices affect the accuracy limit?;;*Symmetry-function set;;*Cutoff;;*DFT settings;;Order of atoms in the file;;>Permutation has no effect.
+M;;Which quantities need a gradient check before training?;;*Forces with respect to positions;;*Loss with respect to weights;;The cell volume;;The number of atoms;;>Both chain rules are error prone.
+M;;Which apply to Behler–Parrinello potentials?;;*Conservative forces;;*Linear scaling;;Built-in long-range forces;;*Element-specific networks;;>Long range needs third or fourth generation.
+S;;Weight decay corresponds to;;*a Gaussian prior on the weights;;an increase of the learning rate with time;;a smaller batch;;a physical force;;>As in ridge regression.
+S;;Doubling the number of training structures typically lowers the force error by;;*a factor 2^b with b often between 0.2 and 0.5;;exactly 2;;exactly 4;;exactly a factor of two, independent of the model used;;>The learning-curve exponent.

@@ -1,0 +1,56 @@
+S;;A magnetic MLIP takes as additional input;;*atomic magnetic moments;;k-points;;band energies;;nuclear spins;;>E(R, m).
+S;;Reversing all moments leaves the energy unchanged due to;;*time-reversal symmetry;;inversion;;translation;;gauge symmetry;;>Without external magnetic field.
+S;;In an external magnetic field B the allowed extra term is;;*−Σ m·B;;Σ m²;;Σ (m·B)² only;;none;;>Reversing both m and B keeps it.
+S;;Without spin–orbit coupling the energy is invariant under;;*separate rotations of spins and lattice;;only joint rotations;;only simultaneous rotations of both;;time translation only;;>Spin space decouples.
+S;;With SOC the energy is invariant under;;*joint rotations of spins and lattice;;separate rotations;;spin rotations only;;independent rotations of each spin;;>This produces anisotropy.
+S;;A magnetic moment under inversion;;*does not change;;reverses;;rotates by 90°;;vanishes;;>Axial vector.
+S;;A mirror plane perpendicular to z changes m_z;;*not at all;;to −m_z;;to zero;;to m_x;;>Axial vectors keep the normal component.
+S;;The effective field on a spin is;;*−∂E/∂m;;∂E/∂r;;m × m;;−∂²E/∂m²;;>Analogue of the force.
+S;;The Heisenberg term −J m_i·m_j with J > 0 favours;;*ferromagnetic alignment;;antiferromagnetic alignment;;90° angles;;no order;;>With this sign convention.
+S;;Dzyaloshinskii–Moriya interaction favours;;*canted, chiral spin arrangements;;strictly collinear spin arrangements;;collinear AFM;;zero moments;;>D·(m_i × m_j).
+S;;DMI vanishes for a bond with;;*an inversion centre at its midpoint;;a heavy atom;;a heavy atom close to its midpoint;;short length;;>Moriya's rules.
+S;;Single-ion anisotropy (m·n)² requires;;*spin–orbit coupling;;inversion breaking;;metallicity;;antiferromagnetism;;>It ties spin to the lattice.
+S;;The Landau expansion am² + bm⁴ + cm⁶ describes;;*the energy as a function of moment length;;exchange anisotropy;;the exchange as a function of distance;;the band gap;;>Longitudinal fluctuations.
+S;;Rotation-only models with fixed |m| miss;;*longitudinal spin fluctuations;;precession;;exchange;;transverse spin precession;;>Important in Fe and Ni at high T.
+S;;mMTP was first demonstrated for;;*bcc iron;;graphene;;water;;silicon;;>Collinear moments.
+S;;mMTP treats moments as;;*collinear (scalar) variables;;non-collinear vectors;;charges;;constants;;>Positive or negative numbers.
+S;;SpinGNN and HotPP-Spin treat;;*non-collinear vector moments;;only FM order;;nuclear spin;;orbital moments only;;>As equivariant inputs.
+S;;Time-reversal parity in equivariant networks labels features as;;*even or odd in m;;real or imaginary;;polar or axial;;local or global;;>An extra label besides (l, p).
+S;;CHGNet moments are;;*outputs;;inputs;;fixed;;ignored in training;;>So magnetic order cannot be chosen.
+S;;Constrained DFT is needed because;;*arbitrary spin directions are not self-consistent ground states;;DFT cannot treat spins;;DFT codes cannot treat more than one spin direction in a cell;;k-points are fixed;;>A penalty holds the directions.
+S;;In VASP a constraint on moment directions is set by;;*I_CONSTRAINED_M;;ISMEAR;;ENCUT;;IVDW;;>With M_CONSTR and LAMBDA.
+S;;If the penalty weight LAMBDA is too small,;;*moments relax away from the target;;the run is exact;;energy is infinite;;moments are fixed too rigidly to the target;;>Increase it stepwise.
+S;;The precession term of LLG conserves;;*the energy;;the direction of each spin;;temperature;;nothing;;>ė is perpendicular to B.
+S;;Gilbert damping;;*drives spins towards the effective field;;speeds up precession only;;increases energy;;keeps the angle to the effective field constant;;>Energy falls until alignment.
+S;;|e| in LLG;;*stays constant;;decays;;grows;;oscillates;;>ė ⟂ e.
+S;;Spin–lattice dynamics couples;;*spin precession and atomic motion;;electrons and photons;;charge and mass;;two thermostats only;;>Through J(r) and anisotropy.
+S;;Magnon–phonon coupling arises from;;*dependence of exchange on positions;;constant exchange;;atomic mass;;exchange constants that are independent of distance;;>∂J/∂r ≠ 0.
+S;;An altermagnet has;;*zero net moment and spin-split bands;;large net moment;;spin-degenerate bands;;large net moment and degenerate bands;;>Sublattices are related by rotation.
+S;;In an altermagnet the opposite sublattices are connected by;;*a rotation (possibly with translation);;translation alone;;inversion alone;;a pure lattice translation without rotation;;>Otherwise the bands would be degenerate.
+S;;The chirality splitting of altermagnetic magnons needs;;*exchange that differs for symmetry-inequivalent bonds of equal length;;equal exchange constants for all bonds that have the same length;;large moments;;a magnetic field;;>J(R) ≠ J(CR).
+S;;CrSb is an altermagnet of type;;*g-wave;;s-wave;;p-wave;;d-wave;;>Spin splitting with four nodal planes.
+S;;A pairwise J(r) model of CrSb;;*gives degenerate magnon branches;;gives the correct splitting;;predicts ferromagnetism;;has no magnons;;>It cannot distinguish the bond directions.
+S;;The minimal ML feature for direction-dependent exchange couples m_i·A^m with;;*the l ≥ 2 density of the non-magnetic environment;;l = 0 density only;;the l = 0 density of the magnetic sublattice alone;;the total moment;;>A three-body or higher invariant.
+S;;Mermin–Wagner forbids at finite T in 2D;;*long-range order of isotropic short-range Heisenberg spins;;all magnetism;;any magnetic order in layers with strong uniaxial anisotropy;;domain walls;;>Continuous symmetry cannot break.
+S;;CrI₃ monolayers order because of;;*magnetic anisotropy;;large area;;the substrate only;;zero exchange;;>It opens a magnon gap.
+S;;Typical magnetic anisotropy energies are;;*0.1–1 meV per magnetic atom;;1–10 eV;;100 meV;;10 μeV per bond always;;>Tiny compared with bond energies.
+S;;Learn anisotropy best from;;*differences between spin directions at fixed geometry;;total energies alone;;phonons;;total energies of many unrelated magnetic crystals;;>Common errors cancel.
+S;;Interlayer exchange in CrI₃ depends strongly on;;*stacking;;mass;;the k-mesh;;temperature only;;>FM or AFM for different stackings.
+S;;A finite electric field couples to the lattice through;;*Born effective charges;;masses;;Hubbard U;;phonon lifetimes;;>F = Z*·E.
+S;;Polarisability is;;*the second derivative of the enthalpy with respect to field;;the first derivative;;the first derivative of the total energy with respect to strain;;a charge;;>α = −∂²F/∂E².
+S;;Infrared spectra follow from the autocorrelation of;;*the dipole (or its time derivative);;the velocity;;the energy;;the total energy (or its time average);;>Raman uses the polarisability.
+S;;The electric enthalpy differs from E by;;*−E·P;;+k_BT;;−TS;;+pV;;>Legendre-type transform.
+S;;TNEP extends NEP to;;*dipoles and polarisabilities;;time dependence;;transport of electrons;;tensors of rank 4 only;;>Tensorial NEP.
+S;;DeepH learns;;*the DFT Hamiltonian matrix;;the total energy;;phonons;;charges;;>In a localised basis.
+S;;Nearsightedness applies to H_ij because;;*matrix elements depend on the local environment;;eigenvalues are independent of the atomic positions;;eigenvalues are local;;k-points are few;;>Eigenvalues are global.
+S;;An s–p block of H transforms as;;*l = 1;;l = 0;;l = 2;;0 ⊕ 2;;>0 ⊗ 1 = 1.
+S;;A p–p block contains;;*0 ⊕ 1 ⊕ 2;;1 only;;0 ⊕ 2;;3;;>1 ⊗ 1.
+S;;H must be Hermitian, so blocks satisfy;;*H_ij = H_ji†;;H_ij = H_ij;;H_ij = 0;;H_ij = −H_ji;;>Including the shift of the cell.
+S;;Main success of ML Hamiltonians so far:;;*twisted 2D materials with >10⁴ atoms;;relaxing crystals;;phonon lifetimes;;relaxation of small bulk unit cells;;>DFT is too expensive there.
+S;;Orbital Hall conductivity can be obtained from;;*an ML Hamiltonian with position or overlap matrices;;an ordinary MLIP;;the stress tensor;;an ordinary interatomic potential with a long cutoff;;>It needs electronic states.
+S;;Finite-temperature transport can combine;;*MLIP snapshots with ML Hamiltonians;;two MLIPs;;phonons with charges only;;Ewald and D3;;>Averaging over thermal disorder.
+M;;Which terms need SOC?;;*DMI;;*Single-ion anisotropy;;Isotropic exchange;;*Anisotropic (Kitaev-like) exchange;;>Isotropic exchange exists without it.
+M;;Which data are useful for a spin-lattice potential?;;*Energies of non-collinear states;;*Constraining fields;;*Forces for several magnetic orders;;Only the FM ground state;;>Variation in spins is essential.
+M;;Which models accept spins as input?;;*Magnetic ACE;;*DeepSPIN;;CHGNet;;*mMTP;;>CHGNet outputs moments.
+M;;Which observables need the electronic Hamiltonian?;;*Berry curvature;;*Band gap;;Elastic constants;;*Edelstein effect;;>Elastic constants follow from E(R).
+S;;Mixed derivative ∂²E/∂r∂m describes;;*spin–lattice coupling;;phonons;;exchange;;charge transfer;;>Change of force with spin.

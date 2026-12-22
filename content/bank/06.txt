@@ -1,0 +1,54 @@
+S;;GDML stands for;;*gradient-domain machine learning;;global density machine learning;;Gaussian descent;;graph-based deep learning;;>Forces are the primary target.
+S;;Why not learn 3N force components with independent kernels?;;*The resulting field would in general have a curl;;It would be too accurate;;Forces are not smooth;;The resulting forces would depend on the origin;;>Energy would not be conserved.
+S;;The GDML kernel matrix for M geometries of N atoms has dimension;;*3NM × 3NM;;M × M;;N × N;;3N × 3N;;>One block per pair of geometries.
+S;;The energy of a GDML model is known;;*up to one constant;;only for training points;;not at all;;up to a linear function;;>It is the integral of the forces.
+S;;In sGDML, the letter s means;;*symmetrised (or symmetric);;stochastic (random kernel features);;stochastic;;surface;;>Kernel sums over permutations.
+S;;Permutational symmetries in sGDML are found by;;*matching atoms between training geometries;;the user's chemical intuition only;;X-ray diffraction;;the SCF cycle;;>A bipartite matching procedure.
+S;;The global descriptor of (s)GDML consists of;;*inverse pairwise distances;;SOAP vectors;;bond orders;;Fourier coefficients;;>All pairs in the molecule.
+S;;The main limitation of global descriptors is;;*no transfer between system sizes;;missing rotation invariance;;non-conservative forces;;lack of accuracy;;>The input dimension is fixed.
+S;;BIGDML extends the approach to;;*periodic crystals with full space-group symmetry;;isolated molecules of any size and composition;;excited states;;liquids of arbitrary size;;>Including translations of the crystal.
+S;;A Matérn kernel compared with a Gaussian is;;*less smooth;;infinitely differentiable;;not positive definite;;independent of distance;;>Finite differentiability can be more realistic.
+S;;The Hessian kernel requires the base kernel to be;;*at least twice differentiable;;linear in the distance between geometries;;discontinuous;;periodic;;>Two derivatives are taken.
+S;;FCHL's alchemical term measures;;*similarity of elements in the periodic table;;chemical reactions;;the reaction energy between two elements;;electron affinity;;>Distances in rows and groups.
+S;;Alchemical smoothing helps most when;;*data for one element can inform a similar element;;only one element exists;;forces are missing;;all elements in the data set are chemically unrelated;;>Si and Ge, for example.
+S;;VASP's machine-learned force fields became available in version;;*6.3;;5.4.4;;4.6;;6.0 for all users;;>Version 5.4.4 has none.
+S;;In VASP, ML_MODE = train;;*starts or continues on-the-fly training;;runs production only;;refits an existing database;;tests k-points;;>It continues if ML_AB exists.
+S;;The file ML_ABN contains;;*the ab initio training data collected;;the final force field;;the charge density;;the Bayesian errors only;;>Copy it to ML_AB to continue.
+S;;The file ML_FFN contains;;*the force-field parameters;;the DFT data;;the wavefunction;;the trajectory;;>Copy it to ML_FF for production.
+S;;The best mode for a production run is;;*run, after a refit;;train;;refit repeated at every step;;none;;>Fast prediction without DFT.
+S;;"Local reference configurations" play the role of;;*representative environments (basis functions);;test structures (excluded from the fitting);;test data;;pseudopotentials;;>Kernels are centred on them.
+S;;In Bayesian linear regression the posterior mean equals;;*a ridge solution with λ = σ_v²/σ_w²;;the least-squares solution always;;the prior mean;;zero;;>The ratio of noise to prior variance.
+S;;The posterior covariance Σ becomes small when;;*data constrain the weights strongly;;σ_w is large;;the labels are large;;there are many weights;;>Φ^TΦ/σ_v² dominates.
+S;;The evidence is the probability of the data;;*after integrating over the weights;;at the best weights;;without a model;;at the most probable values of the weights;;>Also called marginal likelihood.
+S;;Evidence maximisation avoids;;*a separate validation set for σ_v and σ_w;;the need to choose descriptors and cutoffs;;the use of kernels;;choosing a cutoff;;>Cutoffs and descriptors remain choices.
+S;;If γ is close to the number of weights,;;*the data determine nearly all of them;;the prior dominates;;the model is useless;;the prior determines nearly all of them;;>Few directions are controlled by the prior.
+S;;The Bayesian error for a new structure is large when its features;;*lie in directions poorly covered by training data;;coincide with those of the most frequent training frame;;equal a training row;;have zero mean;;>φΣφ measures coverage.
+S;;The threshold in on-the-fly learning is updated from;;*recent Bayesian errors;;the band gap;;the user at every step;;the lattice constant;;>It adapts to temperature.
+S;;If the threshold is too high,;;*unreliable forces are used without DFT checks;;DFT runs at every step;;training becomes exact;;every step is labelled again by a DFT calculation;;>The trajectory may drift into unphysical regions.
+S;;Heating slowly during training is useful because;;*new configurations appear gradually;;DFT is faster at high T;;the cutoff grows;;forces vanish;;>The model is always near its domain.
+S;;Training at temperatures above the target;;*adds safety margin for rare large displacements;;makes the model useless;;makes the model unusable at the target temperature;;reduces the number of elements;;>About 30 % higher is common.
+S;;ISYM should be 0 in training MD because;;*MD breaks crystal symmetry;;symmetry increases cost;;forces are complex;;k-points vanish;;>Symmetrised forces would be wrong.
+S;;ISIF = 3 for a slab is dangerous because;;*the vacuum dimension is also changed;;stress is not computed;;atoms are fixed;;the thermostat stops;;>The cell may collapse along z.
+S;;Databases with different ENCUT should not be merged because;;*total energies and stresses are shifted inconsistently;;the file format changes with the plane-wave cutoff energy;;forces are identical;;the kernel needs equal ENCUT;;>The model sees noise.
+S;;VASP's MLFF is local, so it misses;;*long-range electrostatics beyond the cutoff;;angular forces;;pair repulsion;;angular forces within the first neighbour shell;;>LO–TO splitting and dipoles, for example.
+S;;The radial descriptor in VASP usually has a longer cutoff than the angular one because;;*two-body information is cheap and long-ranged;;angles matter only at long range;;of symmetry;;of k-points;;>Triplets are expensive.
+S;;Which system is easiest for on-the-fly learning?;;*A crystalline solid at moderate temperature;;A reacting multicomponent liquid;;A protein in water;;Combustion;;>Few distinct environments.
+S;;After training, forces should be checked against;;*independent DFT calculations on new frames;;the training database only;;the ML_LOGFILE only;;the training errors printed in the log file;;>Training errors are optimistic.
+S;;The ratio of steps without DFT late in training is typically;;*above 95 %;;about 50 %;;below 10 %;;exactly 0;;>That is where the speed-up comes from.
+S;;A curl-free model can still be wrong because;;*its energy surface may differ from DFT;;curl-free fields are zero;;it breaks momentum conservation;;it has no energy;;>Conservation is not accuracy.
+S;;Which is conserved by a GDML force field with inverse-distance descriptors?;;*Energy, linear and angular momentum;;Only energy;;Only momentum;;Only the energy, but not the momenta;;>The descriptor is invariant.
+S;;For a 21-atom molecule at CCSD(T) level, sGDML typically needs;;*hundreds to about a thousand geometries;;10 million;;at least ten million reference calculations;;exactly 21;;>High data efficiency for one molecule.
+M;;Which are kernel-type force fields?;;*GAP;;*sGDML;;*VASP MLFF;;Behler–Parrinello networks;;>The last uses neural networks.
+M;;Which settings must be fixed for all runs feeding one database?;;*ENCUT;;*Functional and dispersion;;*POTCAR;;Number of cores;;>Parallel settings do not change physics.
+M;;Which steps belong to on-the-fly learning?;;*Predict error;;*Call DFT if needed;;*Update the fit;;Compute the band gap at every step;;>Band gaps are irrelevant here.
+M;;Reasons why Bayesian errors can be too small:;;*Features vanish outside the reference set;;*Descriptor does not see a relevant change;;The posterior is Gaussian;;*Model form is wrong;;>Uncertainty is conditional on the model.
+M;;Advantages of learning forces directly in the gradient domain:;;*Three numbers per atom per calculation;;*Exact energy conservation;;Works for any system size;;*Fewer reference calculations;;>Size transfer is not given.
+S;;In the 1D example, the noise found from the data;;*is close to the noise that was added;;is zero;;equals the prior width;;is negative;;>Evidence maximisation separates signal and noise.
+S;;γ in the example was about 8 of 30. This means;;*about eight combinations of features were determined by the data;;22 data points were wrong;;eight data points were identified as outliers and then removed;;the model has eight layers;;>The rest is controlled by the prior.
+S;;For σ_w → ∞ Bayesian regression becomes;;*ordinary least squares;;the zero model;;a kernel method;;a network;;>The prior disappears.
+S;;A database built only at 300 K will most likely fail for;;*melting;;the 200 K structure;;small vibrations at 300 K;;the lattice constant at 300 K;;>Liquid environments are absent.
+S;;To train a surface, a good order is;;*bulk first, then slab, continuing the same database;;slab first without bulk;;slab only, since bulk data would spoil the surface;;random order of all;;>Simpler environments are learned first.
+S;;In a kernel method, adding training data increases;;*prediction cost unless references are sparsified;;the cutoff;;the number of elements;;the cutoff radius needed for the same accuracy;;>Each reference adds a kernel evaluation.
+S;;Which quantity is not a direct output of a force-only GDML fit?;;*The absolute energy;;Forces;;Energy differences along a path;;Vibrational frequencies;;>A single reference energy fixes the constant.
+S;;The mean prediction of Bayesian regression is linear in;;*the labels;;the hyperparameters;;the positions;;the noise;;>w̄ = ΣΦᵀy/σ_v².
+S;;A practical sign that a VASP training run is complete is;;*few new DFT calls during a long stretch at the target temperature;;zero temperature;;a Bayesian error of exactly zero for all atoms in the first step;;negative Bayesian errors;;>The sampled region is covered.
