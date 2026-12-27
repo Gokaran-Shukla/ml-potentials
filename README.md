@@ -6,12 +6,37 @@
 
 From the Born–Oppenheimer surface to MACE, universal models and active learning. Each module derives the energy, the forces and the training equations step by step, runs them in the browser, tests them with quizzes and graded exercises, and says how the method behaves for bulk crystals and for layers.
 
+## Built on twenty books
+
+Every module ends with **Twenty books, one chapter**: what the books agree on about its topic, what each adds, and where they differ. The site's Book Map lists 57 chapters and links each to the sections that teach its main topics. The text, programs and exercises are original; nothing is copied from the books.
+
+1. *Understanding Molecular Simulation: From Algorithms to Applications*, Daan Frenkel and Berend Smit (2nd ed., 2002)
+2. *Computer Simulation of Liquids*, Michael P. Allen and Dominic J. Tildesley (2nd ed., 2017)
+3. *Statistical Mechanics: Theory and Molecular Simulation*, Mark E. Tuckerman (2nd ed., 2023)
+4. *Gaussian Processes for Machine Learning*, Carl Edward Rasmussen and Christopher K. I. Williams (2006)
+5. *Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges*, Michael M. Bronstein, Joan Bruna, Taco Cohen and Petar Veličković (2021)
+6. *Graph Representation Learning*, William L. Hamilton (2020)
+7. *Deep Learning*, Ian Goodfellow, Yoshua Bengio and Aaron Courville (2016)
+8. *Pattern Recognition and Machine Learning*, Christopher M. Bishop (2006)
+9. *Deep Learning for Molecules & Materials*, Andrew D. White (online, 2022)
+10. *Machine Learning Meets Quantum Physics*, Kristof T. Schütt, Stefan Chmiela, O. Anatole von Lilienfeld, Alexandre Tkatchenko, Koji Tsuda and Klaus-Robert Müller (editors) (2020)
+11. *Quantum Chemistry in the Age of Machine Learning*, Pavlo O. Dral (editor) (2022)
+12. *Density Functional Theory: A Practical Introduction*, David S. Sholl and Janice A. Steckel (1st ed., 2009)
+13. *Electronic Structure: Basic Theory and Practical Methods*, Richard M. Martin (2nd ed., 2020)
+14. *Ab Initio Molecular Dynamics: Theory and Implementation*, Dominik Marx and Jürg Hutter (2009)
+15. *Interatomic Forces in Condensed Matter*, Mike Finnis (2003)
+16. *Modeling Materials: Continuum, Atomistic and Multiscale Techniques*, Ellad B. Tadmor and Ronald E. Miller (2011)
+17. *Introduction to Lattice Dynamics*, Martin T. Dove (1993)
+18. *The Theory of Intermolecular Forces*, Anthony J. Stone (2nd ed., 2013)
+19. *Group Theory in a Nutshell for Physicists*, A. Zee (2016)
+20. *The Physics of Graphene*, Mikhail I. Katsnelson (2nd ed., 2020)
+
 ## At a glance
 
-- **22 modules in 5 parts**, about 150 hours of study
-- **2200 quiz questions, 100 in every module** (156 multiple-answer, 847 calculations), each with an explanation
-- **26 auto-graded Python exercises** with explained solutions
-- **9 worked projects**, including a neural-network potential, a message-passing and an equivariant potential trained on forces, active learning, and a complete 2D capstone
+- **25 modules in 6 parts**, about 170 hours of study
+- **2200 quiz questions: 100 in each of modules 01–22, plus shorter quizzes in 23–25** (161 multiple-answer, 847 calculations), each with an explanation
+- **31 auto-graded Python exercises** with explained solutions
+- **12 worked projects**, including a neural-network potential, a message-passing and an equivariant potential trained on forces, active learning, and a complete 2D capstone
 - **18 interactive simulations** (live MD, Gaussian processes, flexural phonons, moiré cells, extrapolation grade, a potential picker, and more)
 - **A searchable catalogue of 68 potentials and families** with their suitability for 2D and 3D
 - Practical inputs for VASP, MACE, NequIP, DeePMD-kit, GPUMD, LAMMPS, phonopy and SLURM
@@ -56,11 +81,17 @@ From the Born–Oppenheimer surface to MACE, universal models and active learnin
 21. Two-Dimensional Materials: Bending, Ripples, Layers and Moiré
 22. Practical Workflow and Capstone: From VASP Data to Production
 
+### Part VI · Rare Events, Free Energies and Quantum Nuclei
+
+23. Monte Carlo, Free Energies and Phase Boundaries
+24. Rare Events: Barriers, Paths and Kinetic Monte Carlo
+25. Quantum Nuclei: Path Integrals with Learned Potentials
+
 ## Study plans
 
 | Plan | Modules |
 |---|---|
-| Full course | 01–22 in order |
+| Full course | 01–25 in order |
 | I need a potential this month | 01–03, 13, 15, 18, 22 |
 | 2D materials | 01–03, 07, 09, 12, 13, 15, 16, 21, 22 |
 | Theory of representations | 02, 04, 05, 07, 08, 10–14 |

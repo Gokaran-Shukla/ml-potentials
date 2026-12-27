@@ -1,0 +1,77 @@
+acceptance ratio :: The share of Monte Carlo moves that are accepted.
+active learning :: The model itself points out which new structures should be calculated.
+aleatoric uncertainty :: Noise in the data that no model can remove.
+altermagnet :: A magnet without net magnetisation whose two spin directions still have different bands.
+anharmonicity :: Forces that don't grow exactly in proportion to the displacement.
+atomic cluster expansion, ACE :: A complete set of many-body functions of an atom's surroundings.
+attention :: A network weighs its neighbours by how relevant they are.
+backpropagation, reverse mode :: Computing all derivatives by walking backwards through the calculation.
+barrier :: The energy a system must gain to get from one valley to another.
+basis function :: A simple function from which others are built.
+body order :: How many atoms one term of the energy depends on at once.
+Born–Oppenheimer surface, energy surface :: The energy as a function of the positions of the nuclei.
+calibration :: Making stated uncertainties match the real errors.
+centroid :: The centre of the ring of beads that stands for one quantum particle.
+Clebsch–Gordan coefficients :: The numbers for coupling two angular quantities into a third.
+collective variable :: One or a few numbers that describe how far a process has gone.
+committee, ensemble of models :: Several models trained on the same task; their disagreement shows the uncertainty.
+cutoff :: The distance beyond which an atom isn't seen.
+density functional theory, DFT :: The usual quantum method that provides the training data.
+descriptor :: A list of numbers that describes the surroundings of an atom.
+detailed balance :: Between any two states, as many moves go one way as the other.
+dispersion :: The weak attraction between all atoms that comes from fluctuating charges.
+elastic constants :: How strongly a crystal resists being deformed.
+ensemble, statistical ensemble :: The set of all states a system visits under given conditions, such as fixed temperature.
+epistemic uncertainty :: Uncertainty from missing knowledge, which more data can remove.
+equation of state :: The energy or pressure as a function of the volume.
+equivariance :: When the input is rotated, the output rotates in the same way.
+Ewald summation :: A trick that makes sums over all charges of a crystal converge.
+extrapolation grade :: A number that says how far a structure lies outside the training set.
+fine-tuning :: Training a ready-made model a little further on your own data.
+flexural mode, ZA phonon :: The bending wave of a sheet.
+force field, interatomic potential :: A rule that gives energy and forces from the positions of the atoms.
+free energy :: Energy minus temperature times entropy. Nature makes it as small as possible at fixed temperature.
+free-energy perturbation :: Getting a free-energy difference by averaging over the runs of one model.
+Gaussian process :: A model that predicts from similar examples and also states its uncertainty.
+graph neural network, message passing :: A network in which atoms exchange information with their neighbours.
+Green–Kubo relation :: Transport coefficients from fluctuations in equilibrium.
+harmonic approximation :: Treating a crystal as masses joined by ideal springs.
+Hellmann–Feynman theorem :: The force is the expectation value of the derivative of the Hamiltonian.
+hyperparameter :: A setting chosen before training, such as the cutoff.
+invariance :: The output doesn't change when the input is rotated or renumbered.
+irreducible representation, irrep :: The smallest building blocks of behaviour under rotation: scalars, vectors and so on.
+kernel :: A function that measures how similar two things are.
+kinetic Monte Carlo :: Simulating rare jumps one after another with their real rates.
+Langevin thermostat :: Friction and random kicks that keep the temperature.
+learning curve :: The error as a function of the amount of training data.
+least squares :: The solution for which the squared errors add up to the least.
+locality :: An atom's energy depends only on its near surroundings.
+loss function :: The number that training tries to make small.
+metadynamics :: Filling visited valleys step by step so that the system must move on.
+Metropolis algorithm :: Accept a move if it lowers the energy, otherwise only with a certain probability.
+moiré pattern :: The large pattern made by two slightly different or twisted lattices.
+molecular dynamics, MD :: Following the atoms by Newton's equations in tiny steps.
+neighbour list :: For each atom, the list of atoms within the cutoff.
+nudged elastic band, NEB :: A chain of images that finds the easiest path over a barrier.
+path integral :: Describing a quantum particle as a ring of classical copies joined by springs.
+periodic boundary conditions :: What leaves the cell on one side comes back on the other.
+phonon :: A quantum of lattice vibration.
+quasi-harmonic approximation :: Harmonic vibrations whose frequencies depend on the volume.
+radial basis :: Functions of the distance used to describe neighbours.
+rare event :: Something that happens far less often than the atoms vibrate.
+regularisation :: A penalty that keeps the coefficients small and the model tame.
+ring polymer, bead :: The ring of classical copies that stands for one quantum particle.
+saddle point :: The top of the pass between two valleys: a maximum along the path and a minimum across it.
+softening :: Universal models often predict curvatures, and so frequencies, that are too small.
+SOAP :: A descriptor made by averaging the neighbour density over all rotations.
+spherical harmonics :: The functions on a sphere that rotate simply; the shapes of s, p, d orbitals.
+stress, virial :: The force per area inside a material, computed from forces and distances.
+symplectic integrator :: A time-stepping method that keeps the energy steady for very long times.
+thermodynamic integration :: Adding up small changes on a path between two models to get a free-energy difference.
+training set, test set :: The data a model learns from, and the data kept back to judge it.
+transferability :: Working for structures unlike those in the training set.
+transition state theory :: Rates from the properties of the pass between two valleys.
+umbrella sampling :: Holding a system in place by springs, window after window, to map a barrier.
+universal potential, foundation model :: A model trained on many elements that works out of the box.
+zero-point energy :: The motion that quantum mechanics leaves even at absolute zero.
+isotope :: Atoms of one element with different mass.

@@ -181,6 +181,41 @@
    "solution": "def wall_days(n_atoms, time_ns, dt_fs, t_atom):\n    return n_atoms * (time_ns * 1e6 / dt_fs) * t_atom / 86400\n\ndef max_time_ns(n_atoms, days, dt_fs, t_atom):\n    return days * 86400 / (n_atoms * t_atom) * dt_fs / 1e6",
    "starter": "def wall_days(n_atoms, time_ns, dt_fs, t_atom):\n    return 0.0\n\ndef max_time_ns(n_atoms, days, dt_fs, t_atom):\n    return 0.0",
    "tests": "check(abs(wall_days(11000, 10, 1, 1e-5) - 12.73) < 0.01, \"11 000 atoms, 10 ns at 10 us/atom: 12.7 days\")\ncheck(abs(wall_days(11000, 10, 1, 1e-7) - 0.1273) < 1e-3, \"with NEP-like speed: 3 hours\")\ncheck(abs(max_time_ns(11000, 14, 1, 1e-5) - 11.0) < 0.1, \"a 14-day job reaches 11 ns\")"
+  },
+  {
+   "id": "23-monte-carlo-free-energy-ex1",
+   "title": "Metropolis for one particle",
+   "solution": "import numpy as np\n\ndef metropolis(E, x0, beta, step, n, seed=0):\n    rng = np.random.default_rng(seed)\n    x, e, xs, acc = x0, E(x0), np.empty(n), 0\n    for i in range(n):\n        y = x + step * rng.uniform(-1, 1)\n        ey = E(y)\n        if ey <= e or rng.random() < np.exp(-beta * (ey - e)):\n            x, e, acc = y, ey, acc + 1\n        xs[i] = x\n    return xs, acc / n",
+   "starter": "import numpy as np\n\ndef metropolis(E, x0, beta, step, n, seed=0):\n    return np.full(n, x0), 1.0",
+   "tests": "import numpy as np\nxs, a = metropolis(lambda x: 0.5 * 4.0 * x * x, 0.0, 2.0, 1.0, 60000)\ncheck(abs(np.mean(xs ** 2) - 1 / 8) < 0.006, \"<x^2> = 1/(beta k)\")\ncheck(0.3 < a < 0.8, \"acceptance ratio is reasonable\")\nxs, a = metropolis(lambda x: 0.0 if 0 <= x <= 1 else np.inf, 0.5, 1.0, 0.7, 40000)\ncheck(abs(xs.mean() - 0.5) < 0.02 and abs(np.mean(xs < 0.1) - 0.1) < 0.015, \"flat box stays flat: rejected moves are counted\")"
+  },
+  {
+   "id": "23-monte-carlo-free-energy-ex2",
+   "title": "Bennett's acceptance ratio",
+   "solution": "import numpy as np\n\ndef bar(d0, d1, beta):\n    def f(x):\n        a = 1 / (1 + np.exp(np.clip(beta * (d0 - x), -500, 500)))\n        b = 1 / (1 + np.exp(np.clip(-beta * (d1 - x), -500, 500)))\n        return a.sum() - b.sum()                       # grows with x\n    lo, hi = min(d0.min(), d1.min()) - 10 / beta, max(d0.max(), d1.max()) + 10 / beta\n    for _ in range(100):\n        mid = 0.5 * (lo + hi)\n        lo, hi = (mid, hi) if f(mid) < 0 else (lo, mid)\n    return 0.5 * (lo + hi)",
+   "starter": "import numpy as np\n\ndef bar(d0, d1, beta):\n    return 0.5 * (d0.mean() + d1.mean())",
+   "tests": "import numpy as np\nrng = np.random.default_rng(0); beta, k0, k1, n = 2.0, 1.0, 9.0, 200000\nx0, x1 = rng.normal(0, 1 / np.sqrt(beta * k0), n), rng.normal(0, 1 / np.sqrt(beta * k1), n)\nd = lambda x: 0.5 * (k1 - k0) * x * x + 0.7\nexact = 0.7 + np.log(k1 / k0) / (2 * beta)\ncheck_close(bar(d(x0), d(x1), beta), exact, \"two springs\", tol=6e-3)\ncheck_close(bar(np.full(10, 0.3), np.full(10, 0.3), beta), 0.3, \"constant shift\", tol=1e-9)"
+  },
+  {
+   "id": "24-rare-events-ex1",
+   "title": "Rate from a one-dimensional profile",
+   "solution": "import numpy as np\n\ndef tst_rate(F, m, kT, xl, xt):\n    x = np.linspace(xl, xt, 20001)\n    w = np.exp(-(F(x) - F(x).min()) / kT)\n    Z = np.sum(0.5 * (w[1:] + w[:-1])) * (x[1] - x[0])\n    v = np.sqrt(kT * 9.64853e-3 / (2 * np.pi * m))          # \u00c5/fs\n    return v * w[-1] / Z * 1e15",
+   "starter": "import numpy as np\n\ndef tst_rate(F, m, kT, xl, xt):\n    return 1e13",
+   "tests": "import numpy as np\nE, b, m = 0.5, 1.0, 28.0                                    # double well E (1 - (x/b)^2)^2, minima at +-b\nF = lambda x: E * (1 - (x / b) ** 2) ** 2\nnu = np.sqrt(8 * E / b ** 2 * 9.64853e-3 / m) / (2 * np.pi) * 1e15\nr = tst_rate(F, m, 0.02585, -3.0, 0.0)\ncheck(abs(r / (nu * np.exp(-E / 0.02585)) - 1) < 0.06, \"agrees with the harmonic formula at low temperature\")\nr2 = tst_rate(F, 4 * m, 0.02585, -3.0, 0.0)\ncheck_close(r2 / r, 0.5, \"rate falls as 1/sqrt(m)\", tol=1e-9)"
+  },
+  {
+   "id": "24-rare-events-ex2",
+   "title": "A climbing-image NEB",
+   "solution": "import numpy as np\n\ndef neb(energy, grad, a, b, n=11, steps=2000, dt=0.01, k=5.0):\n    R = np.linspace(np.asarray(a, float), np.asarray(b, float), n)\n    for s in range(steps):\n        top = 1 + int(np.argmax([energy(p) for p in R[1:-1]])) if s >= steps // 2 else -1\n        F = np.zeros_like(R)\n        for i in range(1, n - 1):\n            t = R[i + 1] - R[i - 1]\n            t /= np.linalg.norm(t)\n            f = -np.asarray(grad(R[i]))\n            along = f @ t\n            if i == top:\n                F[i] = f - 2 * along * t\n            else:\n                spring = k * (np.linalg.norm(R[i + 1] - R[i]) - np.linalg.norm(R[i] - R[i - 1]))\n                F[i] = f - along * t + spring * t\n        R += dt * F\n    return R",
+   "starter": "import numpy as np\n\ndef neb(energy, grad, a, b, n=11, steps=2000, dt=0.01, k=5.0):\n    return np.linspace(a, b, n)",
+   "tests": "import numpy as np\nE = lambda p: (1 - p[0] ** 2) ** 2 + 2 * (p[1] - 0.8 * (1 - p[0] ** 2)) ** 2      # curved valley, saddle at (0, 0.8), height 1\ndef g(p):\n    x, y = p; u = y - 0.8 * (1 - x * x)\n    return np.array([-4 * x * (1 - x * x) + 4 * u * 1.6 * x, 4 * u])\nR = neb(E, g, (-1, 0), (1, 0), n=10)\ntop = R[np.argmax([E(p) for p in R])]\ncheck(np.allclose(top, [0, 0.8], atol=2e-3), \"the climbing image sits on the saddle\")\ncheck(abs(max(E(p) for p in R) - 1) < 1e-4, \"barrier 1.0\")\ncheck(np.allclose(R[0], [-1, 0]) and np.allclose(R[-1], [1, 0]), \"ends stay fixed\")"
+  },
+  {
+   "id": "25-quantum-nuclei-ex1",
+   "title": "Convergence with the number of beads",
+   "solution": "import numpy as np\n\ndef x2_beads(omega, beta, P):\n    wP2 = P / beta ** 2\n    S = np.roll(np.eye(P), 1, axis=0)\n    A = wP2 * (2 * np.eye(P) - S - S.T) + omega ** 2 / P * np.eye(P)\n    return np.trace(np.linalg.inv(A)) / (beta * P)",
+   "starter": "import numpy as np\n\ndef x2_beads(omega, beta, P):\n    return 1 / (beta * omega ** 2)",
+   "tests": "import numpy as np\nexact = lambda w, b: 0.5 / w / np.tanh(0.5 * b * w)\ncheck_close(x2_beads(2.0, 3.0, 1), 1 / 12, \"one bead is classical\", tol=1e-12)\ncheck(abs(x2_beads(2.0, 3.0, 64) / exact(2.0, 3.0) - 1) < 2e-3, \"64 beads are quantum\")\ne = [abs(x2_beads(1.0, 8.0, P) - exact(1.0, 8.0)) for P in (32, 64)]\ncheck(3.7 < e[0] / e[1] < 4.3, \"error falls as 1/P^2\")"
   }
  ],
  "challenges": []

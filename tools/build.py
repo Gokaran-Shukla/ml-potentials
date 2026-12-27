@@ -36,6 +36,9 @@ import subprocess
 import sys
 from pathlib import Path
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import booklayer  # noqa: E402
+
 import markdown
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from bank import bank_markdown
@@ -47,6 +50,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CONTENT = ROOT / "content"
 ASSETS = ROOT / "assets"
 OUT = ROOT / "docs"
+LAYER = booklayer.Layer(CONTENT)          # twenty books, start cards, glossary
 TOOLS = ROOT / "tools"
 NODE = shutil.which("node") or "/opt/node22/bin/node"
 
@@ -450,6 +454,7 @@ def page(title: str, body: str, nav: str, depth: str = "", extra_head: str = "",
 <link rel="stylesheet" href="{depth}assets/katex/katex.min.css?v={v}">
 <link rel="stylesheet" href="{depth}assets/style.css?v={v}">
 <link rel="stylesheet" href="{depth}assets/pygments.css?v={v}">
+<link rel="stylesheet" href="{depth}assets/booklayer.css?v={v}">
 {extra_head}
 </head>
 <body data-page="{page_id}" data-root="{depth}">
@@ -462,6 +467,8 @@ def page(title: str, body: str, nav: str, depth: str = "", extra_head: str = "",
     <div id="search-results" class="search-results" hidden></div>
   </div>
   <nav class="top-links">
+    <a href="{depth}book-map.html">Book Map</a>
+    <a href="{depth}glossary.html">Glossary</a>
     <a href="{depth}catalogue.html">All potentials</a>
     <a href="{depth}lab.html">Lab</a>
     <a href="{depth}arena.html">Practice Arena</a>
@@ -471,12 +478,14 @@ def page(title: str, body: str, nav: str, depth: str = "", extra_head: str = "",
 </header>
 <div class="layout">
   <aside class="sidebar" id="sidebar">{nav}</aside>
-  <main class="content" id="main">{body}</main>
+  <main class="content" id="main">{body}{"" if page_id == "home" else LAYER.footer(depth)}</main>
 </div>
 <div id="toast" class="toast" hidden></div>
 <script src="{depth}assets/search-index.js?v={v}" defer></script>
 <script src="{depth}assets/widgets.js?v={v}" defer></script>
 <script src="{depth}assets/app.js?v={v}" defer></script>
+<script src="{depth}assets/glossary.js?v={v}" defer></script>
+<script src="{depth}assets/booklayer.js?v={v}" defer></script>
 </body>
 </html>"""
 
@@ -493,7 +502,7 @@ def sidebar(modules: list[dict], active: str, depth: str) -> str:
                      f'<span class="mprog" data-mod="{m["id"]}"></span></a></li>')
     return (f'<div class="side-head">Course modules</div><ol class="modlist">{"".join(items)}</ol>'
             f'<div class="side-foot"><a href="{depth}index.html#plan">Study plan</a> · '
-            f'<a href="{depth}catalogue.html">All potentials</a> · <a href="{depth}cheatsheet.html">Cheat sheet</a> · <a href="{depth}lab.html">Lab</a></div>')
+            f'<a href="{depth}catalogue.html">All potentials</a> · <a href="{depth}cheatsheet.html">Cheat sheet</a> · <a href="{depth}book-map.html">Book map</a> · <a href="{depth}glossary.html">Glossary</a> · <a href="{depth}lab.html">Lab</a></div>')
 
 
 def card_html(m: dict) -> str:
@@ -542,6 +551,14 @@ plt.plot(x, w, color="tab:blue"); plt.xlabel("q  (Gamma to M)"); plt.ylabel("fre
 print("lowest branch near Gamma (THz):", np.round(w[1:5, 0], 3))'''
 
 
+def md_plain(t: str) -> str:
+    """Heading Markdown -> the HTML that slugify() saw when the anchor was made."""
+    return md_inline(t)
+
+
+FILL = lambda h: fill_math(h, MATH.render_all())
+
+
 def build() -> None:
     if OUT.exists():
         shutil.rmtree(OUT)
@@ -571,7 +588,7 @@ def build() -> None:
     rendered = []
     for m in modules:
         r = Renderer(m["id"])
-        rendered.append((m, r, r.render(m["body"])))
+        rendered.append((m, r, r.render(LAYER.augment(m["id"], m["body"]))))
     plan = CONTENT / "_plan.md"
     plan_r = Renderer("plan")
     plan_html = plan_r.render(plan.read_text()) if plan.exists() else ""
@@ -670,6 +687,7 @@ def build() -> None:
   <div><b>⬡ 2D and 3D</b><span>Every module says how the method behaves for bulk crystals and for layers: flexural phonons, vacuum, moiré, long-range forces.</span></div>
   <div><b>✅ Quizzes and exercises</b><span>Single- and multiple-answer quizzes and auto-graded exercises, each with a full explanation, plus worked projects.</span></div>
 </section>
+{LAYER.home()}
 <h2 class="section-title">The modules</h2>
 <div class="cards">{"".join(cards)}</div>
 <section id="plan" class="plan">{fill_math(plan_html, table)}</section>
@@ -741,6 +759,12 @@ window.addEventListener("load", async () => {
 </script></body></html>"""
     (OUT / "selftest.html").write_text(st)
     (TOOLS / "exercises.json").write_text(json.dumps({"exercises": ALL_EXERCISES, "challenges": ALL_CHALLENGES}, indent=1))
+    (OUT / "assets" / "glossary.js").write_text(LAYER.glossary_js())
+    bm = Renderer("bookmap").render(LAYER.map_intro() + "\n\n" + LAYER.map_html(
+        lambda mid, t: f"modules/{mid}.html" + (f"#{slugify(md_plain(t))}" if t else "")))
+    gl = Renderer("glossary").render(LAYER.glossary_html())
+    (OUT / "book-map.html").write_text(page("Book Map", FILL(f"<h1>{LAYER.word} books, one course</h1>{bm}"), nav, "", page_id="bookmap"))
+    (OUT / "glossary.html").write_text(page("Glossary", FILL(f"<h1>Glossary</h1>{gl}"), nav, "", page_id="glossary"))
     print(f"built {len(modules)} modules, {total_quiz} quizzes ({sum(1 for q in quizbank if q['type'] == 'multi')} multi-answer), "
           f"{n_ex} exercises, {n_ch} challenges, {total_w} interactive widgets, {len(MATH.items)} formulas → {OUT}")
 

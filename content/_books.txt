@@ -1,0 +1,77 @@
+= frenkel | Frenkel & Smit | Understanding Molecular Simulation: From Algorithms to Applications | Daan Frenkel and Berend Smit | 2nd ed., 2002 | why each simulation method is correct, with honest warnings and short programs
+1 | Introduction | 1.5 19.1
+2 | Statistical Mechanics | 19.3 23.1
+3 | Monte Carlo Simulations | 23.1
+4 | Molecular Dynamics Simulations | 19.1 19.2 19.4
+5 | Monte Carlo Simulations in Various Ensembles | 23.2
+6 | Molecular Dynamics in Various Ensembles | 19.3
+7 | Free Energy Calculations | 19.6 23.3 23.4
+8 | The Gibbs Ensemble | 23.2 23.5
+9 | Other Methods to Study Coexistence | 23.5
+10 | Free Energies of Solids | 23.3 20.4
+11 | Free Energy of Chain Molecules | 23.3
+12 | Long-Range Interactions | 16.2 16.4
+13 | Biased Monte Carlo Schemes | 23.1
+14 | Accelerating Monte Carlo Sampling | 23.1 24.3
+15 | Tackling Time-Scale Problems | 24.3
+16 | Rare Events | 24.1 24.2
+17 | Dissipative Particle Dynamics | 19.3
+= allen | Allen & Tildesley | Computer Simulation of Liquids | Michael P. Allen and Dominic J. Tildesley | 2nd ed., 2017 | the handbook of the working simulator: formulas, tricks and checks
+1 | Introduction | 1.5 2.6
+2 | Statistical mechanics | 19.3 23.1
+3 | Molecular dynamics | 19.1 19.2 19.3
+4 | Monte Carlo methods | 23.1 23.2
+5 | Some tricks of the trade | 2.5 2.6
+6 | Long-range forces | 16.2
+7 | Parallel simulation | 12.4 22.1
+8 | How to analyse the results | 19.4 19.5
+9 | Advanced Monte Carlo methods | 23.3 23.2
+10 | Rare event simulation | 24.1 24.3
+11 | Nonequilibrium molecular dynamics | 19.5
+12 | Mesoscale methods | 19.3
+13 | Quantum simulations | 25.2 25.3
+14 | Inhomogeneous fluids | 20.6
+= tuckerman | Tuckerman | Statistical Mechanics: Theory and Molecular Simulation | Mark E. Tuckerman | 2nd ed., 2023 | the derivations behind thermostats, free energies and path integrals, done in full
+= gpml | Rasmussen & Williams | Gaussian Processes for Machine Learning | Carl Edward Rasmussen and Christopher K. I. Williams | 2006 | the book behind every kernel potential | free https://gaussianprocess.org/gpml/
+1 | Introduction | 5.1
+2 | Regression | 5.1 5.2 6.3
+3 | Classification | 18.4
+4 | Covariance Functions | 5.3 6.2
+5 | Model Selection and Adaptation of Hyperparameters | 5.4 3.7
+6 | Relationships between GPs and Other Models | 6.3 18.3
+7 | Theoretical Perspectives | 3.7
+8 | Approximation Methods for Large Datasets | 5.4
+9 | Further Issues and Conclusions | 5.2
+= gdl | Geometric Deep Learning | Geometric Deep Learning: Grids, Groups, Graphs, Geodesics, and Gauges | Michael M. Bronstein, Joan Bruna, Taco Cohen and Petar Veličković | 2021 | symmetry as the one idea behind modern network designs | free https://geometricdeeplearning.com/
+1 | Introduction | 2.1
+2 | Learning in High Dimensions | 3.7 2.2
+3 | Geometric Priors | 2.1 11.1
+4 | Geometric Domains: the 5 Gs | 10.1 11.2
+5 | Geometric Deep Learning Models | 10.2 11.4 12.1
+6 | Problems and Applications | 15.1 14.3
+7 | Historic Perspective | 11.5
+= hamilton | Graph Representation Learning | Graph Representation Learning | William L. Hamilton | 2020 | a short, clear book on graph networks | free https://www.cs.mcgill.ca/~wlh/grl_book/
+= goodfellow | Deep Learning | Deep Learning | Ian Goodfellow, Yoshua Bengio and Aaron Courville | 2016 | networks, backpropagation, regularisation and optimisers | free https://www.deeplearningbook.org/
+= bishop | Bishop | Pattern Recognition and Machine Learning | Christopher M. Bishop | 2006 | the Bayesian view: loss functions as likelihoods
+= white | Deep Learning for Molecules | Deep Learning for Molecules & Materials | Andrew D. White | online, 2022 | the closest thing to an introduction to this course's middle part, with code | free https://dmol.pub/
+= schutt | ML Meets Quantum Physics | Machine Learning Meets Quantum Physics | Kristof T. Schütt, Stefan Chmiela, O. Anatole von Lilienfeld, Alexandre Tkatchenko, Koji Tsuda and Klaus-Robert Müller (editors) | 2020 | chapters by the inventors of many methods taught here
+= dral | QC in the Age of ML | Quantum Chemistry in the Age of Machine Learning | Pavlo O. Dral (editor) | 2022 | potentials, excited states and learned Hamiltonians, each by a specialist
+= sholl | Sholl & Steckel | Density Functional Theory: A Practical Introduction | David S. Sholl and Janice A. Steckel | 1st ed., 2009 | how to make reference data you can trust
+1 | What Is Density Functional Theory? | 1.1 1.2
+2 | DFT Calculations for Simple Solids | 20.1
+3 | Nuts and Bolts of DFT Calculations | 22.2
+4 | DFT Calculations for Surfaces of Solids | 20.6 21.8
+5 | DFT Calculations of Vibrational Frequencies | 20.3 1.4
+6 | Calculating Rates of Chemical Processes Using Transition State Theory | 24.1 24.2 24.4
+7 | Equilibrium Phase Diagrams from Ab Initio Thermodynamics | 23.5
+8 | Electronic Structure and Magnetic Properties | 17.1
+9 | Ab Initio Molecular Dynamics | 19.1 22.2
+10 | Accuracy and Methods beyond "Standard" Calculations | 15.1
+= martin | Martin | Electronic Structure: Basic Theory and Practical Methods | Richard M. Martin | 2nd ed., 2020 | forces, stress and the theory behind the reference data
+= marx | Marx & Hutter | Ab Initio Molecular Dynamics: Theory and Implementation | Dominik Marx and Jürg Hutter | 2009 | the method that learned potentials replace, and are trained on
+= finnis | Finnis | Interatomic Forces in Condensed Matter | Mike Finnis | 2003 | why atoms attract as they do: from density functional theory to simple models
+= tadmor | Tadmor & Miller | Modeling Materials: Continuum, Atomistic and Multiscale Techniques | Ellad B. Tadmor and Ronald E. Miller | 2011 | potentials, stress and elasticity with full rigour
+= dove | Dove | Introduction to Lattice Dynamics | Martin T. Dove | 1993 | phonons from the chain to anharmonic crystals
+= stone | Stone | The Theory of Intermolecular Forces | Anthony J. Stone | 2nd ed., 2013 | what happens beyond the cutoff: electrostatics, induction, dispersion
+= zee | Zee | Group Theory in a Nutshell for Physicists | A. Zee | 2016 | rotations, representations and Clebsch–Gordan coefficients with humour
+= katsnelson | Katsnelson | The Physics of Graphene | Mikhail I. Katsnelson | 2nd ed., 2020 | how a sheet one atom thick bends, ripples and stays flat

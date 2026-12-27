@@ -1,0 +1,333 @@
+@ 01
+plain: Atoms feel forces because the electrons between them prefer some arrangements to others. The energy as a function of all positions is a landscape. A potential is a map of it, and machine learning draws the map from examples.
+can: explain where forces and stress come from
+can: say what the curvature of the landscape means
+can: judge the classic simple potentials
+words: Born–Oppenheimer surface, Hellmann–Feynman theorem, density functional theory, stress, interatomic potential
+second: 1.3
+all: Nuclei move on a surface that the electrons create. Everything a potential can do is contained in that one function.
+martin | derives forces and stress with full care.
+finnis | explains why simple potentials have the form they do.
+marx | separates the approximations hidden in "the nuclei are classical".
+sholl | gives a short, practical account of density functional theory.
+tadmor | defines stress for atoms rigorously.
+differ: Chemists call it the potential energy surface, physicists often the Born–Oppenheimer energy. *Martin* and *Tadmor* use different signs for stress. Check the convention before comparing numbers.
+@ 02
+plain: The energy doesn't change if you turn the crystal, shift it, or renumber equal atoms. Building this into a model saves it from having to learn it. And an atom mostly feels its near neighbours.
+can: name the symmetries a potential must obey
+can: explain what a cutoff costs
+can: write a neighbour list for a periodic cell
+words: invariance, locality, cutoff, body order, neighbour list, periodic boundary conditions
+second: 2.3
+all: Exact symmetries belong in the design, not in the data.
+gdl | makes symmetry the starting point of all network design.
+allen | has the best practical advice on cutoffs and neighbour lists.
+finnis | asks how far locality really holds in metals and insulators.
+tadmor | derives forces for any many-body potential.
+white | shows with small programs what goes wrong without symmetry.
+differ: Simulation books cut a pair potential and correct for the tail. Learned potentials can't do that; for them the cutoff is part of the model.
+@ 03
+plain: Training means choosing the parameters so that energies and forces match the reference data. Forces are worth a lot: one calculation gives one energy, but three forces for each atom.
+can: write down a sensible loss function
+can: solve a linear fit and explain the penalty term
+can: read a learning curve
+words: loss function, regularisation, backpropagation, learning curve, test set
+second: 3.5
+all: Judge the model by data that it hasn't seen and that aren't near copies of the training data.
+bishop | shows that the squared error is a statement about noise.
+goodfellow | explains optimisers and backpropagation.
+gpml | connects the penalty with a prior belief.
+white | trains small models step by step.
+schutt | shows learning curves for real molecules.
+differ: Machine-learning books split data at random. For trajectories that is wrong, since neighbouring frames are almost equal. Split by run or by structure.
+@ 04
+plain: The first successful idea: describe each atom's surroundings by a list of numbers that don't change under rotation, and let a small network turn the list into an energy.
+can: build symmetry functions
+can: write the network and its forces
+can: choose functions for a new material
+words: descriptor, cutoff, invariance, hyperparameter
+second: 4.4
+all: The total energy is a sum over atoms, and each atom's part depends on its surroundings only.
+schutt | contains accounts by the people who developed the method.
+goodfellow | gives the background on plain networks.
+dral | places it in the family of neural-network potentials.
+white | builds invariant features for molecules.
+differ: *Behler's* functions are chosen by hand. Later methods build complete sets by a rule (Module 8). For a single material, the hand-chosen ones are still fast and good.
+@ 05
+plain: Instead of a formula, compare a new structure with known ones. The more similar it is to an example, the more it takes over that example's energy. SOAP measures the similarity in a way that ignores rotations.
+can: predict with a Gaussian process
+can: learn from forces and total energies
+can: explain what SOAP averages over
+words: Gaussian process, kernel, SOAP, hyperparameter, regularisation
+second: 5.2
+all: The kernel contains all the physics you put in, and the variance comes for free.
+gpml | is the complete theory, with algorithms you can copy.
+bishop | leads from linear regression to kernels gently.
+schutt | explains the potentials built on it.
+dral | compares kernels and networks.
+zee | gives the group theory behind the rotational average.
+differ: *Rasmussen and Williams* learn from values at points. Here the data are sums over atoms and derivatives, which their last chapter only touches.
+@ 06
+plain: Two more kernel methods. One learns forces directly in a way that keeps the energy conserved, and is very economical for one molecule. The other is the linear version that VASP trains while it runs.
+can: build a kernel for forces
+can: explain on-the-fly training
+can: say when a kernel method is the better choice
+words: kernel, Gaussian process, active learning, epistemic uncertainty
+second: 6.2
+all: With little data, a good kernel beats a big network.
+gpml | shows that Bayesian linear regression and Gaussian processes are the same thing.
+schutt | has chapters by the inventors of gradient-domain learning.
+dral | covers kernel methods for molecules.
+marx | explains the simulations that on-the-fly learning accelerates.
+differ: *Gaussian Processes* keeps all data; the methods here select a few representative surroundings. Without that, the cost would explode.
+@ 07
+plain: A linear model with clever functions can be as accurate as a network, and far faster. SNAP, MTP and UF3 differ in how they build these functions.
+can: explain the three constructions
+can: fit such a potential by least squares
+can: choose between speed and accuracy
+words: basis function, body order, descriptor, least squares
+second: 7.1
+all: Linear fits have one best solution and take minutes.
+zee | explains how angular momenta are coupled, the idea behind SNAP.
+tadmor | puts three-body terms into historical context.
+bishop | treats linear models with fixed functions.
+finnis | shows how the many-body character arises from bonds.
+differ: None of the books covers these potentials; they live in papers. The books explain the parts: coupling of angles, linear regression, many-body terms.
+@ 08
+plain: Is there a complete set of functions, from which every local potential can be built? Yes. The atomic cluster expansion gives it, and shows that most other methods are special cases.
+can: explain the density trick
+can: count basis functions of a given body order
+can: place other methods inside the scheme
+words: atomic cluster expansion, basis function, body order, spherical harmonics, Clebsch–Gordan coefficients
+second: 8.4
+all: Products of atomic densities, coupled to be invariant, are enough.
+zee | provides the coupling of angular momenta.
+gdl | explains why completeness and symmetry can live together.
+dral | reviews systematic descriptors.
+finnis | gives the older cluster expansion of the energy.
+differ: Alloy theory uses the words "cluster expansion" for atoms on fixed sites. ACE is its continuous relative: the atoms can move.
+@ 09
+plain: Two families made for large simulations. DeePMD learns its own descriptor with a network. NEP keeps everything small and trains without gradients, so that millions of atoms run on one graphics card.
+can: explain a learned descriptor
+can: explain training by evolution
+can: choose for large, long simulations
+words: descriptor, locality, molecular dynamics
+second: 9.2
+all: The best potential is the one accurate enough that you can also afford.
+allen | explains what parallel codes need from a potential.
+goodfellow | covers the networks inside.
+dral | includes neural potentials for large systems.
+frenkel | reminds you to test a fast code against a simple one.
+differ: *Deep Learning* optimises with gradients only. NEP shows that evolution works as well when the model is small.
+@ 10
+plain: Let atoms talk. Each tells its neighbours what it sees, several times in a row. After a few rounds an atom knows about others far beyond its own cutoff.
+can: write a message-passing step
+can: compare SchNet, DimeNet and relatives
+can: give an example that distances alone can't tell apart
+words: message passing, radial basis, invariance, cutoff
+second: 10.4
+all: Messages must not depend on the order of the neighbours.
+hamilton | is the clearest short book on such networks.
+gdl | derives them from symmetry.
+white | builds one for molecules in a few lines.
+schutt | contains the story of SchNet.
+differ: Graph books study networks of people or papers, where links are given. Here the links follow from distances, and the distances themselves carry most of the information.
+@ 11
+plain: A force turns when the crystal turns. Features inside a network may do the same: scalars stay, vectors rotate. This is called equivariance, and it makes learning much more economical.
+can: test a function for equivariance
+can: couple two features by a tensor product
+can: explain why only certain linear maps are allowed
+words: equivariance, irreducible representation, spherical harmonics, Clebsch–Gordan coefficients
+second: 11.4
+all: Rotations sort all quantities into types. Only matching types may be added.
+zee | teaches the group theory with humour and few prerequisites.
+gdl | explains the principle for every kind of symmetry.
+martin | uses the same functions for atoms in solids.
+white | has a chapter on equivariant networks with code.
+differ: Quantum-mechanics books use complex spherical harmonics, network codes use real ones. The coupling coefficients change; the ideas don't.
+@ 12
+plain: NequIP and Allegro put equivariance into practice. NequIP passes messages and needs very little data. Allegro stays strictly local, so that it can run on thousands of processors.
+can: explain both designs
+can: choose the rotation order and the cutoff
+can: train and run them
+words: equivariance, message passing, locality, irreducible representation
+second: 12.3
+all: Equivariant features lower the error at the same amount of data.
+gdl | gives the general form of such layers.
+hamilton | gives the non-equivariant version for comparison.
+allen | explains why strict locality helps parallel codes.
+dral | reviews such potentials in chemistry.
+differ: Books printed before 2021 don't know these models. Here the papers are the source, and the books give the language.
+@ 13
+plain: MACE combines the complete basis of Module 8 with message passing. Because each layer already contains many-body terms, two layers are enough.
+can: follow the construction line by line
+can: choose sizes for a first training
+can: run it in LAMMPS or ASE
+words: atomic cluster expansion, message passing, body order, equivariance, fine-tuning
+second: 13.2
+all: Raise the body order first and the depth second.
+gdl | explains the trade between depth and richer layers.
+zee | explains the coupled products.
+hamilton | explains why very deep graph networks lose information.
+goodfellow | covers the training tricks.
+differ: Deep-learning books say deeper is better. For interatomic potentials, two rich layers beat six poor ones, and they are faster.
+@ 14
+plain: The newest models use attention: each atom weighs its neighbours. With enough data and computing power they lead the rankings. Some predict forces directly, which is fast but breaks energy conservation.
+can: explain equivariant attention
+can: explain why direct forces are a problem in long runs
+can: read a benchmark critically
+words: attention, equivariance, test set
+second: 14.2
+all: A small test error doesn't guarantee a stable simulation.
+goodfellow | gives the base, though it predates transformers.
+gdl | shows attention as a special case of message passing.
+frenkel | explains why energy conservation matters so much.
+tuckerman | shows what symplectic integrators need from forces.
+differ: Machine learning asks for the lowest error, statistical mechanics for the right ensemble. A non-conservative force field can win the first and lose the second.
+@ 15
+plain: A universal potential knows most of the periodic table and works without training. It is often surprisingly good, and its typical fault is that it makes the crystal too soft. A little extra training on your material usually fixes that.
+can: run a universal potential and check it
+can: recognise softening
+can: fine-tune with few calculations
+words: universal potential, softening, fine-tuning, transferability
+second: 15.2
+all: Check phonons and elastic constants before trusting anything else.
+gdl | discusses what large models can and can't transfer.
+sholl | explains the limits of the DFT behind the data.
+dral | covers transfer learning.
+goodfellow | explains why pre-training helps.
+differ: The books praise large data sets. These models show the other side: if all data lie near equilibrium, the curvature comes out wrong, however many there are.
+@ 16
+plain: Charges and fluctuating dipoles act over long distances, far beyond any cutoff. For ionic crystals, charged layers and van der Waals gaps, this part must be added.
+can: say when locality fails
+can: sum charges in a periodic cell
+can: choose a dispersion correction
+words: Ewald summation, dispersion, cutoff, phonon
+second: 16.3
+all: Treat the known long-range physics by formula and learn the rest.
+stone | is the reference on how molecules interact at a distance.
+allen | compares the methods for summing charges, with programs.
+frenkel | derives Ewald's method in small steps.
+martin | explains how the surface of the crystal enters.
+differ: *Allen and Tildesley* assume fixed charges. In a learned model the charges depend on the surroundings, and their response adds forces that are easy to forget.
+@ 17
+plain: In a magnet the energy depends on the spins as well as the positions. Some learned models include them, others learn the electronic Hamiltonian itself.
+can: write an energy that depends on spins
+can: check its symmetries
+can: explain what learning a Hamiltonian offers
+words: altermagnet, equivariance, density functional theory
+second: 17.6
+all: Turning all spins together changes nothing without spin–orbit coupling. Build that in.
+sholl | shows how to calculate magnetic states and where they go wrong.
+martin | covers the electronic structure behind them.
+dral | has chapters on learned electronic properties.
+marx | treats dynamics when electrons don't stay in their ground state.
+differ: No book on the shelf treats spin and lattice in one learned potential. This module follows recent papers and says where the field is open.
+@ 18
+plain: A good model should know when it doesn't know. Its uncertainty tells you which structures to calculate next, so that a few hundred well-chosen calculations replace many thousands.
+can: estimate an uncertainty in three ways
+can: check whether it is honest
+can: run an active-learning loop
+words: active learning, committee, epistemic uncertainty, aleatoric uncertainty, calibration, extrapolation grade
+second: 18.5
+all: Add what the model finds new and what the simulation really visits.
+gpml | gives uncertainty by theory.
+bishop | separates noise from missing knowledge.
+goodfellow | explains why several networks disagree.
+allen | shows how to analyse the runs that produce new structures.
+differ: A Gaussian process gives a variance by construction, a network needs a committee. Neither sees an error shared by all members, such as a poor cutoff.
+@ 19
+plain: With forces you can let atoms move. The computer takes tiny steps, controls the temperature, and from the motion you get structure, diffusion and heat transport.
+can: choose a time step and a thermostat
+can: compute diffusion and heat conduction
+can: test the stability of a learned potential
+words: molecular dynamics, symplectic integrator, Langevin thermostat, Green–Kubo relation, ensemble
+second: 19.5
+all: Check energy conservation first. Then check that results don't depend on step, size and thermostat.
+frenkel | explains why each algorithm is right.
+allen | is the best on analysing the results.
+tuckerman | derives thermostats and integrators completely.
+marx | runs the same dynamics directly on DFT.
+differ: *Frenkel and Smit* dislike some popular thermostats for good reason. Simple rescaling gives wrong fluctuations. Use Langevin, Nosé–Hoover chains or stochastic rescaling.
+@ 20
+plain: Now put the potential to work on bulk crystals: volume, stiffness, vibrations, heat conduction, defects. Each is also a test.
+can: compute elastic constants and phonons
+can: predict thermal expansion
+can: choose a potential for a bulk problem
+words: equation of state, elastic constants, phonon, quasi-harmonic approximation, anharmonicity
+second: 20.5
+all: Compare each property with DFT for one case before you scan many.
+dove | is the friendliest book on lattice vibrations.
+sholl | shows the same calculations with DFT.
+tadmor | treats elasticity and defects with rigour.
+martin | explains phonons from perturbation theory.
+frenkel | explains the free energy of solids.
+differ: *Dove* works at the harmonic level first and adds corrections. MD contains all anharmonic effects but treats the nuclei classically. Below the Debye temperature trust the first more.
+@ 21
+plain: A sheet one atom thick bends easily, ripples, slides on its neighbour and forms moiré patterns. Its energies are tiny, so potentials must be tested where it matters.
+can: compute stiffness and bending of a sheet
+can: check the bending phonon
+can: collect the right data for a new layer
+words: flexural mode, moiré pattern, elastic constants, dispersion, phonon
+second: 21.4
+all: The bending mode must start quadratically. If it doesn't, something breaks rotational symmetry.
+katsnelson | explains membranes, ripples and their theory.
+dove | gives the lattice dynamics.
+stone | explains the forces between the layers.
+tadmor | connects atoms and continuum elasticity.
+differ: Continuum theory says a flat sheet should crumple. It doesn't, because stretching and bending are coupled. *Katsnelson* explains this; MD with a good potential shows it.
+@ 22
+plain: A complete project: choose a model, calculate data, train, test, simulate, publish. And the usual mistakes, with their causes.
+can: plan the whole workflow with its cost
+can: recognise typical failures
+can: publish a potential that others can check
+words: training set, transferability, universal potential, hyperparameter
+second: 22.5
+all: Consistent settings for all reference data, honest tests, everything published.
+sholl | teaches convergence, the most common source of bad data.
+marx | gives advice on long DFT runs.
+schutt | describes how good data sets were made.
+allen | explains how to run on many processors.
+white | shows clean training code.
+differ: Data scientists want as many data as possible. With DFT each point costs hours, so spend your effort on choosing them.
+@ 23
+plain: Which crystal structure is stable at 800 K? Forces alone can't tell. You need the free energy, which counts how many ways the atoms can move. Here are the methods to compute it, and to correct the small errors of a learned potential.
+can: write a Monte Carlo program
+can: compute free-energy differences and check them
+can: estimate how a small error moves a transition
+words: Metropolis algorithm, detailed balance, free energy, thermodynamic integration, free-energy perturbation, acceptance ratio
+second: 23.4
+all: Free energies come from differences and paths, never from a single average.
+frenkel | is the main source, clear about what fails and why.
+allen | gives formulas for every ensemble and advanced sampling.
+tuckerman | derives the methods from statistical mechanics.
+sholl | builds phase diagrams from DFT energies.
+bishop | shows the same algorithms used for statistics.
+differ: *Frenkel and Smit* spend much space on moving particles in and out, which matters for liquids. For crystals and alloys, swaps and integration from an Einstein crystal are the tools.
+@ 24
+plain: An atom may wait a millisecond before it jumps, and then jump in a picosecond. Simulating the wait is hopeless. So compute the barrier, get the rate from it, and jump from state to state.
+can: find a saddle point with a chain of images
+can: turn a barrier into a rate
+can: run kinetic Monte Carlo
+words: rare event, barrier, saddle point, transition state theory, nudged elastic band, metadynamics, umbrella sampling, collective variable, kinetic Monte Carlo
+second: 24.3
+all: Small errors in the barrier become large errors in the rate.
+frenkel | derives rates and corrects them for returns.
+allen | surveys methods for crossing barriers.
+sholl | computes barriers with DFT step by step.
+tuckerman | explains free-energy profiles.
+schutt | shows learned models for reactions.
+differ: Chemists choose a reaction coordinate from experience; machine learning now tries to find it. Either way, the test is the same: from the top, half of the runs must fall to each side.
+@ 25
+plain: Light atoms are not points; they are blurred. Replace each by a small ring of copies joined by springs, and classical simulation gives the right quantum averages. A learned potential makes this affordable.
+can: estimate whether quantum effects matter
+can: explain and test the ring polymer
+can: avoid wrong heat capacities
+words: path integral, ring polymer, centroid, zero-point energy, isotope
+second: 25.3
+all: Quantum nuclei visit wider regions than classical ones, so train on them.
+tuckerman | is the best derivation of path integrals for simulation.
+allen | gives a compact practical chapter.
+marx | combines path integrals with DFT.
+martin | reminds you what the reference data leave out.
+differ: The books treat 32 copies as a heavy burden. With a batched learned potential on a graphics card it is a routine calculation.
